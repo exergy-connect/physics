@@ -34,6 +34,8 @@ The application uses:
 
 ### Continuous view
 
+**Live**: https://exergy-connect.github.io/physics/continuous.html
+
 `continuous.html` is an alternative interface that keeps every theory and anomaly on one canvas, with no pop-ups or page changes. It reads the same `data/output/consolidated_data.js` and needs no build step.
 
 - **Views**: Timeline, Orbit, Grid and Spectrum rearrange the same cards, so you can follow each one as it moves.
