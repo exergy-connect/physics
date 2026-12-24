@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exergy ∞ Physics - Continuous</title>
+<!--
+  A continuous UI for the physics knowledge base. Interaction ideas (progressive disclosure,
+  semantic zoom, object constancy across views) from Chuanqi Sun, "Continuous UI for Generative
+  Media", https://github.com/chuanqisun/continuous-ui. Independent implementation.
+
+  One card element exists per theory/anomaly for the lifetime of the page. Views only change where
+  cards sit; focus and zoom only change how big they are; CSS container queries decide what fits.
+-->
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #121315);
+  --ink: light-dark(#14161a, #eceef0);
+  --soft: light-dark(#5a606a, #a2a8b0);
+  --line: light-dark(#d9dce0, #34373c);
+  --field: light-dark(#f1f2f4, #1e2023);
+  --dark-line: light-dark(#14161a, #000000);
+  --on-colour: #14161a;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--bg); color: var(--ink); overflow: hidden;
+  font: 15px/1.45 Optima, Candara, "Noto Sans", "Source Sans 3", "Segoe UI", sans-serif;
+  font-variant-numeric: lining-nums;
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ---- Bars ---- */
+header, footer { display: flex; align-items: center; gap: 8px 18px; padding: 8px 16px; }
+header { border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+h1 { font-size: 19px; line-height: 1.2; margin: 0; font-weight: 600; white-space: nowrap; }
+nav { display: flex; }
+nav button {
+  background: none; border: 0; padding: 0 12px; height: 36px; color: var(--soft); border-radius: 4px;
+}
+nav button[aria-pressed=true] { background: var(--ink); color: var(--bg); }
+#sortWrap { display: flex; align-items: center; gap: 6px; color: var(--soft); }
+#sortWrap[hidden] { display: none; }
+select, #q {
+  height: 36px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink);
+  padding: 0 10px;
+}
+#find { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+#q { width: 230px; }
+#count { color: var(--soft); white-space: nowrap; font-size: 14px; }
+#count:empty { display: none; }
+footer { border-top: 1px solid var(--line); font-size: 13px; color: var(--soft); }
+#legend { display: flex; align-items: center; gap: 8px; }
+#ramp { width: clamp(70px, 14vw, 190px); height: 10px; }
+#hint { flex: 1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#zoomer { display: flex; align-items: center; gap: 6px; }
+#zoomer button { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); font-size: 18px; line-height: 1; }
+#zoom { width: 120px; accent-color: var(--ink); }
+footer a { color: inherit; }
+
+/* ---- Stage ---- */
+#stage { position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+#axis { z-index: 600; }
+#stage.panning { cursor: grabbing; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#msg { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; }
+#msg[hidden] { display: none; }
+
+/* ---- Card: one element, one title, detail revealed by the room it has ---- */
+.card {
+  position: absolute; left: 0; top: 0; overflow: hidden; contain: strict;
+  container: card / size; border-radius: 3px; cursor: pointer;
+  background: var(--c); color: var(--on-colour); transition: opacity .25s;
+}
+.card.anomaly { background: var(--dark-line); color: #fff; box-shadow: inset 0 0 0 1px light-dark(transparent, #6d737c); }
+.card.dim { opacity: .3; }
+.card.off { opacity: .12; }
+.card.open { cursor: default; border-radius: 0; opacity: 1; }
+.in { height: 100%; display: flex; flex-direction: column; }
+.head {
+  flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px;
+  padding: 0 clamp(5px, 2.4cqw, 34px); height: 100%;
+}
+.title {
+  all: unset; cursor: inherit; display: block; font-weight: 600; text-align: left;
+  font-size: clamp(11px, calc(8.5px + 5.5cqh), 42px); line-height: 1.12; padding-bottom: .08em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.title:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.val { font-size: clamp(10.5px, calc(8px + 2.4cqh), 14px); line-height: 1; font-variant-numeric: lining-nums tabular-nums; display: none; }
+.kind, .sum, .mid, .body, .acts, .bar { display: none; }
+.showval .val { display: block; }
+/* Sorted value as a bar inside the row: the row fades beyond its value */
+.spectrum .card:not(.focus):not(.open) .bar {
+  display: block; position: absolute; inset: 0 0 0 auto; width: calc(100% - var(--v) * 100%);
+  background: var(--bg); opacity: .62;
+}
+.spectrum .card.anomaly:not(.focus):not(.open) .bar { opacity: .4; }
+.spectrum .card:not(.focus) .head { position: relative; }
+
+@container card (max-height: 10.5px) { .head { visibility: hidden; } }
+@container card (max-width: 40px) { .head { visibility: hidden; } }
+@container card (min-height: 29px) { .title { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } }
+@container card (min-height: 84px) {
+  .head { height: auto; padding-top: clamp(8px, 4cqh, 26px); align-items: start; }
+  .title { -webkit-line-clamp: 3; }
+  .kind { display: block; grid-column: 1 / -1; font-size: 13px; line-height: 1.3; margin-bottom: 3px; }
+  .val { display: none !important; }
+  .sum {
+    margin: 6px 0 0; padding: 0 clamp(8px, 2.4cqw, 34px); max-width: 74ch;
+    font-size: clamp(13px, calc(11px + .8cqh), 17px); line-height: 1.4; overflow: hidden; flex: none;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4;
+  }
+}
+@container card (min-height: 170px) {
+  .mid { display: block; margin-top: auto; flex: none; padding: 8px clamp(8px, 2.4cqw, 34px) 10px; font-size: 13px; }
+}
+@container card (min-height: 400px) {
+  .mid { display: none; }
+  .sum { display: block; margin-bottom: 18px; }
+  .acts { display: flex; gap: 8px; grid-column: 1 / -1; margin-bottom: 14px; }
+  .body { display: block; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; touch-action: pan-y; background: var(--bg); color: var(--ink); user-select: text; -webkit-user-select: text; }
+}
+.acts button {
+  height: 36px; padding: 0 14px; border: 1px solid currentColor; border-radius: 4px; background: none;
+}
+.acts button:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.mid p { margin: 0; }
+.mid .links { display: flex; flex-wrap: wrap; gap: 2px 12px; max-height: 60px; overflow: hidden; margin-top: 3px; }
+.mid .links button { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; line-height: 20px; }
+.mid .links button:focus-visible { outline: 2px solid currentColor; }
+
+/* ---- Dossier ---- */
+.cols { display: grid; gap: 28px 44px; padding: 24px clamp(12px, 2.4cqw, 34px) 48px; max-width: 1500px; }
+@container card (min-width: 820px) { .cols { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.25fr) minmax(0, 1fr); } }
+.cols section + section { margin-top: 28px; }
+.cols h2 { font-size: 20px; line-height: 1.2; margin: 0 0 10px; font-weight: 600; }
+.cols ul { list-style: none; margin: 0; padding: 0; }
+.cols li { padding: 9px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.cols p { margin: 0; max-width: 68ch; }
+.cols small { display: block; font-size: 13.5px; color: var(--soft); margin-top: 3px; }
+.cols a { color: inherit; text-underline-offset: 3px; }
+.go {
+  all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 0 10px;
+  width: 100%; min-height: 28px;
+}
+.go i { width: 14px; height: 14px; margin-top: 4px; border-radius: 2px; background: var(--c); }
+.go i.dark { background: var(--dark-line); box-shadow: 0 0 0 1px light-dark(transparent, #6d737c); }
+.go small { grid-column: 2; margin: 0; }
+.go:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.go:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hit { display: inline-block; margin-top: 6px; }
+.hit .go { background: var(--dark-line); color: #fff; padding: 3px 10px; border-radius: 3px; display: block; font-size: 13.5px; box-shadow: inset 0 0 0 1px light-dark(transparent, #6d737c); }
+
+@media (max-width: 760px) {
+  header { padding: 6px 10px; gap: 6px 10px; }
+  h1 { font-size: 16px; }
+  nav { order: 3; width: 100%; } nav button { flex: 1; padding: 0 4px; height: 40px; }
+  #find { flex: 1; } #q { width: 100%; font-size: 16px; }
+  #sortWrap { order: 4; width: 100%; } select { flex: 1; font-size: 16px; }
+  footer { padding: 6px 10px; } #hint { display: none; } #zoomer { margin-left: auto; }
+  #src { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Exergy ∞ Physics</h1>
+  <nav aria-label="View">
+    <button data-view="timeline">Timeline</button>
+    <button data-view="orbit">Orbit</button>
+    <button data-view="grid">Grid</button>
+    <button data-view="spectrum">Spectrum</button>
+  </nav>
+  <label id="sortWrap" hidden>Sort by
+    <select id="sort">
+      <option value="year">Year</option>
+      <option value="links">Links</option>
+      <option value="assumptions">Assumptions and postulates</option>
+      <option value="claims">Claims and predictions</option>
+      <option value="challenges">Anomalies against it</option>
+    </select>
+  </label>
+  <div id="find">
+    <span id="count" role="status"></span>
+    <input id="q" type="search" placeholder="Theory, person, paper, tag" aria-label="Search" autocomplete="off">
+  </div>
+</header>
+
+<main id="stage">
+  <canvas id="wires" aria-hidden="true"></canvas>
+  <canvas id="axis" aria-hidden="true"></canvas>
+  <div id="msg">Loading the knowledge base…</div>
+</main>
+
+<footer>
+  <div id="legend"><span id="y0"></span><canvas id="ramp" style="position:static" aria-hidden="true"></canvas><span id="y1"></span></div>
+  <div id="hint">Point to preview, scroll to zoom in, click to open. Black cards are anomalies.</div>
+  <div id="zoomer">
+    <button id="out" aria-label="Zoom out">−</button>
+    <input id="zoom" type="range" min="0" max="100" value="0" aria-label="Zoom">
+    <button id="inn" aria-label="Zoom in">+</button>
+  </div>
+  <a id="src" href="index.html">Classic view</a>
+</footer>
+
+<script src="data/output/consolidated_data.js"></script>
+<script>
+{
+'use strict';
+const $ = id => document.getElementById(id);
+const stage = $('stage'), under = $('wires').getContext('2d'), over = $('axis').getContext('2d');
+let ctx = under;                 // wires sit under the cards, the year axis over them
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const mix = (a, b, t) => a + (b - a) * t;
+const smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const list = v => Array.isArray(v) ? v : [];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const ZMAX = 4, VIEWS = ['timeline', 'orbit', 'grid', 'spectrum'];
+const LANES = ['Classical mechanics', 'Relativity', 'Quantum and particle physics', 'Anomalies'];
+
+let nodes = [], byId = new Map(), W = 0, H = 0, world = { w: 0, h: 0 }, decor = {};
+let view = 'timeline', sort = 'year', centre = null, query = '';
+let focus = null, pinned = false, immersed = null, last = null;
+const cam = { z: 1, x: 0, y: 0, tz: 1, tx: 0, ty: 0 };
+
+/* ================= Model: entities to nodes and typed links ================= */
+function build(d) {
+  const people = d.person || {}, papers = d.paper || {}, tags = d.tag || {}, awards = Object.values(d.prize_award || {});
+  const add = n => { n.links = []; n.kin = []; nodes.push(n); byId.set(n.id, n); };
+  for (const t of Object.values(d.theory)) add({
+    id: t.theory_id, type: 'theory', name: t.name, year: t.year, summary: t.summary, raw: t, group: t.category,
+    lane: /classical/i.test(t.category) ? 0 : /relativity/i.test(t.category) ? 1 : 2,
+  });
+  for (const a of Object.values(d.anomaly)) add({
+    id: a.anomaly_id, type: 'anomaly', name: a.name, year: a.discovery_year, summary: a.description, raw: a, group: 'Anomaly', lane: 3,
+  });
+
+  // Statements are owned by theories but referenced by id from anomalies
+  const statement = new Map();
+  for (const n of nodes) {
+    for (const s of list(n.raw.assumptions)) statement.set(s.assumption_id, { ...s, owner: n });
+    for (const s of list(n.raw.claims)) statement.set(s.claim_id, { ...s, owner: n });
+  }
+  const link = (a, b, ab, ba, kind) => {
+    if (!a || !b || a === b || a.links.some(l => l.to === b)) return;
+    a.links.push({ to: b, rel: ab, kind }); b.links.push({ to: a, rel: ba, kind });
+  };
+  for (const n of nodes) if (n.type === 'theory') {
+    link(n, byId.get(n.raw.parent_theory_id), 'Part of', 'Contains', 'part');
+    for (const c of list(n.raw.children)) link(byId.get(c), n, 'Part of', 'Contains', 'part');
+  }
+  for (const n of nodes) if (n.type === 'anomaly') {
+    link(n, byId.get(n.raw.theory_id), 'Challenges', 'Challenged by', 'breaks');
+    n.broken = [
+      ...list(n.raw.violated_assumptions).map(v => ({ ...v, id: v.assumption_id, what: 'Assumption' })),
+      ...list(n.raw.violated_claims).map(c => ({ id: typeof c === 'string' ? c : c.claim_id, what: 'Claim' })),
+    ].map(v => ({ ...v, target: statement.get(v.id) }));
+    for (const v of n.broken) if (v.target) {
+      (v.target.owner.hits ??= new Map()).set(v.id, [...(v.target.owner.hits.get(v.id) || []), n]);
+      link(n, v.target.owner, 'Challenges', 'Challenged by', 'breaks');
+    }
+    link(n, byId.get(n.raw.explanation_theory_id), 'Explained by', 'Explains', 'explains');
+  }
+
+  for (const n of nodes) {
+    n.people = list(n.raw.people).map(id => people[id] || { person_id: id, name: id });
+    n.papers = list(n.raw.papers).map(id => papers[id]).filter(Boolean);
+    n.tags = list(n.raw.tags).map(id => tags[id] || { tag_id: id, name: id });
+    const pid = new Set(list(n.raw.people));
+    n.awards = awards.filter(a => a.theory_id === n.id ||
+      (a.year === n.raw.nobel_year && /nobel-physics/.test(a.prize_id) && list(a.people).some(p => pid.has(p))));
+    n.search = [n.name, n.summary, n.group, n.year, ...n.people.map(p => p.name), ...n.papers.map(p => p.title), ...n.tags.map(t => t.name)].join(' ').toLowerCase();
+  }
+  // Weaker ties: shared people, papers and tags
+  for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+    const a = nodes[i], b = nodes[j];
+    const via = [
+      ...a.people.filter(p => b.people.some(q => q.person_id === p.person_id)).map(p => p.name),
+      ...a.papers.filter(p => b.papers.includes(p)).map(p => p.title),
+      ...a.tags.filter(t => b.tags.some(u => u.tag_id === t.tag_id)).map(t => t.name),
+    ];
+    if (via.length && !a.links.some(l => l.to === b)) { a.kin.push({ to: b, via }); b.kin.push({ to: a, via }); }
+  }
+
+  // Colour: half calendar, half order, so the crowded twentieth century still separates
+  const years = [...new Set(nodes.map(n => n.year))].sort((a, b) => a - b), y0 = years[0], y1 = years.at(-1);
+  const pos = y => mix((y - y0) / (y1 - y0), years.indexOf(y) / (years.length - 1), .5);
+  const colour = f => `oklch(0.8 0.125 ${mix(22, 300, f).toFixed(1)})`;
+  for (const n of nodes) {
+    n.colour = colour(pos(n.year));
+    n.metric = {
+      year: n.year, links: n.links.length,
+      assumptions: list(n.raw.assumptions).length + list(n.raw.postulates).length,
+      claims: list(n.raw.claims).length + list(n.raw.predictions).length,
+      challenges: n.links.filter(l => l.rel === 'Challenged by').length,
+    };
+  }
+  $('y0').textContent = y0; $('y1').textContent = y1;
+  const r = $('ramp'); r.width = 200; r.height = 1;
+  const rc = r.getContext('2d');
+  for (let i = 0; i < 200; i++) { rc.fillStyle = colour(i / 199); rc.fillRect(i, 0, 1, 1); }
+  nodes.sort((a, b) => a.year - b.year || a.name.localeCompare(b.name));
+  nodes.forEach((n, i) => n.order = i);
+}
+
+/* ================= Cards ================= */
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+function midText(n) {
+  const m = n.metric;
+  if (n.type === 'anomaly') return n.links.some(l => l.rel === 'Explained by') || n.raw.explanation ? '' : 'No explanation recorded';
+  return [m.assumptions && plural(m.assumptions, 'assumption'), m.claims && plural(m.claims, 'claim'),
+    m.challenges && plural(m.challenges, 'anomaly', 'anomalies')].filter(Boolean).join(', ');
+}
+function makeCard(n) {
+  const el = document.createElement('div');
+  el.className = 'card ' + n.type;
+  el.dataset.id = n.id;
+  el.style.setProperty('--c', n.colour);
+  el.innerHTML = `<div class="bar"></div><div class="in"><div class="head">
+      <div class="acts"><button data-act="close">Zoom out</button><button data-act="orbit">Show in orbit</button></div>
+      <div class="kind">${esc(n.group)}, ${esc(n.year)}</div>
+      <button class="title" tabindex="-1">${esc(n.name)}</button><span class="val"></span></div>
+    <p class="sum">${esc(n.summary)}</p>
+    <div class="mid"><p>${esc(midText(n))}</p><div class="links">${n.links.map(l =>
+      `<button tabindex="-1" data-go="${esc(l.to.id)}">${esc(l.rel)} ${esc(l.to.name)}</button>`).join('')}</div></div>
+    <div class="body"></div></div>`;
+  n.el = el; n.title = el.querySelector('.title'); n.valEl = el.querySelector('.val'); n.body = el.querySelector('.body');
+  n.title.addEventListener('focus', () => { if (n.title.matches(':focus-visible') && !immersed) setFocus(n, true); });
+  stage.append(el);
+}
+const goBtn = (n, note) => `<button class="go" data-go="${esc(n.id)}"><i class="${n.type === 'anomaly' ? 'dark' : ''}" style="--c:${n.colour}"></i><span>${esc(n.name)}</span>${note ? `<small>${esc(note)}</small>` : ''}</button>`;
+const section = (title, items) => items.length ? `<section><h2>${title}</h2><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul></section>` : '';
+const ext = (url, text) => /^https?:\/\//i.test(url || '') ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
+const wiki = name => 'https://en.wikipedia.org/wiki/' + encodeURIComponent(name.replace(/ /g, '_'));
+const words = s => s ? String(s).replace(/_/g, ' ').replace(/^./, c => c.toUpperCase()) : '';
+
+function fillBody(n) {
+  if (n.filled) return;
+  n.filled = true;
+  const r = n.raw;
+  const hits = id => (n.hits?.get(id) || []).map(a => `<div class="hit"><button class="go" data-go="${esc(a.id)}">Challenged by ${esc(a.name)}</button></div>`).join(' ');
+  const say = (s, note, id) => `<p>${esc(s)}</p>${note ? `<small>${esc(note)}</small>` : ''}${id ? hits(id) : ''}`;
+  let one, two;
+  if (n.type === 'theory') {
+    one = section('Postulates', list(r.postulates).map(p => say(p.statement, p.formulation_year && `Formulated ${p.formulation_year}`))) +
+      section('Assumptions', list(r.assumptions).map(a => say(a.statement, a.rationale, a.assumption_id)));
+    two = section('Claims', list(r.claims).map(c => say(c.statement, [words(c.status), c.verification_year].filter(Boolean).join(', '), c.claim_id))) +
+      section('Predictions', list(r.predictions).map(p => say(p.statement, [words(p.status), p.prediction_year && `predicted ${p.prediction_year}`, p.verification_method].filter(Boolean).join('. '))));
+  } else {
+    one = section('What it breaks', n.broken.map(v =>
+      `<p>${esc(v.target?.statement || v.violation_description || v.id)}</p>` +
+      (v.target && v.violation_description ? `<small>${esc(v.violation_description)}</small>` : '') +
+      (v.target ? `<small>${v.what} of ${esc(v.target.owner.name)}</small>` : '')));
+    const by = n.links.filter(l => l.rel === 'Explained by').map(l => goBtn(l.to, String(l.to.year)));
+    if (r.explanation) by.push(`<p>${esc(r.explanation)}</p>`);
+    two = section(by.length ? 'Explained by' : 'Explanation', by.length ? by : ['<p>None recorded in the knowledge base.</p>']);
+  }
+  const three = section('Linked', n.links.map(l => goBtn(l.to, `${l.rel}, ${l.to.year}`))) +
+    section('People', n.people.map(p => ext(wiki(p.name), p.name) + (p.birth_year ? `<small>${esc(p.birth_year)} to ${esc(p.death_year || 'present')}</small>` : ''))) +
+    section('Papers', n.papers.map(p => ext(p.link, p.title) + `<small>${esc(p.year)}</small>`)) +
+    section('Prizes', n.awards.length ? n.awards.map(a => say(a.description, `${/kyoto/.test(a.prize_id) ? 'Kyoto Prize' : 'Nobel Prize in Physics'}, ${a.year}`))
+      : r.nobel_year ? [`Nobel Prize in Physics, ${esc(r.nobel_year)}`] : []) +
+    section('Tags', n.tags.map(t => say(t.name, t.explanation))) +
+    section('Also related', n.kin.slice().sort((a, b) => b.via.length - a.via.length).slice(0, 8).map(k => goBtn(k.to, 'Shares ' + k.via.slice(0, 2).join(', ')))) +
+    (n.type === 'theory' ? section('Read more', [ext(wiki(n.name), 'Look up on Wikipedia')]) : '');
+  n.body.innerHTML = `<div class="cols">${[one, two].filter(Boolean).map(c => `<div>${c}</div>`).join('')}<div>${three}</div></div>`;
+}
+
+/* ================= Views: each only assigns a resting place and size ================= */
+const sorted = () => nodes.slice().sort((a, b) => sort === 'year' ? a.order - b.order : b.metric[sort] - a.metric[sort] || a.order - b.order);
+const layouts = {
+  // Years keep their order and stretch only where cards would otherwise collide
+  timeline() {
+    const across = W >= 1000, lanes = LANES.map((_, l) => nodes.filter(n => n.lane === l));
+    const years = [...new Set(nodes.map(n => n.year))];
+    const HEAD = 22, AXIS = 30, rowH = H > 600 ? 37 : 31; // taller rows fit two-line names
+    const rows = lanes.map(() => across ? 2 : 1);
+    if (across) for (let left = Math.floor((H - AXIS - HEAD * 4 - 8) / rowH) - 8; left > 0; left--) {
+      let k = 0; lanes.forEach((l, i) => { if (l.length / rows[i] > lanes[k].length / rows[k]) k = i; }); rows[k]++;
+    }
+    const start = across ? 16 : HEAD + 4, avail = (across ? W - 16 : H - 8) - start;
+    const solve = (size, s) => {
+      const ends = rows.map(r => Array(r).fill(0)), at = new Map(), place = new Map();
+      let p = 0, prev = years[0], end = 0;
+      for (const y of years) {
+        p += s * (y - prev); prev = y;
+        const here = lanes.map(l => l.filter(n => n.year === y));
+        here.forEach((g, l) => { if (g.length) p = Math.max(p, ends[l].slice().sort((a, b) => a - b)[Math.min(g.length, rows[l]) - 1]); });
+        at.set(y, p);
+        here.forEach((g, l) => g.forEach(n => {
+          const r = ends[l].indexOf(Math.min(...ends[l])), q = Math.max(p, ends[l][r]);
+          ends[l][r] = q + size; place.set(n, [q, r]); end = Math.max(end, q + size);
+        }));
+      }
+      return { at, place, end };
+    };
+    let size = across ? 168 : 28;
+    const least = across ? 96 : 21;
+    while (size > least && solve(size, 0).end > avail * .93) size -= across ? 6 : 1;
+    let lo = 0, hi = 20;
+    for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; solve(size, m).end > avail ? hi = m : lo = m; }
+    const sol = solve(size, lo), tops = [];
+    let y = 4;
+    rows.forEach(r => { tops.push(y); y += HEAD + r * rowH; });
+    const spare = across ? Math.max(0, H - AXIS - y) / 4 : 0, gutter = 38, colW = (W - gutter - 6) / 4;
+    for (const [n, [q, r]] of sol.place) {
+      if (across) { n.w = size - 6; n.h = rowH - 5; n.x = start + q + n.w / 2; n.y = tops[n.lane] + n.lane * spare + HEAD + r * rowH + n.h / 2; }
+      else { n.w = colW - 4; n.h = size - 3; n.x = gutter + n.lane * colW + n.w / 2; n.y = start + q + n.h / 2; }
+    }
+    decor = { across, tops: tops.map((t, i) => t + i * spare), colW, gutter, ticks: years.map(yr => ({ yr, p: start + sol.at.get(yr) })) };
+    return { w: Math.max(W, across ? start + sol.end + 10 : 0), h: Math.max(H, across ? 0 : start + sol.end + 8) };
+  },
+  // Direct links inside, shared people/papers/tags next, everything else outside
+  orbit() {
+    centre ??= byId.get('general-relativity') || nodes[0];
+    const near = new Set(centre.links.map(l => l.to)), kin = new Set(centre.kin.map(k => k.to));
+    const rings = [nodes.filter(n => near.has(n)), nodes.filter(n => kin.has(n) && !near.has(n)),
+      nodes.filter(n => n !== centre && !near.has(n) && !kin.has(n))];
+    const cw = clamp(W * .11, 82, 156), ch = 26, cx = W / 2, cy = H / 2;
+    Object.assign(centre, { x: cx, y: cy, w: cw * 1.25, h: 42 });
+    const f = W < 760 ? [[.76, .5], [1.1, .78], [1.24, .97]] : [[.38, .4], [.68, .7], [1, .97]];
+    decor = { rings: [] };
+    rings.forEach((g, i) => {
+      const rx = (W / 2 - cw / 2 - 8) * f[i][0], ry = (H / 2 - 22) * f[i][1];
+      decor.rings.push({ rx, ry, n: g.length, label: ['Directly linked', 'Shares people, papers or tags', 'Everything else'][i] });
+      if (!g.length) return;
+      // Walk the ellipse in units of "one chip" so labels never collide
+      const N = 720, acc = [0], pt = k => { const a = k / N * 2 * Math.PI - Math.PI / 2; return [Math.cos(a) * rx, Math.sin(a) * ry]; };
+      for (let k = 1; k <= N; k++) { const [a, b] = pt(k - 1), [c, d] = pt(k); acc.push(acc[k - 1] + Math.max(Math.abs(c - a) / (cw + 6), Math.abs(d - b) / (ch + 5))); }
+      const dots = acc[N] < g.length || (W < 760 && i > 0); // no room for a label: a dot
+      g.forEach((n, j) => {
+        const want = (j + .5) / g.length * acc[N]; let k = 0; while (acc[k] < want) k++;
+        const [x, y] = pt(k);
+        Object.assign(n, { x: cx + x, y: cy + y, w: dots ? 16 : cw, h: dots ? 16 : ch });
+      });
+    });
+    return { w: W, h: H };
+  },
+  grid() {
+    const g = sorted(), cols = Math.max(2, Math.floor((W - 24) / 172)), rows = Math.ceil(g.length / cols);
+    const cw = (W - 24) / cols, rh = Math.max(26, (H - 20) / rows);
+    g.forEach((n, i) => Object.assign(n, { x: 12 + cw * (i % cols + .5), y: 10 + rh * (Math.floor(i / cols) + .5), w: cw - 8, h: Math.min(76, rh - (rh > 40 ? 8 : 4)) }));
+    decor = {};
+    return { w: W, h: Math.max(H, rows * rh + 20) };
+  },
+  spectrum() {
+    const g = sorted(), rh = Math.max(12.4, (H - 16) / g.length), w = Math.min(680, W - 20);
+    g.forEach((n, i) => Object.assign(n, { x: W / 2, y: 8 + rh * (i + .5), w, h: rh - 1 }));
+    decor = {};
+    return { w: W, h: Math.max(H, g.length * rh + 16) };
+  },
+};
+function arrange() {
+  W = stage.clientWidth; H = stage.clientHeight;
+  if (!nodes.length || !W || !H) return;
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  for (const c of [under, over]) {
+    const w = Math.round(W * dpr), h = Math.round(H * dpr);
+    if (c.canvas.width !== w || c.canvas.height !== h) { c.canvas.width = w; c.canvas.height = h; }
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  world = layouts[view]();
+  const ranked = view === 'grid' || view === 'spectrum', top = Math.max(1, ...nodes.map(n => n.metric[sort]));
+  stage.className = view + (ranked ? ' showval' : '');
+  $('sortWrap').hidden = !ranked;
+  for (const n of nodes) {
+    n.valEl.textContent = n.metric[sort];
+    n.el.style.setProperty('--v', sort === 'year' ? 1 : n.metric[sort] / top);
+  }
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
+  bound(); wake();
+}
+
+/* ================= Camera, focus and motion ================= */
+function bound() {
+  cam.tz = clamp(cam.tz, 1, ZMAX);
+  cam.tx = clamp(cam.tx, W - world.w * cam.tz, 0); cam.ty = clamp(cam.ty, H - world.h * cam.tz, 0);
+}
+function zoomTo(z, px = W / 2, py = H / 2) {
+  z = clamp(z, 1, ZMAX);
+  if (z > cam.tz && focus && !immersed) { immersed = focus; last = focus; }
+  const k = z / cam.tz;
+  cam.tx = px - (px - cam.tx) * k; cam.ty = py - (py - cam.ty) * k; cam.tz = z;
+  bound(); wake(); sync();
+}
+function centreOn(n) { cam.tx = W / 2 - n.x * cam.tz; cam.ty = H / 2 - n.y * cam.tz; bound(); }
+function setFocus(n, pin = false) {
+  pinned = !!n && pin;
+  if (n) last = n;
+  if (n === focus) return;
+  focus = n; mark(); wake();
+}
+function mark() {
+  const near = focus && new Set(focus.links.map(l => l.to)), lead = focus || last || nodes[0];
+  for (const n of nodes) {
+    n.off = !!query && !n.search.includes(query);
+    n.el.classList.toggle('focus', n === focus);
+    n.el.classList.toggle('dim', !!focus && n !== focus && !near.has(n) && !n.off);
+    n.el.classList.toggle('off', n.off && n !== focus);
+    n.title.tabIndex = n === lead ? 0 : -1;
+  }
+}
+function open(n) {               // also travels from one open card to another
+  immersed = n; setFocus(n, true);
+  n.body.scrollTop = 0;
+  cam.tz = ZMAX; centreOn(n); mark(); wake(); sync(true);
+}
+function close() {
+  if (view === 'orbit' && immersed && centre !== immersed) { centre = immersed; arrange(); }
+  pinned = !!focus; cam.tz = 1; bound(); wake(); sync(true);
+}
+const isOpen = () => !!immersed && cam.tz > 2.6;
+
+let raf = 0, before = 0;
+function wake() { if (!raf && nodes.length && W) { before = performance.now(); raf = requestAnimationFrame(frame); } }
+function frame(now) {
+  raf = 0;
+  const dt = Math.min(.05, Math.max(.001, (now - before) / 1000)); before = now;
+  const ease = r => reduced.matches ? 1 : 1 - Math.exp(-r * dt);
+  let moving = 0;
+  const step = (o, k, to, e) => { const d = to - o[k]; if (Math.abs(d) < (k === 'z' ? .0008 : .08)) o[k] = to; else { o[k] += d * e; moving = 1; } };
+  const ce = ease(11), ne = ease(13);
+  step(cam, 'z', cam.tz, ce); step(cam, 'x', cam.tx, ce); step(cam, 'y', cam.ty, ce);
+  if (immersed && cam.tz < 1.08 && cam.z < 1.12) { immersed = null; mark(); }
+  const z = cam.z, G = immersed ? smooth((z - 1.08) / 2.2) : 0;
+
+  const F = immersed || focus, inList = view === 'spectrum';
+  for (const n of nodes) {
+    n.bx = n.x * z + cam.x; n.by = n.y * z + cam.y;
+    n.bw = Math.min(n.w * z, Math.max(n.w, 300)); n.bh = Math.min(n.h * z, Math.max(n.h, 190));
+    let w = n.bw, h = n.bh;
+    if (n === F) {
+      w = Math.max(w, Math.min(inList ? n.w : 330, W - 16)); h = Math.max(h, Math.min(inList ? 206 : 250, H - 16));
+      if (n === immersed) { w = mix(w, W, G); h = mix(h, H, G); }
+    }
+    n.goalW = w; n.goalH = h;
+  }
+  // The focal card takes room in proportion to where it sits, so it never leaves the stage or the
+  // pointer. Cards above and below give way: near ones keep their size, far ones compress.
+  let L = 0, T = 0, R = 0, B = 0, t0 = 0, b0 = 0;
+  if (F) {
+    if (F.cw === undefined) { F.cw = F.bw; F.ch = F.bh; }
+    step(F, 'cw', F.goalW, ne); step(F, 'ch', F.goalH, ne);
+    const l0 = F.bx - F.bw / 2; t0 = F.by - F.bh / 2; b0 = t0 + F.bh;
+    const u = clamp(l0 / Math.max(1, W - F.bw), 0, 1), v = clamp(t0 / Math.max(1, H - F.bh), 0, 1);
+    L = l0 - (F.cw - F.bw) * u; T = t0 - (F.ch - F.bh) * v;
+    if (F.cw <= W) L = clamp(L, 0, W - F.cw);
+    if (F.ch <= H) T = clamp(T, 0, H - F.ch);
+    R = L + F.cw; B = T + F.ch;
+  }
+  for (const n of nodes) {
+    let x = n.bx, y = n.by, w = n.goalW, h = n.goalH;
+    if (n === F) { x = (L + R) / 2; y = (T + B) / 2; }
+    else if (F && x + w / 2 > L - 4 && x - w / 2 < R + 4) {
+      const up = y < F.by || (y === F.by && n.order < F.order);
+      const from = up ? t0 : H - b0, to = up ? T - 3 : H - B - 3, d = up ? t0 - y - h / 2 : y - h / 2 - b0;
+      if (from > 4 && d > -h * 1.5 && to < from) {
+        const s = Math.max(.02, to / from), a = 1 / s, q = clamp(d / from, 0, 1), den = 1 + (a - 1) * q;
+        const nd = to * (a * q / den) + Math.max(0, d - from);
+        h *= clamp(s * a / (den * den), .3, 1);
+        y = up ? T - 3 - nd - h / 2 : B + 3 + nd + h / 2;
+      } else if (to <= 4 || d <= 0) y = up ? T - h / 2 - 3 : B + h / 2 + 3;
+    }
+    if (n.sx === undefined) { n.sx = x; n.sy = y; n.cw = w; n.ch = h; }
+    if (n !== F) { step(n, 'cw', w, ne); step(n, 'ch', h, ne); }
+    step(n, 'sx', x, ne); step(n, 'sy', y, ne);
+    const full = n === immersed && G > .97;
+    const s = n.el.style;
+    s.width = (full ? W : n.cw).toFixed(1) + 'px'; s.height = (full ? H : n.ch).toFixed(1) + 'px';
+    s.transform = full ? 'none' : `translate(${(n.sx - n.cw / 2).toFixed(1)}px,${(n.sy - n.ch / 2).toFixed(1)}px)`;
+    s.zIndex = n === immersed ? 900 : n === F ? 800 : n.ch > n.bh + 30 ? 700 : 1;
+    n.el.classList.toggle('open', n === immersed && G > .5);
+    if (n === immersed && G > .15) fillBody(n);
+  }
+  draw(G);
+  const s = Math.round(Math.log(cam.tz) / Math.log(ZMAX) * 100);
+  if (document.activeElement !== $('zoom') || !sliding) $('zoom').value = s;
+  if (moving) raf = requestAnimationFrame(frame);
+}
+
+/* ================= Wires, lanes, rings and the year axis ================= */
+let inkC = '#000', softC = '#666', lineC = '#ccc', bgC = '#fff';
+function readTheme() {
+  const probe = v => { stage.style.color = `var(${v})`; const c = getComputedStyle(stage).color; stage.style.color = ''; return c; };
+  inkC = probe('--ink'); softC = probe('--soft'); lineC = probe('--line'); bgC = probe('--bg');
+}
+function draw(G) {
+  over.clearRect(0, 0, W, H); ctx = under; ctx.clearRect(0, 0, W, H);
+  if (G > .97) return;
+  const z = cam.z, X = x => x * z + cam.x, Y = y => y * z + cam.y, font = getComputedStyle(document.body).fontFamily;
+  for (const c of [over, under]) { c.font = `13px ${font}`; c.lineWidth = 1; c.textBaseline = 'middle'; c.setLineDash([]); }
+  const text = (s, x, y, align = 'left', c = softC) => { ctx.fillStyle = c; ctx.textAlign = align; ctx.fillText(s, x, y); };
+
+  if (view === 'orbit') for (const r of decor.rings) {
+    ctx.strokeStyle = lineC; ctx.beginPath(); ctx.ellipse(X(W / 2), Y(H / 2), r.rx * z, r.ry * z, 0, 0, 7); ctx.stroke();
+  }
+  for (const n of nodes) for (const l of n.links) {
+    if (n.order > l.to.order) continue;
+    const m = l.to, on = focus && (n === focus || m === focus);
+    ctx.globalAlpha = on ? 1 : focus ? .12 : l.kind === 'part' ? .28 : .6;
+    if (!on && (n.off || m.off)) ctx.globalAlpha = .06;
+    ctx.strokeStyle = on || l.kind !== 'part' ? inkC : softC;
+    ctx.lineWidth = on ? 1.8 : 1;
+    ctx.setLineDash(l.kind === 'breaks' ? [5, 4] : []);
+    const dx = m.sx - n.sx, dy = m.sy - n.sy;
+    ctx.beginPath(); ctx.moveTo(n.sx, n.sy);
+    if (view === 'spectrum') { // same column: bow out to the side
+      const e = n.sx + Math.max(n.w, 60) / 2, bow = clamp(Math.abs(dy) * .35, 14, Math.max(14, W - e - 8));
+      ctx.moveTo(e, n.sy); ctx.bezierCurveTo(e + bow, n.sy, e + bow, m.sy, e, m.sy);
+    } else if (Math.abs(dx) > Math.abs(dy)) ctx.bezierCurveTo(n.sx + dx / 2, n.sy, n.sx + dx / 2, m.sy, m.sx, m.sy);
+    else ctx.bezierCurveTo(n.sx, n.sy + dy / 2, m.sx, n.sy + dy / 2, m.sx, m.sy);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1; ctx.setLineDash([]); ctx.lineWidth = 1;
+
+  if (view === 'orbit') for (const r of decor.rings) if (r.n) {
+    const y = Y(H / 2 - r.ry), w = ctx.measureText(r.label).width;
+    const ly = clamp(y - 1, 9, H), lx = X(W / 2);
+    ctx.fillStyle = bgC; ctx.fillRect(lx - w / 2 - 6, ly - 9, w + 12, 18); text(r.label, lx, ly, 'center');
+  }
+  if (view === 'timeline') {
+    let lastP = -99;
+    if (decor.across) {
+      decor.tops.forEach((t, i) => {
+        if (i) { ctx.strokeStyle = lineC; ctx.beginPath(); ctx.moveTo(0, Y(t)); ctx.lineTo(W, Y(t)); ctx.stroke(); }
+        const w = ctx.measureText(LANES[i]).width;
+        ctx.fillStyle = bgC; ctx.fillRect(12, Y(t) + 3, w + 8, 17); text(LANES[i], 16, Y(t) + 12);
+      });
+      ctx = over;
+      ctx.fillStyle = bgC; ctx.fillRect(0, H - 26, W, 26);
+      ctx.strokeStyle = softC; ctx.beginPath(); ctx.moveTo(0, H - 26); ctx.lineTo(W, H - 26); ctx.stroke();
+      for (const k of decor.ticks) {
+        const p = X(k.p), on = focus?.year === k.yr;
+        ctx.strokeStyle = on ? inkC : softC; ctx.beginPath(); ctx.moveTo(p, H - 26); ctx.lineTo(p, H - (on ? 16 : 20)); ctx.stroke();
+        if (p - lastP > 40 && p < W - 30) { text(k.yr, p, H - 9); lastP = p; }
+      }
+    } else {
+      for (const k of decor.ticks) { const p = Y(k.p) + 11; if (p - lastP > 17) { text(k.yr, 4, p); lastP = p; } }
+      ctx = over;
+      ctx.fillStyle = bgC; ctx.fillRect(0, 0, W, 24);
+      ['Classical', 'Relativity', 'Quantum', 'Anomalies'].forEach((s, i) => text(s, X(decor.gutter + i * decor.colW), 13));
+    }
+  }
+}
+
+/* ================= Input: mouse, touch, wheel and keyboard share the same moves ================= */
+const cardAt = e => byId.get(e.target.closest?.('.card')?.dataset.id);
+let dwell = 0, wanted, sliding = false;
+function want(n, ms) {           // small dwell so crossing the canvas does not flicker
+  if (n === wanted && dwell) return;
+  clearTimeout(dwell); wanted = n;
+  dwell = setTimeout(() => { dwell = 0; if (!immersed) setFocus(n); }, ms);
+}
+const calm = () => { clearTimeout(dwell); dwell = 0; };
+const touches = new Map();
+let press = null, pinch = null;
+
+stage.addEventListener('pointerdown', e => {
+  if (e.button || !nodes.length) return;
+  touches.set(e.pointerId, e);
+  if (touches.size === 2) {
+    const [a, b] = [...touches.values()], r = stage.getBoundingClientRect();
+    pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), z: cam.tz };
+    press = null; calm();
+    if (!focus) {
+      const mx = (a.clientX + b.clientX) / 2 - r.left, my = (a.clientY + b.clientY) / 2 - r.top;
+      setFocus(nodes.reduce((p, n) => Math.hypot(n.sx - mx, n.sy - my) < Math.hypot(p.sx - mx, p.sy - my) ? n : p), true);
+    }
+    return;
+  }
+  press = { x: e.clientX, y: e.clientY, cx: cam.tx, cy: cam.ty, moved: false, card: cardAt(e), was: focus,
+    touch: e.pointerType === 'touch', inBody: !!e.target.closest('.body') };
+});
+addEventListener('pointermove', e => {
+  if (touches.has(e.pointerId)) touches.set(e.pointerId, e);
+  if (pinch && touches.size === 2) {
+    const [a, b] = [...touches.values()], r = stage.getBoundingClientRect();
+    zoomTo(pinch.z * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch.d, (a.clientX + b.clientX) / 2 - r.left, (a.clientY + b.clientY) / 2 - r.top);
+    return;
+  }
+  if (press && !press.inBody) {
+    const dx = e.clientX - press.x, dy = e.clientY - press.y;
+    if (!press.moved && Math.hypot(dx, dy) > (press.touch ? 10 : 5)) { press.moved = true; calm(); }
+    if (!press.moved || isOpen()) return;
+    if (cam.tz > 1.02 || world.h > H + 1 || world.w > W + 1) {
+      stage.classList.add('panning');
+      cam.tx = press.cx + dx; cam.ty = press.cy + dy; bound(); cam.x = cam.tx; cam.y = cam.ty; wake();
+    } else if (press.touch) {    // nothing to pan: the finger becomes the lens
+      const n = byId.get(document.elementFromPoint(e.clientX, e.clientY)?.closest('.card')?.dataset.id);
+      if (n && n !== focus) setFocus(n, true);
+    }
+    return;
+  }
+  if (e.pointerType === 'touch' || immersed || !nodes.length || !stage.contains(e.target)) return;
+  const n = cardAt(e);
+  if (n === focus && n) { calm(); pinned = false; }
+  else if (n) want(n, focus ? 110 : 60);
+  else if (focus && !pinned) want(null, 180);
+  else if (!focus) calm();
+});
+function release(e) {
+  touches.delete(e.pointerId);
+  if (touches.size < 2) pinch = null;
+  stage.classList.remove('panning');
+  if (e.type === 'pointercancel') press = null;
+}
+addEventListener('pointerup', release); addEventListener('pointercancel', release);
+stage.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch' && !immersed && !pinned && focus) want(null, 180); });
+
+stage.addEventListener('click', e => {
+  const p = press; press = null;
+  if (p?.moved || !nodes.length) return;
+  calm();
+  const go = e.target.closest('[data-go]'), act = e.target.closest('[data-act]')?.dataset.act, n = cardAt(e);
+  if (go) { const to = byId.get(go.dataset.go); isOpen() ? open(to) : setFocus(to, true); to.title.focus({ preventScroll: true }); return; }
+  if (act === 'close') return close();
+  if (act === 'orbit') { centre = n; setView('orbit'); close(); return; }
+  if (e.target.closest('a')) return;
+  if (!n) { immersed ? close() : setFocus(null); return; }
+  if (n === immersed && isOpen()) return;
+  if (p?.touch && p.was !== n) setFocus(n, true); else open(n);
+});
+
+let wheelAt = 0;
+stage.addEventListener('wheel', e => {
+  e.preventDefault();
+  if (!nodes.length) return;
+  const dy = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? H : 1), fresh = e.timeStamp - wheelAt > 260;
+  wheelAt = e.timeStamp;
+  const body = e.target.closest('.body');
+  if (body && isOpen() && !e.ctrlKey) { // reading: scroll first, a new push past the end zooms out
+    const max = body.scrollHeight - body.clientHeight;
+    if (!(dy > 0 && body.scrollTop >= max - 1 && fresh)) { body.scrollTop += dy; return; }
+  }
+  const r = stage.getBoundingClientRect();
+  if (!focus && dy < 0) { const n = cardAt(e); if (n) { calm(); setFocus(n); } }
+  zoomTo(cam.tz * Math.exp(-clamp(dy, -160, 160) * (e.ctrlKey ? .01 : .0022)), e.clientX - r.left, e.clientY - r.top);
+}, { passive: false });
+
+const nudge = k => { if (k > 1 && !focus && last) setFocus(last, true); const n = immersed || focus; zoomTo(cam.tz * k, n ? n.sx : W / 2, n ? n.sy : H / 2); };
+$('inn').onclick = () => nudge(1.45); $('out').onclick = () => nudge(1 / 1.45);
+$('zoom').addEventListener('input', e => { sliding = true; nudge(Math.pow(ZMAX, e.target.value / 100) / cam.tz); });
+$('zoom').addEventListener('change', () => sliding = false);
+
+addEventListener('keydown', e => {
+  if (!nodes.length || e.ctrlKey || e.metaKey || e.altKey) return;
+  const field = e.target.matches('input, select');
+  if (e.key === 'Escape') {
+    if (immersed) close(); else if (query) { $('q').value = ''; search(''); } else setFocus(null);
+    return;
+  }
+  if (field) return;
+  const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (dir) {
+    if (isOpen()) {
+      if (!dir[0]) { immersed.body.scrollTop += dir[1] * 60; e.preventDefault(); return; }
+      const n = nodes[(immersed.order + dir[0] + nodes.length) % nodes.length]; open(n); n.title.focus({ preventScroll: true });
+    } else {
+      const from = focus || last;
+      let best = from ? null : nodes[0], cost = Infinity;
+      if (from) for (const n of nodes) {
+        if (n === from || n.off) continue;
+        const dx = n.x - from.x, dy = n.y - from.y, along = dx * dir[0] + dy * dir[1], off = Math.abs(dx * dir[1]) + Math.abs(dy * dir[0]);
+        if (along > 1 && along + off * 2.5 < cost) { cost = along + off * 2.5; best = n; }
+      }
+      if (best) { calm(); setFocus(best, true); if (cam.tz > 1.02) centreOn(best); best.title.focus({ preventScroll: true }); }
+    }
+    e.preventDefault();
+  } else if (e.key === '/') { $('q').focus(); e.preventDefault(); }
+  else if (e.key === '+' || e.key === '=') nudge(1.3);
+  else if (e.key === '-') nudge(1 / 1.3);
+  else if (VIEWS[e.key - 1]) setView(VIEWS[e.key - 1]);
+});
+
+function setView(v) {
+  if (!VIEWS.includes(v)) return;
+  if (v === 'orbit' && v !== view && (focus || last)) centre = focus || last;
+  view = v;
+  if (immersed && isOpen()) { arrange(); centreOn(immersed); } else { cam.tz = 1; arrange(); }
+  sync();
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => setView(b.dataset.view));
+$('sort').onchange = e => { sort = e.target.value; arrange(); sync(); };
+function search(s) {
+  query = s.trim().toLowerCase();
+  mark(); wake(); sync();
+  const hits = nodes.filter(n => !n.off).length;
+  $('count').textContent = query ? (hits ? plural(hits, 'match', 'matches') : 'No matches') : '';
+}
+$('q').addEventListener('input', e => search(e.target.value));
+$('q').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !query) return;
+  const hits = nodes.filter(n => !n.off), n = hits[(hits.indexOf(focus) + 1) % hits.length];
+  if (n) isOpen() ? open(n) : setFocus(n, true);
+});
+
+/* ================= Address: every state is a link, Back zooms out ================= */
+let ready = false;
+const address = () => {
+  const p = new URLSearchParams();
+  if (view !== 'timeline') p.set('view', view);
+  if (sort !== 'year') p.set('sort', sort);
+  if (query) p.set('q', query);
+  if (view === 'orbit' && centre) p.set('centre', centre.id);
+  if (isOpen()) p.set('open', immersed.id);
+  return p.size ? '?' + p : location.pathname;
+};
+function sync(push) {
+  if (!ready) return;
+  const a = address(), now = location.search || location.pathname;
+  if (a !== now) try { history[push ? 'pushState' : 'replaceState'](null, '', a); } catch { /* file:// in some browsers */ }
+}
+function fromAddress() {
+  ready = false;
+  const p = new URLSearchParams(location.search);
+  view = VIEWS.includes(p.get('view')) ? p.get('view') : 'timeline';
+  sort = [...$('sort').options].some(o => o.value === p.get('sort')) ? p.get('sort') : 'year';
+  $('sort').value = sort;
+  centre = byId.get(p.get('centre')) || centre;
+  $('q').value = p.get('q') || ''; search($('q').value);
+  arrange();
+  const n = byId.get(p.get('open'));
+  if (n) open(n); else if (immersed) { cam.tz = 1; bound(); wake(); }
+  ready = true;
+}
+addEventListener('popstate', () => nodes.length && fromAddress());
+
+/* ================= Start ================= */
+(async () => {
+  try {
+    if (typeof getConsolidatedData !== 'function') throw new Error('data/output/consolidated_data.js did not load');
+    build((await getConsolidatedData()).data);
+    nodes.forEach(makeCard);
+    $('msg').hidden = true;
+    readTheme();
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readTheme(); wake(); });
+    fromAddress(); mark();
+    new ResizeObserver(() => { arrange(); if (immersed) centreOn(immersed); }).observe(stage);
+  } catch (err) {
+    console.error(err);
+    $('msg').hidden = false;
+    $('msg').textContent = 'The knowledge base could not be loaded: ' + err.message + '.';
+  }
+})();
+}
+</script>
+</body>
+</html>

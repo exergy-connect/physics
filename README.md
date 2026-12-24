@@ -32,6 +32,18 @@ The application uses:
 - `index.html` - Main application interface
 - `data.js` - Physics knowledge base with theories, years, and summaries
 
+### Continuous view
+
+`continuous.html` is an alternative interface that keeps every theory and anomaly on one canvas, with no pop-ups or page changes. It reads the same `data/output/consolidated_data.js` and needs no build step.
+
+- **Views**: Timeline, Orbit, Grid and Spectrum rearrange the same cards, so you can follow each one as it moves.
+- **Detail**: point at a card to preview it, scroll or pinch to zoom in, click to open it fully. Browser Back returns to the previous card or overview.
+- **Lines**: dashed lines mean an anomaly challenges a theory, dark solid lines mean a theory explains it, and pale lines show which theory belongs to which.
+- **Keyboard**: arrow keys move between cards, Enter opens, Esc zooms out, `1` to `4` switch views, `/` searches.
+- **Links**: the address records the view, sort order, search and open card, for example `continuous.html?view=orbit&open=general-relativity`.
+
+The interaction ideas come from Chuanqi Sun's [Continuous UI for Generative Media](https://github.com/chuanqisun/continuous-ui).
+
 ## 🗺️ How it Works
 
 1. **Browse**: Navigate through the hierarchical tree structure of physics concepts
