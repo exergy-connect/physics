@@ -1,0 +1,19 @@
+{
+  "claim": [
+    {
+      "claim_id": "pif-claim-kac-wiener",
+      "theory_id": "path-integral-formulation",
+      "statement": "Wiener-functional methods give a rigorous probabilistic treatment of relevant heat-equation functionals, which under imaginary-time correspondence provide a rigorous counterpart to the formal Feynman integral for suitable potentials.",
+      "status": "verified",
+      "verification_year": 1949
+    }
+  ],
+  "assumption": [
+    {
+      "assumption_id": "kac-1949-wiener-measure",
+      "theory_id": "path-integral-formulation",
+      "statement": "The relevant path functional is integrated with respect to Wiener measure and the potential/functionals satisfy conditions for the expectation to exist.",
+      "rationale": "This is a real, heat-equation setting. It does not establish an ordinary countably additive measure for the oscillatory real-time weight exp(iS/ℏ)."
+    }
+  ]
+}

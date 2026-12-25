@@ -1,0 +1,1 @@
+Theo Odijk, “Convective Depletion During the Fast Propagation of a Nanosphere Through a Polymer Solution,” arXiv:cond-mat/0312192v2 (2003). Full arXiv text is included locally. The E^5 velocity dependence is an asymptotic model prediction for fields above the stated crossover under the paper’s assumptions.

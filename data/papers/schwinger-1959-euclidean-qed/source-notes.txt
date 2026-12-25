@@ -1,0 +1,1 @@
+J. Schwinger, “Euclidean Quantum Electrodynamics,” Physical Review 115 (1959), 721–731. The source is a Euclidean QED treatment and generating Green functional, not a universal real-time path-integral foundations paper.

@@ -1,0 +1,1 @@
+Primary paper: P. A. M. Dirac, “The Lagrangian in Quantum Mechanics,” Physikalische Zeitschrift der Sowjetunion 3 (1933), 64–72. Analysis is limited to the paper text and its short-time action analogy; it is not attributed the full later path-sum construction.

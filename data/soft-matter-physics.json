@@ -1,0 +1,150 @@
+{
+  "theory": [
+    {
+      "theory_id": "confined-stiff-polymer-physics",
+      "name": "Confined and Entangled Stiff Polymer Physics",
+      "year": 1983,
+      "summary": "Odijk’s scaling treatment describes stiff wormlike chains in narrow pores and entanglement meshes using a deflection length. It separates nearly rigid-rod behavior from the long-chain regime, where confinement is represented by successive deflections and changes polymer free energy and rotational dynamics. The scaling treatment assumes strong confinement relative to persistence length and is not a universal description across all confinement regimes.",
+      "category": "Soft Matter Physics",
+      "papers": [
+        "odijk-1983-confined-stiff-polymers"
+      ],
+      "people": [
+        "theo-odijk"
+      ],
+      "assumptions": [
+        {
+          "assumption_id": "odijk83-strong-confinement",
+          "statement": "The chain is semiflexible and confinement is strong compared with its persistence length, so local configurations consist of weakly bent segments between wall or mesh deflections.",
+          "rationale": "The article’s scaling regimes distinguish the stiff-chain limit from flexible-chain behavior; the deflection picture applies only in its strong-confinement regime."
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "odijk83-deflection-regime",
+          "statement": "A deflection length organizes the equilibrium statistics and confinement free energy of a stiff chain in a cylindrical pore; for chains much longer than this scale the chain behaves as a sequence of deflected stiff segments.",
+          "status": "theoretical"
+        },
+        {
+          "claim_id": "odijk83-dynamics-crossover",
+          "statement": "In an intermediate stiff-polymer entanglement regime, rotational diffusion has a different contour-length scaling from both rigid-rod and flexible-coil limits.",
+          "status": "theoretical"
+        }
+      ]
+    },
+    {
+      "theory_id": "lyotropic-polymer-liquid-crystals",
+      "name": "Lyotropic Polymer Liquid Crystals",
+      "year": 1986,
+      "summary": "Odijk extends Onsager-style virial theory for isotropic–nematic ordering of rodlike macromolecules to account for finite aspect ratio, higher virial effects, charge, semiflexibility, and length polydispersity. The predictions depend on approximations such as virial truncation and idealized interaction models; the paper compares selected predictions with polymer data.",
+      "category": "Soft Matter Physics",
+      "papers": [
+        "odijk-1986-lyotropic-polymer-liquid-crystals"
+      ],
+      "people": [
+        "theo-odijk"
+      ],
+      "assumptions": [
+        {
+          "assumption_id": "odijk86-virial-regime",
+          "statement": "The polymer solution can be represented with orientational distribution functions and a virial expansion of the free energy.",
+          "rationale": "The paper uses virial expansions and Onsager’s second-virial theory as a baseline, then estimates corrections. The author notes that real polymers may not be slender enough for second virial theory to be quantitatively exact."
+        },
+        {
+          "assumption_id": "odijk86-semi-flexible-small-angle",
+          "statement": "The nematic semiflexible-chain treatment uses small angular fluctuations around the director in the regime of strong orientational order.",
+          "rationale": "The paper derives a deflection scale and confinement entropy under this ordered-state approximation."
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "odijk86-beyond-hard-rods",
+          "statement": "Finite aspect ratio, semiflexibility, charge, and polydispersity can alter the isotropic–nematic transition from the ideal hard-rod prediction.",
+          "status": "theoretical"
+        },
+        {
+          "claim_id": "odijk86-deflection-scale",
+          "statement": "For a strongly ordered nematic environment, a semiflexible chain’s confinement free energy is controlled by a deflection scale associated with persistence length and orientational restriction.",
+          "status": "theoretical"
+        },
+        {
+          "claim_id": "odijk86-experimental-comparison",
+          "statement": "The modified theory gives reasonable agreement with selected data for slender polymer chains including schizophyllan and poly(γ-benzyl L-glutamate), within the stated model approximations.",
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "theory_id": "convective-depletion-polymer-solutions",
+      "name": "Convective Depletion in Polymer Solutions",
+      "year": 2003,
+      "summary": "Odijk analyzes the nonlinear depletion layer created as a nanosphere moves rapidly through a semidilute polymer solution. In a self-consistent-field and Rouse-like regime, a high-velocity boundary-layer approximation yields a strong force–velocity relation. For a charged protein driven by a sufficiently high electric field, the model predicts velocity proportional to the fifth power of field, subject to a high-field crossover and the model’s assumptions.",
+      "category": "Soft Matter Physics",
+      "papers": [
+        "odijk-2003-convective-depletion"
+      ],
+      "people": [
+        "theo-odijk"
+      ],
+      "assumptions": [
+        {
+          "assumption_id": "odijk03-nanosphere-semidilute",
+          "statement": "The translating particle is small compared with polymer correlation and hydrodynamic screening lengths, and the polymer solution is semidilute.",
+          "rationale": "These conditions motivate the simplified depletion and hydrodynamic treatment."
+        },
+        {
+          "assumption_id": "odijk03-rouse-high-field",
+          "statement": "Polymer segments near the depletion layer are treated in a Rouse-like, freely draining approximation, with high-velocity boundary-layer asymptotics.",
+          "rationale": "Odijk argues the polymer stress is concentrated near the moving particle and derives the high-field result in this approximation; the paper notes regimes where polymer elasticity and additional effects may matter."
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "odijk03-depletion-boundary-layer",
+          "statement": "At high dimensionless particle speed, convection compresses the polymer-depletion region into a thin boundary layer near the front of the sphere.",
+          "status": "theoretical"
+        },
+        {
+          "claim_id": "odijk03-field-fifth-power",
+          "statement": "For a charged protein in a semidilute polymer solution, the model predicts electrophoretic velocity proportional to the fifth power of electric field only above a stated high-field crossover.",
+          "status": "theoretical"
+        }
+      ]
+    }
+  ],
+  "person": [
+    {
+      "person_id": "theo-odijk",
+      "name": "Theo Odijk"
+    }
+  ],
+  "paper": [
+    {
+      "paper_id": "odijk-1983-confined-stiff-polymers",
+      "title": "The Statistics and Dynamics of Confined or Entangled Stiff Polymers",
+      "year": 1983,
+      "link": "https://doi.org/10.1021/ma00242a015",
+      "authors": [
+        "theo-odijk"
+      ]
+    },
+    {
+      "paper_id": "odijk-1986-lyotropic-polymer-liquid-crystals",
+      "title": "Theory of Lyotropic Polymer Liquid Crystals",
+      "year": 1986,
+      "link": "https://doi.org/10.1021/ma00163a001",
+      "authors": [
+        "theo-odijk"
+      ]
+    },
+    {
+      "paper_id": "odijk-2003-convective-depletion",
+      "title": "Convective Depletion During the Fast Propagation of a Nanosphere Through a Polymer Solution",
+      "year": 2003,
+      "link": "https://arxiv.org/abs/cond-mat/0312192",
+      "authors": [
+        "theo-odijk"
+      ]
+    }
+  ]
+}

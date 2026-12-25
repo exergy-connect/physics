@@ -1,0 +1,36 @@
+{
+  "claim": [
+    {
+      "claim_id": "odijk86-beyond-hard-rods",
+      "theory_id": "lyotropic-polymer-liquid-crystals",
+      "statement": "The isotropic–nematic transition of real lyotropic polymers can differ from the ideal slender hard-rod result because finite aspect ratio, semiflexibility, electrostatic charge, and length bidispersity or polydispersity affect the free energy and coexistence conditions.",
+      "status": "theoretical"
+    },
+    {
+      "claim_id": "odijk86-deflection-scale",
+      "theory_id": "lyotropic-polymer-liquid-crystals",
+      "statement": "For strongly ordered nematic semiflexible polymers, the confinement entropy is extensive in contour length and organized by a deflection length set by persistence length and the angular restriction imposed by the nematic environment.",
+      "status": "theoretical"
+    },
+    {
+      "claim_id": "odijk86-model-comparison",
+      "theory_id": "lyotropic-polymer-liquid-crystals",
+      "statement": "The paper reports reasonable agreement between its modified semiflexible-polymer transition theory and selected data for schizophyllan and poly(γ-benzyl L-glutamate), while noting limitations of the virial approximation for real polymer aspect ratios.",
+      "status": "verified"
+    }
+  ],
+  "assumption": [
+    {
+      "assumption_id": "odijk86-virial-expansion",
+      "theory_id": "lyotropic-polymer-liquid-crystals",
+      "statement": "The solution free energy is represented by an orientational virial expansion, with the Onsager second-virial theory used as a baseline and higher-order corrections considered.",
+      "rationale": "The paper explicitly notes that real polymers are often not slender enough for second-virial theory to be quantitatively exact and that end effects and third-virial corrections can matter."
+    },
+    {
+      "assumption_id": "odijk86-ordered-small-angle",
+      "theory_id": "lyotropic-polymer-liquid-crystals",
+      "statement": "The semiflexible-chain nematic calculation treats small angular fluctuations about the director in the highly ordered regime.",
+      "rationale": "The resulting deflection-scale and confinement-entropy calculation is scoped to that regime; it is not a universal chain model."
+    }
+  ]
+}

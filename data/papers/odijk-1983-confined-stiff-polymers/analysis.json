@@ -1,0 +1,24 @@
+{
+  "claim": [
+    {
+      "claim_id": "odijk83-deflection-regime",
+      "theory_id": "confined-stiff-polymer-physics",
+      "statement": "For a stiff wormlike chain in a narrow cylindrical pore, a deflection length organizes the crossover from nearly rigid-rod behavior to a long-chain regime describable as stiff links between deflections; scaling arguments estimate the confinement free energy.",
+      "status": "theoretical"
+    },
+    {
+      "claim_id": "odijk83-dynamics-crossover",
+      "theory_id": "confined-stiff-polymer-physics",
+      "statement": "For a stiff chain in an entanglement mesh, the paper identifies an intermediate regime between rigid-rod and flexible-chain limits, with a distinct rotational-diffusion scaling.",
+      "status": "theoretical"
+    }
+  ],
+  "assumption": [
+    {
+      "assumption_id": "odijk83-abstract-scope",
+      "theory_id": "confined-stiff-polymer-physics",
+      "statement": "The reported scaling regimes assume the chain is sufficiently stiff relative to pore or mesh dimensions for the deflection description to apply.",
+      "rationale": "The abstract explicitly distinguishes rigid, intermediate stiff-chain, and flexible-chain limits; it does not provide enough text to assess derivations or prefactors."
+    }
+  ]
+}

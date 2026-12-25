@@ -47,46 +47,93 @@
     {
       "theory_id": "path-integral-formulation",
       "name": "Path Integral Formulation",
-      "year": 1948,
-      "summary": "Alternative formulation of quantum mechanics that describes the probability amplitude for a particle to travel between two points as a sum over all possible paths. Each path contributes with a phase proportional to the action along that path. Equivalent to the Schrödinger equation but provides intuitive insights into quantum behavior.",
+      "year": 1933,
+      "summary": "A formulation of quantum mechanics based on transition amplitudes represented, formally, by summing contributions from histories weighted by the action. Dirac's 1933 analysis identified the relation between the short-time quantum transition amplitude and the classical action; it did not yet give Feynman's full configuration-space sum over paths. Feynman developed that construction in 1948 and showed its equivalence to the Schrödinger formulation for the systems treated. The phrase 'path integral' covers distinct settings: real-time oscillatory integrals are generally formal or require a specified regularization, while imaginary-time expressions can be defined using Wiener measure under suitable conditions (Feynman–Kac). Semiclassical stationary-phase approximations connect amplitudes and spectra to classical trajectories; Gutzwiller developed this connection for periodic orbits and chaotic systems.",
       "category": "Quantum Physics",
       "parent_theory_id": "quantum-field-theory",
       "people": [
-        "richard-feynman"
+        "paul-dirac",
+        "richard-feynman",
+        "mark-kac",
+        "martin-gutzwiller"
       ],
       "papers": [
-        "feynman-1948-path-integral"
+        "dirac-1933-lagrangian-qm",
+        "feynman-1948-spacetime-qm",
+        "kac-1949-wiener-functionals",
+        "schwinger-1959-euclidean-qed",
+        "gutzwiller-1971-periodic-orbits",
+        "gutzwiller-1990-chaos",
+        "schwinger-1958-selected-papers-qed"
       ],
       "tags": [
         "time"
       ],
       "assumptions": [
         {
-          "assumption_id": "pif-assumption-1",
-          "statement": "All possible paths between two points contribute to the quantum amplitude",
-          "rationale": "The path integral sums over all possible paths, weighted by the action, to compute quantum amplitudes"
+          "assumption_id": "pif-assumption-configuration-space",
+          "statement": "For the nonrelativistic configuration-space formulation, histories are paths q(t) with fixed endpoint conditions over a specified time interval.",
+          "rationale": "This is the setting of Feynman’s 1948 construction; phase-space, field-theoretic, and constrained formulations use different variables and measures."
         },
         {
-          "assumption_id": "pif-assumption-2",
-          "statement": "Time is absolute in the path integral formulation (though paths can vary in time)",
-          "rationale": "The path integral integrates over paths in spacetime, treating time as a parameter"
+          "assumption_id": "pif-assumption-action-phase",
+          "statement": "In real time, each path contributes a phase exp(i S[q]/ℏ), where S is the action for the specified system.",
+          "rationale": "This is the formal weighting rule; it does not by itself define a countably additive measure over paths."
+        },
+        {
+          "assumption_id": "pif-assumption-regulator",
+          "statement": "A real-time path integral requires a stated limiting, discretization, contour, or other regularization prescription when its formal expression is not an ordinary convergent integral.",
+          "rationale": "The oscillatory weight has unit magnitude and ordinary Wiener measure does not define it as a direct probability integral."
+        },
+        {
+          "assumption_id": "pif-assumption-euclidean-scope",
+          "statement": "The Feynman–Kac/Wiener representation applies after passage to imaginary time and under conditions on the Hamiltonian or potential that ensure the associated semigroup and expectation are defined.",
+          "rationale": "Kac’s result rigorously treats a heat-equation/Wiener-functional counterpart; it should not be described as a general direct rigorous construction of every real-time path integral."
         }
       ],
       "claims": [
         {
-          "claim_id": "pif-claim-1",
-          "statement": "The path integral formulation is equivalent to the Schrödinger equation",
+          "claim_id": "pif-claim-dirac-short-time",
+          "statement": "Dirac related the short-time quantum transition amplitude to the classical action, anticipating the action-based path-integral formulation; this is a precursor, not the complete later sum-over-histories construction.",
+          "status": "verified",
+          "verification_year": 1933
+        },
+        {
+          "claim_id": "pif-claim-feynman-equivalence",
+          "statement": "For the nonrelativistic systems and construction treated by Feynman, the path-integral formulation yields the same transition amplitudes as the Schrödinger formulation.",
           "status": "verified",
           "verification_year": 1948
         },
         {
-          "claim_id": "pif-claim-2",
-          "statement": "Path integrals provide intuitive visualization of quantum interference",
+          "claim_id": "pif-claim-kac-wiener",
+          "statement": "For suitable potentials, imaginary-time evolution admits a Wiener-measure representation (Feynman–Kac), giving a rigorous integral representation of the corresponding heat/Schrödinger semigroup.",
           "status": "verified",
-          "verification_year": 1948
+          "verification_year": 1949
+        },
+        {
+          "claim_id": "pif-claim-gutzwiller",
+          "statement": "In a semiclassical regime, the oscillatory contribution to the density of states of appropriate systems can be expressed in terms of classical periodic orbits, with action, stability, and phase information.",
+          "status": "theoretical"
+        },
+        {
+          "claim_id": "pif-claim-not-universal-measure",
+          "statement": "The formal real-time sum over paths is not automatically a standard measure-theoretic integral; mathematical meaning depends on the system and construction.",
+          "status": "verified"
         }
       ],
-      "children": []
+      "children": [],
+      "postulates": [
+        {
+          "postulate_id": "pif-postulate-amplitude-sum",
+          "statement": "Transition amplitudes add over mutually exclusive alternatives; in the path formulation, histories contribute with action-dependent phase.",
+          "formulation_year": 1948
+        },
+        {
+          "postulate_id": "pif-postulate-classical-limit",
+          "statement": "In the semiclassical limit, stationary-phase contributions are associated with classical solutions of the action principle.",
+          "formulation_year": 1948
+        }
+      ]
     },
     {
       "theory_id": "feynman-diagrams",
@@ -283,23 +330,35 @@
       "name": "Yuri Manin",
       "birth_year": 1937,
       "death_year": 2023
+    },
+    {
+      "person_id": "mark-kac",
+      "name": "Mark Kac",
+      "birth_year": 1914,
+      "death_year": 1984
+    },
+    {
+      "person_id": "martin-gutzwiller",
+      "name": "Martin C. Gutzwiller",
+      "birth_year": 1925,
+      "death_year": 2014
     }
   ],
   "paper": [
     {
-      "paper_id": "feynman-1948-path-integral",
-      "title": "A Relativistic Cut-Off for Classical Electrodynamics",
-      "year": 1948,
-      "link": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.74.939",
+      "paper_id": "dirac-1933-lagrangian-qm",
+      "title": "The Lagrangian in Quantum Mechanics",
+      "year": 1933,
+      "link": "https://www.informationphilosopher.com/solutions/scientists/dirac/Lagrangian_1933.pdf",
       "authors": [
-        "richard-feynman"
+        "paul-dirac"
       ]
     },
     {
-      "paper_id": "feynman-1949-space-time",
-      "title": "Space-Time Approach to Quantum Electrodynamics",
-      "year": 1949,
-      "link": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.76.769",
+      "paper_id": "feynman-1948-spacetime-qm",
+      "title": "Space-Time Approach to Non-Relativistic Quantum Mechanics",
+      "year": 1948,
+      "link": "https://doi.org/10.1103/RevModPhys.20.367",
       "authors": [
         "richard-feynman"
       ]
@@ -314,12 +373,66 @@
       ]
     },
     {
+      "paper_id": "feynman-1949-space-time",
+      "title": "Space-Time Approach to Quantum Electrodynamics",
+      "year": 1949,
+      "link": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.76.769",
+      "authors": [
+        "richard-feynman"
+      ]
+    },
+    {
+      "paper_id": "kac-1949-wiener-functionals",
+      "title": "On Distributions of Certain Wiener Functionals",
+      "year": 1949,
+      "link": "https://doi.org/10.1090/S0002-9947-1949-0027960-X",
+      "authors": [
+        "mark-kac"
+      ]
+    },
+    {
+      "paper_id": "schwinger-1958-selected-papers-qed",
+      "title": "Selected Papers on Quantum Electrodynamics",
+      "year": 1958,
+      "link": "https://books.google.com/books?id=iwQES6cclB0C",
+      "authors": [
+        "julian-schwinger"
+      ]
+    },
+    {
+      "paper_id": "schwinger-1959-euclidean-qed",
+      "title": "Euclidean Quantum Electrodynamics",
+      "year": 1959,
+      "link": "https://doi.org/10.1103/PhysRev.115.721",
+      "authors": [
+        "julian-schwinger"
+      ]
+    },
+    {
+      "paper_id": "gutzwiller-1971-periodic-orbits",
+      "title": "Periodic Orbits and Classical Quantization Conditions",
+      "year": 1971,
+      "link": "https://doi.org/10.1063/1.1665596",
+      "authors": [
+        "martin-gutzwiller"
+      ]
+    },
+    {
       "paper_id": "feynman-1982-simulating",
       "title": "Simulating Physics with Computers",
       "year": 1982,
       "link": "https://link.springer.com/article/10.1007/BF02650179",
       "authors": [
         "richard-feynman"
+      ]
+    },
+    {
+      "paper_id": "gutzwiller-1990-chaos",
+      "title": "Chaos in Classical and Quantum Mechanics",
+      "year": 1990,
+      "link": "https://doi.org/10.1007/978-1-4612-0983-6",
+      "authors": [
+        "martin-gutzwiller"
       ]
     }
   ]

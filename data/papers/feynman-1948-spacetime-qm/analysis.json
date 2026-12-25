@@ -1,0 +1,32 @@
+{
+  "claim": [
+    {
+      "claim_id": "pif-claim-feynman-equivalence",
+      "theory_id": "path-integral-formulation",
+      "statement": "Feynman formulates nonrelativistic quantum mechanics by assigning action-dependent complex contributions to paths and summing over alternatives; the resulting propagator reproduces the Schrödinger formulation in the scope developed in the paper.",
+      "status": "theoretical",
+      "verification_year": 1948
+    },
+    {
+      "claim_id": "pif-claim-feynman-interference",
+      "theory_id": "path-integral-formulation",
+      "statement": "The probability for a region of possible paths is obtained from the squared magnitude of the sum of the complex contributions from paths in that region, so interference occurs between alternatives.",
+      "status": "theoretical",
+      "verification_year": 1948
+    }
+  ],
+  "assumption": [
+    {
+      "assumption_id": "feynman-1948-fixed-endpoint-paths",
+      "theory_id": "path-integral-formulation",
+      "statement": "The construction considers paths between specified initial and final configurations over a specified time interval.",
+      "rationale": "This is the nonrelativistic transition-amplitude setting of the paper; it is not a claim that all path-integral formulations use the same configuration space or boundary conditions."
+    },
+    {
+      "assumption_id": "feynman-1948-formal-sum",
+      "theory_id": "path-integral-formulation",
+      "statement": "The sum over paths is a formal limiting construction whose mathematical meaning depends on the chosen system and regularization.",
+      "rationale": "The paper establishes a physical formulation and equivalence, not a general countably additive measure on real-time paths."
+    }
+  ]
+}

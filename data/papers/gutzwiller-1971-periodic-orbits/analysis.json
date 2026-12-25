@@ -1,0 +1,18 @@
+{
+  "claim": [
+    {
+      "claim_id": "pif-claim-gutzwiller",
+      "theory_id": "path-integral-formulation",
+      "statement": "A semiclassical response/density-of-states expression can be organized as a sum over classical periodic orbits, with each contribution carrying action, stability, period, and phase information.",
+      "status": "theoretical"
+    }
+  ],
+  "assumption": [
+    {
+      "assumption_id": "gutzwiller-1971-semiclassical",
+      "theory_id": "path-integral-formulation",
+      "statement": "The trace-formula treatment is semiclassical and relies on isolated periodic-orbit data and an appropriate classical dynamical system.",
+      "rationale": "It is an approximation connecting quantum spectra to classical periodic orbits, not a general exact solution or definition of the path integral."
+    }
+  ]
+}

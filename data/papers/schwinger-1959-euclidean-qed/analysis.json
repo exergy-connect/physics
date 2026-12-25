@@ -1,0 +1,19 @@
+{
+  "claim": [
+    {
+      "claim_id": "pif-claim-schwinger-euclidean-qed",
+      "theory_id": "path-integral-formulation",
+      "statement": "Schwinger formulates quantum electrodynamics in Euclidean metric and develops a generating Green functional from the Euclidean action operator, illustrating the field-theoretic use of Euclidean functional methods.",
+      "status": "verified",
+      "verification_year": 1959
+    }
+  ],
+  "assumption": [
+    {
+      "assumption_id": "schwinger-1959-euclidean-continuation",
+      "theory_id": "path-integral-formulation",
+      "statement": "The Euclidean formulation uses a continuation to Euclidean metric and a specified operator and boundary-condition framework.",
+      "rationale": "The paper concerns Euclidean QED and Green functions; it should not be cited as a proof that arbitrary real-time path integrals are rigorous."
+    }
+  ]
+}

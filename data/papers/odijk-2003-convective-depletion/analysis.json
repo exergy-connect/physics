@@ -1,0 +1,36 @@
+{
+  "claim": [
+    {
+      "claim_id": "odijk03-depletion-boundary-layer",
+      "theory_id": "convective-depletion-polymer-solutions",
+      "statement": "At high dimensionless particle speed, convection compresses the polymer-depletion region into a thin boundary layer at the upstream face of a translating sphere; the depletion force scales inversely with the layer thickness in the asymptotic treatment.",
+      "status": "theoretical"
+    },
+    {
+      "claim_id": "odijk03-field-fifth-power",
+      "theory_id": "convective-depletion-polymer-solutions",
+      "statement": "For a charged protein moving through a semidilute polymer solution, the model predicts electrophoretic velocity proportional to the fifth power of electric field only above a crossover field; this is a theoretical high-field prediction, not an experimentally established law in the paper.",
+      "status": "theoretical"
+    }
+  ],
+  "assumption": [
+    {
+      "assumption_id": "odijk03-small-particle-semidilute",
+      "theory_id": "convective-depletion-polymer-solutions",
+      "statement": "The nanosphere is much smaller than polymer correlation and hydrodynamic screening lengths, and the polymer solution is semidilute.",
+      "rationale": "These length-scale conditions motivate the simplified depletion description."
+    },
+    {
+      "assumption_id": "odijk03-rouse-boundary-layer",
+      "theory_id": "convective-depletion-polymer-solutions",
+      "statement": "Near the particle, polymer segments are treated as Rouse-like or freely draining, and the high-speed solution uses a thin-boundary-layer asymptotic approximation.",
+      "rationale": "The paper argues that stress is concentrated in the depleted region. It notes that polymer elasticity and shock-like effects may become relevant outside its assumed regime."
+    },
+    {
+      "assumption_id": "odijk03-separated-timescales",
+      "theory_id": "convective-depletion-polymer-solutions",
+      "statement": "Local rearrangement of the depletion layer and translation of the dressed particle are treated as separable dynamics because their characteristic times are assumed well separated.",
+      "rationale": "This is one of the simplifications stated in the paper’s introduction."
+    }
+  ]
+}

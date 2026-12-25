@@ -1,0 +1,526 @@
+                                                            Convective Depletion During The Fast Propagation Of A
+                                                                        Nanosphere Through A Polymer Solution
+
+                                                        Theo Odijk*, Complex Fluids Theory, Faculty of Applied Sciences, Delft University of
+
+
+
+
+arXiv:cond-mat/0312192v2 [cond-mat.soft] 9 Dec 2003
+                                                      Technology, Delft, and Colloids and Interfaces Group, Leiden Institute of Chemistry, Leiden
+                                                                                          (Dated: December 8, 2003)
+
+                                                                                                  Abstract
+                                                        A theory of nonlinear convective depletion is set up as a nanosphere translates fast through
+                                                      a semidilute polymer solution.     For nanospheres a self-consistent field theory in the Rouse
+                                                      approximation is often legitimate. A self-similar solution of the convective depletion equation
+                                                      is argued to be feasible at high velocities. The nature of the thin boundary layer in front of
+                                                      the propagating particle is analyzed. One example of convective depletion is when a charged
+                                                      protein moves through a semidilute polymer under the influence of a high electric field. The
+                                                      protein velocity is then proportional to the fifth power of the field. The theory could be useful in
+                                                      interpreting the separation of protein mixtures by microchip electrophoresis.
+
+
+
+
+                                                      *Address for correspondence: T. Odijk, P.O. Box 11036, 2301 EA Leiden, The Netherlands. Fax
+                                                      31-71-5145 346; E-mail: Odijktcf@wanadoo.nl
+
+
+
+
+                                                                                                      1
+   1 Introduction
+
+
+   The propagation of colloidal particles through polymer solutions presents us with math-
+ematical problems of considerable complexity, both at low and high velocities. A major
+simplification results if we focus on a particle of nanometer dimensions for the following
+reasons:
+   1)If the size is much smaller than the correlation length of, say, a semidilute polymer
+solution, the equilibrium depletion theory simplifies considerably ([1],[2]).
+   2) If the solvent is intermediate rather than excellent as is often the case in practice ([3]),
+it suffices to use a self-consistent field description based on chain entropy alone ([4],[5]). The
+polymer may be viewed as quasi-ideal.
+   3) It can be argued that the motion may be split up into two types of dynamics: dynamic
+depletion as a result of the rearrangement of the local polymer density about the particle,
+and the translation of the dressed particle (i.e. the particle together with its depletion layer)
+through the strongly fluctuating polymeric suspension ([5]). This is valid because the two
+respective time scales are well separated.
+   4) The polymer stress is highest close to the moving nanoparticle ([5]) so it is reasonable
+to suppose the dynamics of a chain section nearby is Rouselike or freely draining ([5],[6]).
+In effect, the polymer density is low in the depletion layer, for the density must be zero at
+the particle surface.
+   5) In general, at very high velocities, the elasticity of the polymer must come into play
+which could lead to complex phenomena like shock waves ([7]). An important dimensionless
+variable is then the ratio of the particle velocity to that of the elastic waves. But it is
+probably safe to neglect these when the size of the nanoparticle is much smaller than the
+distance between entanglements in the polymer solution.
+   Besides being of intrinsic interest from a theoretical point of view, the fast translation of
+small particles through semidilute polymer does occur in practice, namely during capillary
+gel electrophoresis of biomacromolecules at high electric fields ([8]).
+   I focus on the fast propagation of a nanoparticle, a problem reminiscent of others in
+condensed matter physics (e.g. convective diffusion ([9]), runaway electrons in a plasma
+([10]), the increase of dissociation of weak electrolytes ([11]) and the complex electrokinetics
+of charged colloidal spheres ([12]) under high electric fields). It turns out that the motion
+
+
+                                               2
+of a nanoparticle through a semidilute polymer is quite similar, though not identical, to
+that of convective diffusion occurring near a particle translating through a solution of some
+molecular species, which is continuously absorbed at the surface of the particle. Hence,
+Levich’s analysis proves to be useful ([9]). The Peclet number P e = va/D is important in
+the theory of convective diffusion. A sphere of radius a is surrounded by a zone of size a,
+partly depleted of absorbing, diffusing molecules. The time scale a2 /D of diffusion where D
+is the diffusion coefficient of the molecules, has to be balanced against the time scale a/v
+of convection if the sphere has a speed v. At high Peclet numbers (P e ≫ 1), convection
+has a dramatic impact on the shape of the diffusional layer ([9]). In the polymer case,
+the analogous phenomenon may be termed convective depletion but it is determined by a
+different dimensionless number defined by
+
+                                                  va3
+                                         ∆=                                                (1)
+                                                 Ds A2
+
+In the case at hand ([5]), the depletion layer of size a pertains to a section of polymer chain
+consisting of a2 /A2 depleted segments of Kuhn Length A and diffusion coefficient Ds . I thus
+introduce eq (1) in the Rouse approximation. Accordingly, one expects the depletion layer
+to be deformed strongly by convection at high ∆.
+
+
+   2 Convective depletion at high velocities
+
+
+   The dynamics of a nanosphere in a semidilute solution of flexible polymer of concentration
+c0 has been discussed previously ([5]). The free energy of depletion F is solely of entropic
+origin and is a functional of c (−
+                                 →
+                                 r , t), the density of polymer segments at position −
+                                                                                     →r and
+time t
+                                          1
+                                                     Z      −
+                                                             → 1 2
+                           F [c (−
+                                 →
+                                 r , t)] = A2 kB T       d−
+                                                          →
+                                                          r ∇c 2                           (2)
+                                          6
+Here, kB is Boltzmann’s constant and T is the temperature. For convenience, the sphere is
+held fixed and its centre is the origin of our Cartesian coordinate system. At great distances
+from the sphere, the polymer solution flows uniformly with velocity −v0 in the z direction.
+The flow is perturbed by two effects: the solvent is assumed to stick to the sphere, and
+the polymer segments cannot penetrate its surface; the stick boundary condition seems
+reasonable since the polymer density tends to zero at the surface (i.e. we have depletion)
+and we may argue that the segments within the depletion layer are essentially Rouselike,
+
+                                             3
+exerting little backflow on the solvent itself ([5],[6]). The radius a of the sphere is much
+smaller than both the polymer correlation and hydrodynamic screening lengths. Hence, the
+velocity −
+         →
+         u (−
+            →
+            r , t) of a test segment is given by a balance of forces
+
+                                         →
+                                         −      →
+                                                −
+                                         u =−
+                                            →
+                                            v +mf                                              (3)
+                                                                          −
+                                                                          →
+where −
+      →
+      v (−
+         →
+         r , t) is the background velocity of the incompressible solvent, f is the force on
+the test segment by virtue of its connection to some chain section and m is the mobility of
+the segment.
+                                          −→    →
+                                                −
+   The gradient of the chemical potential ∇µ = − f now drives the reorganization of
+the segment distribution via the equation of continuity and eqs (2) and (3); the chemical
+potential of a segment is µ (−
+                             →
+                             r , t) = δF/δc (−
+                                             →
+                                             r , t).
+
+                        ∂ϕ2 −→    → 2
+                                  −       →  2−
+                                          −      → −1 
+                            + v · ∇ ϕ = −B ∇ · ϕ ∇ ϕ ∆ϕ                                        (4)
+                         ∂t
+I have here introduced B ≡ 61 mA2 kB T and a dimensionless “wavefunction” ϕ (−            →r , t) ≡
+(c (−
+    →           1
+    r , t) /c ) 2 . This equation has been solved for a sphere translating slowly under stationary
+           0
+
+conditions in the absence of convection ([5]). Here, I wish to investigate convective depletion
+for fast uniform propagation of the sphere in the steady state. It turns out to be expedient
+to let the Stokes stream function ψ become the independent variable in problems involving
+convection ([9])
+                                                      1 a3
+                                                          
+                                   1      2   2 3
+                              ψ = − v0 sin θ r − ar +                                          (5)
+                                   2            2     2 r
+
+                                                             a3
+                                                               
+                                1 ∂ψ                    3a
+                         vr = 2         = −v0 cos θ 1 −    +                                   (6)
+                             r sin θ ∂θ                 2r 2r 3
+
+                                                              a3
+                                                                
+                                  1 ∂ψ     1             3a
+                        vθ = −            = v0 sin θ 2 −    −                                  (7)
+                               r sin θ ∂r  2             2r 2r 3
+The Stokes stream function and velocity of the solvent, here given in terms of spherical
+coordinates (r, θ, ϕs ) ([13]), are assumed to be unperturbed by the polymer within the zone
+of depletion. I next switch from the variables (r, θ) to the new independent variables (θ, ψ)
+assuming axisymmetry . It is readily shown that the convective term in eq (4) reduces to
+                                             2           2
+                                      −
+                                      →  ∂ϕ   vθ ∂ϕ
+                                      v · −
+                                          → =                                                  (8)
+                                         ∂r   r ∂θ           ψ
+
+with the help of eqs (6) and (7).
+
+                                                 4
+   At this juncture, I introduce an approximation at high ∆. Levich has treated the con-
+vective diffusion of a fast moving sphere at high Peclet number ([9]) and it is expedient to
+follow closely the spirit of his analysis of the thin boundary layer in front of such a particle.
+There is a stagnation point at θ = 0 and r = 0, so at high velocities one may picture the
+region of polymer depletion as in fig. 1. It is compressed by convection into a layer thinner
+than the radius of the sphere. Hence, I introduce the coordinate y = r − a with y ≪ a in
+the regime of interest and approximate eqs (5-7) to the leading order as follows
+
+                                                   3
+                                              ψ ≃ − wy 2 sin2 θ                                  (9)
+                                                   4
+
+                                           1 ∂ψ         3  y 2
+                                 vr ≃               ≃ −   w      cos θ                          (10)
+                                        a2 sin θ ∂θ     2   a
+
+                                              1 ∂ψ     3 y 
+                                  vθ ≃ −              ≃ w     sin θ                             (11)
+                                           a sin θ ∂y  2  a
+These equations describe the unperturbed flow of the incompressible solvent in the boundary
+layer. Eq (4) is now rewritten as
+
+                                                                              2
+                                                                 ∂ϕ−1 ∂∂yϕ2
+                                               "                                  !#
+                                vθ ∂ϕ2      ∂
+                                       = −B     ϕ2                                              (12)
+                                a ∂θ ψ      ∂y                           ∂y
+                                                                                       θ
+
+with the help of eqs (8-11). Hence, we attain an expression for the convective depletion
+within the boundary layer at the front of the sphere as a function of two new independent
+variables: the Stokes stream function ψ by first eliminating y using eqs (9) and (11), and
+the variable s for convenience.
+                                                                   √         √   ∂ϕ 
+                                                                              ∂ −ψ ∂ψ
+                          ∂ϕ2
+                                  ∂  2p    ∂ϕ                  −1
+                                                                         −ψ       ∂ψ
+                              =−     ϕ −ψ                                                    (13)
+                           ∂s    ∂ψ                                      ∂ψ
+
+
+                                        s ≡ Ba2 (3w)3/2 I (θ) + c1                              (14)
+
+                                                     Z θ
+                                           I (θ) ≡           dθ sin4 θ                          (15)
+                                                      0
+
+Here, c1 is a constant.
+
+
+
+
+                                                     5
+   It is now useful to introduce the boundary conditions.
+
+
+                                        ϕ = 0 at ψ = 0                                    (16)
+
+
+
+                                      ϕ = 1 as ψ −→ −∞                                    (17)
+
+
+
+                                     ϕ = 1 at θ = 0, ψ = 0                                (18)
+
+
+                                 ∂3ϕ     ∂ 2 ϕ ∂ϕ
+                             ϕ         −            = 0 at y = 0                          (19)
+                                 ∂y 3 θ ∂y 2 θ ∂y θ
+The first equation expresses the usual depletion of the polymer at the surface which I suppose
+to be independent of the velocity of the particle. Far away from it, the polymer density must
+tend to the bulk value (eq (17). However, eq (16) does not hold at θ = 0 for there is a point
+of stagnation at θ = 0, ψ = 0 so we require the boundary condition given by eq (18).
+Finally, polymer segments cannot penetrate the sphere so the radial flux c−
+                                                                          →
+                                                                          u of polymer to
+the surface must be zero. This leads to the condition given by eq (19) upon temporarily
+reverting to the variable y. In view of the boundary conditions and the form of eq (13), it is
+now possible to posit a similarity solution ϕ (η) in terms of the variable η ≡ −ψ/s2/5 . The
+resulting equation is then further simplified with the help of the new independent variable
+    √
+p = η.
+                                                      2 2
+                                32 2 dϕ       d4 ϕ     dϕ
+                                  pϕ      =ϕ 4 −                                       (20)
+                                5     dp      dp       dp2
+This nonlinear equation looks rather awkward but a local analysis turns out to be useful.
+
+
+   3 Analysis of eq (20)
+
+
+   Usually one would substitute ϕ = exp b and j = db/dp into eq (20) to decrease the order
+of the equation by one but this does not appear to be useful here. I have not attempted
+                                                                                     2
+to derive a uniformly valid approximation to eq (20) because the term (d2 ϕ/dp2) appears
+to play a significant role at p = O (1). Nevertheless, a local analysis within three regimes is
+fruitful for this term happens to be negligible close to and far away from the sphere.
+
+
+
+
+                                              6
+   3.1 Inner region
+
+
+   At the surface of the sphere, the polymer density vanishes (eq (16)) so that a series
+expansion of the form
+                             ϕ = c2 pα + c3 pα+β + c4 pα+2β + ..
+                                                                
+                                                                                          (21)
+
+may be assumed with α > 0 and β > 0 and where c2 , c3 and c4 are constants. Upon
+substituting this into eq (20), one discerns that there are only two viable solutions, if α = 1
+and α = 3/2. Next if the radial polymer flux to the sphere is required to vanish (eq (19)),
+α must either be equal to unity or be greater than 3/2. Hence, the only feasible solution
+for ϕ is if α = 1. Again inserting eq (21) into eq (20) establishes the value of β = 5 and the
+constants c3 and c4                                         
+                                       4 6      68    11
+                           ϕ = c2 p +     p +        p + ...                              (22)
+                                      225     556875
+The term in eq (20) containing the second derivative contributes only at order p11 in eq (22).
+Next, the boundary condition at the point of stagnation (eq 18) determines the value of the
+constant c1 = 0; at θ = 0, p must be nonzero for y > 0.
+
+
+   3.2 Outer region
+
+
+   Next, I attempt a WKB approximation in the region far away from the sphere by writing
+ϕ = 1 + h with |h| ≪ 1.The term containing the second derivative is then subdominant and
+the order of the resulting linear equation is reduced by unity with the aid of the substitution
+g = dh/dp
+                                         32 2  d3 g
+                                           p g= 3                                         (23)
+                                         5     dp
+There seems to be a turning point at p = 0 but I focus on the outer region p ≫ 1 only,
+                                                                                              2
+since there is at least one intermediate regime centered around p = O (1) where (d2 ϕ/dp2 )
+competes with ϕd4 ϕ/dp4 . There are three WKB solutions to eq (23) ([14])
+                                                     − 13
+                                             32p2
+                                         
+                                    g∼                       exp S0                       (24)
+                                              5
+
+                                                                   31
+                                                           32p2
+                                             Z         
+                                   S0 = w        dp                                       (25)
+                                                            5
+
+
+
+                                                 7
+                  √                √
+where 1, − 12 + 12 3i and − 12 − 21 3i are the three roots of the equation w 3 = 1.The outer
+solution obeying eq (17) is then
+                                                             1√
+                               Z ∞                                      
+                                       − 13 − 12 Hp5/3             5/3
+                   ϕ = 1 + c5      dp p e              sin      3Hp + c6                  (26)
+                                p                            2
+                                                 1/3
+                                            3 32
+                                      H=
+                                            5 5
+
+   3.3 Intermediate region
+
+
+   According to eqs (22) and (26), the (square root of) the polymer density exhibits the
+oscillatory profile depicted in fig (2) with an as yet unknown intermediate regime at around
+p = O (1) with at least one maximum, the first, centered at p1 say. We Taylor expand ϕ (p)
+around p1
+                               1               1                1
+              ϕ (p) = ϕ (p1 ) − c7 (p − p1 )2 + c8 (p − p1 )3 + c9 (p − p1 )4             (27)
+                               2               6                24
+Upon substituting this in eq (20), we see that the coefficient c9 is positive as it should be.
+One expects p1 = O (1) and ϕ (p1 ) = O (1) so that c7 and c9 are also O (1) for consistency.
+   It is difficult to ascertain the stability of the solution determined by eq (20) with regard
+to eq (4) under general circumstances in view of the inhomogeneity of the fluid velocity
+coupled to the nonlinear depletion (even though it is quasilinear). Nevertheless, it can be
+shown that the solution is Hadamard stable.
+
+
+   4 Force on the sphere
+
+
+   Let us first rewrite the similarity variable p in terms of the original coordinates θ and y
+pertaining to the boundary layer
+                                                   1/5
+                                      1       3v            y sin θ
+                                   p=                                                     (28)
+                                      2       Ba2          I 1/5 (θ)
+Accordingly, I introduce an angular-dependent thickness of the layer defined by
+                                                 1/5 1/5
+                                        Ds A2 a2
+                                      
+                                                     5I (θ)
+                              δ (θ) ≡                                                     (29)
+                                           v           sin θ
+Both p and δ (θ) are well behaved as θ tends to zero and valid right up to θ = π/2, to a
+good approximation. I note that they are independent of the bulk density c0 because eq (4)
+is quasilinear.
+
+                                               8
+   Next, the force on the sphere is defined by
+                →
+                −                   →
+                                    −       1 2        −
+                                                       →
+                      Z                         Z
+                          →
+                          −   →
+                              −
+                 f = d r c ( r ) ∇µ = A c0 kB T d−→
+                                                  r ϕ2 ∇ ϕ−1 ∆ϕ
+                                                                
+                                                                                           (30)
+                                            6
+The integration applies only to the region definable as the boundary layer. Since δ0 ≪ a, I
+introduce a Derjaguin approximation where the distance of a point with coordinates (R, y) to
+                                             p
+the surface of the sphere is given by y − a + (a2 + R2 ) ≃ y + (R2 /2a).The radial coordinate
+R is perpendicular to the z axis. The integral in eq (30) is thus rewritten as
+                              Z a         Z a
+                                                                 
+                         J≃       dR 2πR      dy G y + R2 /2a                              (31)
+                                0                0
+
+                                       ∂ 3 ϕ ∂ϕ ∂ 2 ϕ
+                              G (y) ≡ ϕ 3 −           (θ → 0)
+                                       ∂y    ∂y ∂y 2
+   To the leading order, J may be simplified after several integrations by parts and the
+substitution q = R2 /2a
+                                                 Z ∞         2
+                                                       ∂ϕ          a
+                     Z ∞ Z ∞
+             J ≃ 2πa     dq   dy G (q + y) = 4πa    dy    |θ=0 ≃                           (32)
+                       0    0                     0    ∂y        δ (0)
+We conclude that the force on the sphere is inversely proportional to the thickness of the
+boundary layer δ (0).
+                                    −
+                                    →
+                                    f ≃ A2 ac0 kB T /δ (0)                                 (33)
+                                               −
+                                               →
+This is consistent with the force of depletion f ≃ a3 c0 v/m = A2 c0 ∆kB T at low velocities
+derived previously ([5]); the crossover is at ∆ = O (1) and δ (0) ≃ a.
+
+
+   5 Concluding remarks
+
+
+   The force on a sphere arising from convective depletion is illustrated for a globular protein
+propagating fast through a semidilute polymer under the influence of a constant uniform
+               →
+               −
+electric field E . If the protein bears Z positive elementary charges of charge q, the force
+   −
+   →
+Zq E on the protein ultimately causes it to translate uniformly with a velocity −
+                                                                                →v given by
+eqs (29 ) and (33),
+                                                     5                          5
+                           Ds A2                            Ds A2
+                                                                   
+                                         ZqE                             ZΩ
+                        v≃                                =                                (34)
+                            a3          A c0 k B T
+                                         2                   a3         A2 Qc0
+Here it is convenient to introduce Ω ≡ qEQ/kB T , a dimensionless electric field scaled by
+the Bjerrum length Q(Q = 0.71 nm for water at room temperature; Ω = 2.76 × 10−6 E if
+
+                                                 9
+E is given in units of V / cm). Eq (34) is only valid at high enough fields: E > E∗ with
+Ω∗ ≃ A2 Qc0 /Z because the crossover must occur when the dimensionless quantity given
+by eq (1) is of order unity; E∗ is about 1 kV / cm for a protein bearing 10 positive charges
+translating through a polymer solution of volume fraction 0.1. The electrophoretic velocity
+is thus a sensitive function of the protein charge and its dimensions. Electrophoresis in
+polymer gels at high electric fields could well be a useful technique for the separation of a
+mixture of proteins. Very high fields are currently employed in microchip electrophoresis
+because Joule heating may be kept to a minimum ([15]).
+
+
+     Figure Captions
+
+
+     Fig. 1 Fixed sphere in a fluid moving uniformly with velocity −v0 in the z direction at
+infinity. The dashed curve demarcates approximately the onset of the depletion layer.
+     Fig. 2 Square onset of the scaled polymer density as a function of the similarity variable
+p.
+
+
+     References
+
+
+
+
+ [1] P.G. de Gennes, C.R. Acad. Sci. B 288 (1979) 359.
+ [2] T. Odijk, Macromolecules 29 (1996) 1842.
+ [3] S. Wang, J.A.P.P. van Dijk, T. Odijk, J.A.M. Smit, Biomacromolecules 2 (2001) 1080.
+ [4] T. Odijk, Physica A 278 (2000) 347.
+ [5] T. Odijk, Biophys. J. 79 (2000) 2314.
+ [6] F. Brochard-Wyart, P.G. de Gennes, Eur. Phys. J. E 1 (2000) 93.
+ [7] D.D. Joseph, Fluid Dynamics of Viscoelastic Liquids, Springer, New York, 1990
+ [8] G.W. Slater, S. Guillozic, M.G. Gauthier, T.F. Mercier, M. Kenward, L.C. McCormick, F.
+      Tessier, Electrophoresis 23 (2002) 3791.
+ [9] V.G. Levich, Physicochemical Hydrodynamics, Prentice-Hall, Englewood Cliffs, N.J. 1962.
+[10] E.M. Lifshitz, L.P. Pitaevskii, Physical Kinetics, Oxford, Pergamon, 1981.
+[11] L. Onsager, J. Chem. Phys. 2 (1934) 599.
+
+                                                 10
+[12] M. Fixman, S. Jagannathan, Macromolecules 16 (1983) 685.
+[13] G.K. Batchelor, An Introduction to Fluid Dynamics, Cambridge University Press, 1967.
+[14] C.M. Bender, S.A. Orszag, Advanced Methematical Methods for Scientists and Engineers, Mc
+    Graw-Hill, New York, 1978.
+[15] S.C. Jacobson, C.T. Culbertson, J.E. Daler, T.M. Ramsey, Anal. Chem. 70 (1988) 3476.
+
+
+
+
+                                            11
+12
+

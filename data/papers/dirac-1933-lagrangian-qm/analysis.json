@@ -1,0 +1,18 @@
+{
+  "claim": [
+    {
+      "claim_id": "pif-claim-dirac-short-time",
+      "theory_id": "path-integral-formulation",
+      "statement": "Dirac relates the quantum transformation for an infinitesimal interval to exp(i L dt/ℏ), with the action function playing the role of the classical generator. This anticipates an action-based formulation but is not yet Feynman’s finite-time sum over all paths.",
+      "status": "theoretical"
+    }
+  ],
+  "assumption": [
+    {
+      "assumption_id": "dirac-1933-action-analogy",
+      "theory_id": "path-integral-formulation",
+      "statement": "For an infinitesimal time interval, the quantum transformation can be related to the classical Lagrangian and action function.",
+      "rationale": "Dirac develops this by analogy with classical contact transformations. His paper does not define a full path-space measure or claim that all paths have already been summed."
+    }
+  ]
+}

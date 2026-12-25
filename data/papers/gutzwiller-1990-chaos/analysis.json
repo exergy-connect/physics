@@ -1,0 +1,18 @@
+{
+  "claim": [
+    {
+      "claim_id": "pif-claim-gutzwiller-book-synthesis",
+      "theory_id": "path-integral-formulation",
+      "statement": "The book develops the connection between classical dynamics and quantum spectra, including semiclassical methods and the trace formula, in the study of classically chaotic systems.",
+      "status": "theoretical"
+    }
+  ],
+  "assumption": [
+    {
+      "assumption_id": "gutzwiller-book-semiclassical-scope",
+      "theory_id": "path-integral-formulation",
+      "statement": "The semiclassical connection is used within the limits of its approximations and the dynamical regimes under discussion.",
+      "rationale": "The book is a broad treatment of classical and quantum chaos, not a claim that every quantum system is exactly reducible to classical trajectories."
+    }
+  ]
+}

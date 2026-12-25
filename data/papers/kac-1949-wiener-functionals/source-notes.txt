@@ -1,0 +1,1 @@
+M. Kac, “On Distributions of Certain Wiener Functionals,” Transactions of the American Mathematical Society 65(1) (1949), 1–13. Analysis distinguishes Wiener-measure/heat-equation rigor from the formal oscillatory real-time Feynman integral.

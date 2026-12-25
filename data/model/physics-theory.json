@@ -53,7 +53,8 @@
               "Relativity",
               "Thermodynamics",
               "Electromagnetism",
-              "Particle Physics"
+              "Particle Physics",
+              "Soft Matter Physics"
             ]
           },
           "required": false,

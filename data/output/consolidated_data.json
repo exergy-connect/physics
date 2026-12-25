@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "timestamp": "2026-04-07T16:06:22Z",
+  "version": 5,
+  "timestamp": "2026-12-25T06:59:25Z",
   "model": {
     "name": "Anomaly Model",
     "version": "26.04.03.1",
@@ -39,6 +39,12 @@
         "author": "jeroen",
         "note": "Regenerate consolidated schema and data from all data/*.json and nested paper shards including ueet-2026/entities.json",
         "git_commit_hash": "316596f86d356bb659fcf88fe29423fcd330f738"
+      },
+      "000000000005": {
+        "id": 5,
+        "timestamp": "2026-12-25T00:59:25-06:00",
+        "author": "Codex",
+        "note": "Add Theo Odijk polymer-physics papers and analyses; refine path-integral history and add soft-matter category"
       }
     },
     "anomaly": {
@@ -5911,56 +5917,200 @@
       "path-integral-formulation": {
         "theory_id": "path-integral-formulation",
         "name": "Path Integral Formulation",
-        "year": 1948,
-        "summary": "Alternative formulation of quantum mechanics that describes the probability amplitude for a particle to travel between two points as a sum over all possible paths. Each path contributes with a phase proportional to the action along that path. Equivalent to the Schrödinger equation but provides intuitive insights into quantum behavior.",
+        "year": 1933,
+        "summary": "A formulation of quantum mechanics based on transition amplitudes represented, formally, by summing contributions from histories weighted by the action. Dirac's 1933 analysis identified the relation between the short-time quantum transition amplitude and the classical action; it did not yet give Feynman's full configuration-space sum over paths. Feynman developed that construction in 1948 and showed its equivalence to the Schrödinger formulation for the systems treated. The phrase 'path integral' covers distinct settings: real-time oscillatory integrals are generally formal or require a specified regularization, while imaginary-time expressions can be defined using Wiener measure under suitable conditions (Feynman–Kac). Semiclassical stationary-phase approximations connect amplitudes and spectra to classical trajectories; Gutzwiller developed this connection for periodic orbits and chaotic systems.",
         "category": "Quantum Physics",
         "parent_theory_id": "quantum-field-theory",
         "assumptions": [
           {
-            "assumption_id": "pif-assumption-1",
-            "statement": "All possible paths between two points contribute to the quantum amplitude",
-            "rationale": "The path integral sums over all possible paths, weighted by the action, to compute quantum amplitudes",
-            "c": 1,
-            "v": 1
+            "assumption_id": "dirac-1933-action-analogy",
+            "statement": "For an infinitesimal time interval, the quantum transformation can be related to the classical Lagrangian and action function.",
+            "rationale": "Dirac develops this by analogy with classical contact transformations. His paper does not define a full path-space measure or claim that all paths have already been summed.",
+            "c": 5,
+            "v": 5
           },
           {
-            "assumption_id": "pif-assumption-2",
-            "statement": "Time is absolute in the path integral formulation (though paths can vary in time)",
-            "rationale": "The path integral integrates over paths in spacetime, treating time as a parameter",
-            "c": 1,
-            "v": 1
+            "assumption_id": "feynman-1948-fixed-endpoint-paths",
+            "statement": "The construction considers paths between specified initial and final configurations over a specified time interval.",
+            "rationale": "This is the nonrelativistic transition-amplitude setting of the paper; it is not a claim that all path-integral formulations use the same configuration space or boundary conditions.",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "assumption_id": "feynman-1948-formal-sum",
+            "statement": "The sum over paths is a formal limiting construction whose mathematical meaning depends on the chosen system and regularization.",
+            "rationale": "The paper establishes a physical formulation and equivalence, not a general countably additive measure on real-time paths.",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "assumption_id": "gutzwiller-1971-semiclassical",
+            "statement": "The trace-formula treatment is semiclassical and relies on isolated periodic-orbit data and an appropriate classical dynamical system.",
+            "rationale": "It is an approximation connecting quantum spectra to classical periodic orbits, not a general exact solution or definition of the path integral.",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "assumption_id": "gutzwiller-book-semiclassical-scope",
+            "statement": "The semiclassical connection is used within the limits of its approximations and the dynamical regimes under discussion.",
+            "rationale": "The book is a broad treatment of classical and quantum chaos, not a claim that every quantum system is exactly reducible to classical trajectories.",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "assumption_id": "kac-1949-wiener-measure",
+            "statement": "The relevant path functional is integrated with respect to Wiener measure and the potential/functionals satisfy conditions for the expectation to exist.",
+            "rationale": "This is a real, heat-equation setting. It does not establish an ordinary countably additive measure for the oscillatory real-time weight exp(iS/ℏ).",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "assumption_id": "schwinger-1959-euclidean-continuation",
+            "statement": "The Euclidean formulation uses a continuation to Euclidean metric and a specified operator and boundary-condition framework.",
+            "rationale": "The paper concerns Euclidean QED and Green functions; it should not be cited as a proof that arbitrary real-time path integrals are rigorous.",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "assumption_id": "pif-assumption-configuration-space",
+            "statement": "For the nonrelativistic configuration-space formulation, histories are paths q(t) with fixed endpoint conditions over a specified time interval.",
+            "rationale": "This is the setting of Feynman’s 1948 construction; phase-space, field-theoretic, and constrained formulations use different variables and measures.",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "assumption_id": "pif-assumption-action-phase",
+            "statement": "In real time, each path contributes a phase exp(i S[q]/ℏ), where S is the action for the specified system.",
+            "rationale": "This is the formal weighting rule; it does not by itself define a countably additive measure over paths.",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "assumption_id": "pif-assumption-regulator",
+            "statement": "A real-time path integral requires a stated limiting, discretization, contour, or other regularization prescription when its formal expression is not an ordinary convergent integral.",
+            "rationale": "The oscillatory weight has unit magnitude and ordinary Wiener measure does not define it as a direct probability integral.",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "assumption_id": "pif-assumption-euclidean-scope",
+            "statement": "The Feynman–Kac/Wiener representation applies after passage to imaginary time and under conditions on the Hamiltonian or potential that ensure the associated semigroup and expectation are defined.",
+            "rationale": "Kac’s result rigorously treats a heat-equation/Wiener-functional counterpart; it should not be described as a general direct rigorous construction of every real-time path integral.",
+            "c": 5,
+            "v": 5
+          }
+        ],
+        "postulates": [
+          {
+            "postulate_id": "pif-postulate-amplitude-sum",
+            "statement": "Transition amplitudes add over mutually exclusive alternatives; in the path formulation, histories contribute with action-dependent phase.",
+            "formulation_year": 1948,
+            "c": 5,
+            "v": 5
+          },
+          {
+            "postulate_id": "pif-postulate-classical-limit",
+            "statement": "In the semiclassical limit, stationary-phase contributions are associated with classical solutions of the action principle.",
+            "formulation_year": 1948,
+            "c": 5,
+            "v": 5
           }
         ],
         "claims": [
           {
-            "claim_id": "pif-claim-1",
-            "statement": "The path integral formulation is equivalent to the Schrödinger equation",
-            "status": "verified",
+            "claim_id": "pif-claim-feynman-interference",
+            "statement": "The probability for a region of possible paths is obtained from the squared magnitude of the sum of the complex contributions from paths in that region, so interference occurs between alternatives.",
+            "status": "theoretical",
             "verification_year": 1948,
-            "c": 1,
-            "v": 1
+            "c": 5,
+            "v": 5
           },
           {
-            "claim_id": "pif-claim-2",
-            "statement": "Path integrals provide intuitive visualization of quantum interference",
+            "claim_id": "pif-claim-gutzwiller-book-synthesis",
+            "statement": "The book develops the connection between classical dynamics and quantum spectra, including semiclassical methods and the trace formula, in the study of classically chaotic systems.",
+            "status": "theoretical",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "claim_id": "pif-claim-schwinger-historical-context",
+            "statement": "Schwinger’s edited collection documents the historical development of quantum electrodynamics through primary papers, including foundational work by Dirac and later QED contributors; it is a historical source rather than a single path-integral derivation.",
+            "status": "verified",
+            "verification_year": 1958,
+            "c": 5,
+            "v": 5
+          },
+          {
+            "claim_id": "pif-claim-schwinger-euclidean-qed",
+            "statement": "Schwinger formulates quantum electrodynamics in Euclidean metric and develops a generating Green functional from the Euclidean action operator, illustrating the field-theoretic use of Euclidean functional methods.",
+            "status": "verified",
+            "verification_year": 1959,
+            "c": 5,
+            "v": 5
+          },
+          {
+            "claim_id": "pif-claim-dirac-short-time",
+            "statement": "Dirac related the short-time quantum transition amplitude to the classical action, anticipating the action-based path-integral formulation; this is a precursor, not the complete later sum-over-histories construction.",
+            "status": "verified",
+            "verification_year": 1933,
+            "c": 5,
+            "v": 5
+          },
+          {
+            "claim_id": "pif-claim-feynman-equivalence",
+            "statement": "For the nonrelativistic systems and construction treated by Feynman, the path-integral formulation yields the same transition amplitudes as the Schrödinger formulation.",
             "status": "verified",
             "verification_year": 1948,
-            "c": 1,
-            "v": 1
+            "c": 5,
+            "v": 5
+          },
+          {
+            "claim_id": "pif-claim-kac-wiener",
+            "statement": "For suitable potentials, imaginary-time evolution admits a Wiener-measure representation (Feynman–Kac), giving a rigorous integral representation of the corresponding heat/Schrödinger semigroup.",
+            "status": "verified",
+            "verification_year": 1949,
+            "c": 5,
+            "v": 5
+          },
+          {
+            "claim_id": "pif-claim-gutzwiller",
+            "statement": "In a semiclassical regime, the oscillatory contribution to the density of states of appropriate systems can be expressed in terms of classical periodic orbits, with action, stability, and phase information.",
+            "status": "theoretical",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "claim_id": "pif-claim-not-universal-measure",
+            "statement": "The formal real-time sum over paths is not automatically a standard measure-theoretic integral; mathematical meaning depends on the system and construction.",
+            "status": "verified",
+            "c": 5,
+            "v": 5
           }
         ],
         "papers": [
-          "feynman-1948-path-integral"
+          "dirac-1933-lagrangian-qm",
+          "feynman-1948-spacetime-qm",
+          "kac-1949-wiener-functionals",
+          "schwinger-1959-euclidean-qed",
+          "gutzwiller-1971-periodic-orbits",
+          "gutzwiller-1990-chaos",
+          "schwinger-1958-selected-papers-qed"
         ],
         "people": [
-          "richard-feynman"
+          "paul-dirac",
+          "richard-feynman",
+          "mark-kac",
+          "martin-gutzwiller"
         ],
         "tags": [
           "time"
         ],
         "children": [],
         "c": 1,
-        "v": 1
+        "m": [
+          5
+        ],
+        "v": 5
       },
       "feynman-diagrams": {
         "theory_id": "feynman-diagrams",
@@ -6235,6 +6385,196 @@
         "children": [],
         "c": 1,
         "v": 1
+      },
+      "confined-stiff-polymer-physics": {
+        "theory_id": "confined-stiff-polymer-physics",
+        "name": "Confined and Entangled Stiff Polymer Physics",
+        "year": 1983,
+        "summary": "Odijk’s scaling treatment describes stiff wormlike chains in narrow pores and entanglement meshes using a deflection length. It separates nearly rigid-rod behavior from the long-chain regime, where confinement is represented by successive deflections and changes polymer free energy and rotational dynamics. The scaling treatment assumes strong confinement relative to persistence length and is not a universal description across all confinement regimes.",
+        "category": "Soft Matter Physics",
+        "assumptions": [
+          {
+            "assumption_id": "odijk83-abstract-scope",
+            "statement": "The reported scaling regimes assume the chain is sufficiently stiff relative to pore or mesh dimensions for the deflection description to apply.",
+            "rationale": "The abstract explicitly distinguishes rigid, intermediate stiff-chain, and flexible-chain limits; it does not provide enough text to assess derivations or prefactors.",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "assumption_id": "odijk83-strong-confinement",
+            "statement": "The chain is semiflexible and confinement is strong compared with its persistence length, so local configurations consist of weakly bent segments between wall or mesh deflections.",
+            "rationale": "The article’s scaling regimes distinguish the stiff-chain limit from flexible-chain behavior; the deflection picture applies only in its strong-confinement regime.",
+            "c": 5,
+            "v": 5
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "odijk83-deflection-regime",
+            "statement": "A deflection length organizes the equilibrium statistics and confinement free energy of a stiff chain in a cylindrical pore; for chains much longer than this scale the chain behaves as a sequence of deflected stiff segments.",
+            "status": "theoretical",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "claim_id": "odijk83-dynamics-crossover",
+            "statement": "In an intermediate stiff-polymer entanglement regime, rotational diffusion has a different contour-length scaling from both rigid-rod and flexible-coil limits.",
+            "status": "theoretical",
+            "c": 5,
+            "v": 5
+          }
+        ],
+        "papers": [
+          "odijk-1983-confined-stiff-polymers"
+        ],
+        "people": [
+          "theo-odijk"
+        ],
+        "c": 5,
+        "v": 5
+      },
+      "lyotropic-polymer-liquid-crystals": {
+        "theory_id": "lyotropic-polymer-liquid-crystals",
+        "name": "Lyotropic Polymer Liquid Crystals",
+        "year": 1986,
+        "summary": "Odijk extends Onsager-style virial theory for isotropic–nematic ordering of rodlike macromolecules to account for finite aspect ratio, higher virial effects, charge, semiflexibility, and length polydispersity. The predictions depend on approximations such as virial truncation and idealized interaction models; the paper compares selected predictions with polymer data.",
+        "category": "Soft Matter Physics",
+        "assumptions": [
+          {
+            "assumption_id": "odijk86-virial-expansion",
+            "statement": "The solution free energy is represented by an orientational virial expansion, with the Onsager second-virial theory used as a baseline and higher-order corrections considered.",
+            "rationale": "The paper explicitly notes that real polymers are often not slender enough for second-virial theory to be quantitatively exact and that end effects and third-virial corrections can matter.",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "assumption_id": "odijk86-ordered-small-angle",
+            "statement": "The semiflexible-chain nematic calculation treats small angular fluctuations about the director in the highly ordered regime.",
+            "rationale": "The resulting deflection-scale and confinement-entropy calculation is scoped to that regime; it is not a universal chain model.",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "assumption_id": "odijk86-virial-regime",
+            "statement": "The polymer solution can be represented with orientational distribution functions and a virial expansion of the free energy.",
+            "rationale": "The paper uses virial expansions and Onsager’s second-virial theory as a baseline, then estimates corrections. The author notes that real polymers may not be slender enough for second virial theory to be quantitatively exact.",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "assumption_id": "odijk86-semi-flexible-small-angle",
+            "statement": "The nematic semiflexible-chain treatment uses small angular fluctuations around the director in the regime of strong orientational order.",
+            "rationale": "The paper derives a deflection scale and confinement entropy under this ordered-state approximation.",
+            "c": 5,
+            "v": 5
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "odijk86-model-comparison",
+            "statement": "The paper reports reasonable agreement between its modified semiflexible-polymer transition theory and selected data for schizophyllan and poly(γ-benzyl L-glutamate), while noting limitations of the virial approximation for real polymer aspect ratios.",
+            "status": "verified",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "claim_id": "odijk86-beyond-hard-rods",
+            "statement": "Finite aspect ratio, semiflexibility, charge, and polydispersity can alter the isotropic–nematic transition from the ideal hard-rod prediction.",
+            "status": "theoretical",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "claim_id": "odijk86-deflection-scale",
+            "statement": "For a strongly ordered nematic environment, a semiflexible chain’s confinement free energy is controlled by a deflection scale associated with persistence length and orientational restriction.",
+            "status": "theoretical",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "claim_id": "odijk86-experimental-comparison",
+            "statement": "The modified theory gives reasonable agreement with selected data for slender polymer chains including schizophyllan and poly(γ-benzyl L-glutamate), within the stated model approximations.",
+            "status": "verified",
+            "c": 5,
+            "v": 5
+          }
+        ],
+        "papers": [
+          "odijk-1986-lyotropic-polymer-liquid-crystals"
+        ],
+        "people": [
+          "theo-odijk"
+        ],
+        "c": 5,
+        "v": 5
+      },
+      "convective-depletion-polymer-solutions": {
+        "theory_id": "convective-depletion-polymer-solutions",
+        "name": "Convective Depletion in Polymer Solutions",
+        "year": 2003,
+        "summary": "Odijk analyzes the nonlinear depletion layer created as a nanosphere moves rapidly through a semidilute polymer solution. In a self-consistent-field and Rouse-like regime, a high-velocity boundary-layer approximation yields a strong force–velocity relation. For a charged protein driven by a sufficiently high electric field, the model predicts velocity proportional to the fifth power of field, subject to a high-field crossover and the model’s assumptions.",
+        "category": "Soft Matter Physics",
+        "assumptions": [
+          {
+            "assumption_id": "odijk03-small-particle-semidilute",
+            "statement": "The nanosphere is much smaller than polymer correlation and hydrodynamic screening lengths, and the polymer solution is semidilute.",
+            "rationale": "These length-scale conditions motivate the simplified depletion description.",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "assumption_id": "odijk03-rouse-boundary-layer",
+            "statement": "Near the particle, polymer segments are treated as Rouse-like or freely draining, and the high-speed solution uses a thin-boundary-layer asymptotic approximation.",
+            "rationale": "The paper argues that stress is concentrated in the depleted region. It notes that polymer elasticity and shock-like effects may become relevant outside its assumed regime.",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "assumption_id": "odijk03-separated-timescales",
+            "statement": "Local rearrangement of the depletion layer and translation of the dressed particle are treated as separable dynamics because their characteristic times are assumed well separated.",
+            "rationale": "This is one of the simplifications stated in the paper’s introduction.",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "assumption_id": "odijk03-nanosphere-semidilute",
+            "statement": "The translating particle is small compared with polymer correlation and hydrodynamic screening lengths, and the polymer solution is semidilute.",
+            "rationale": "These conditions motivate the simplified depletion and hydrodynamic treatment.",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "assumption_id": "odijk03-rouse-high-field",
+            "statement": "Polymer segments near the depletion layer are treated in a Rouse-like, freely draining approximation, with high-velocity boundary-layer asymptotics.",
+            "rationale": "Odijk argues the polymer stress is concentrated near the moving particle and derives the high-field result in this approximation; the paper notes regimes where polymer elasticity and additional effects may matter.",
+            "c": 5,
+            "v": 5
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "odijk03-depletion-boundary-layer",
+            "statement": "At high dimensionless particle speed, convection compresses the polymer-depletion region into a thin boundary layer near the front of the sphere.",
+            "status": "theoretical",
+            "c": 5,
+            "v": 5
+          },
+          {
+            "claim_id": "odijk03-field-fifth-power",
+            "statement": "For a charged protein in a semidilute polymer solution, the model predicts electrophoretic velocity proportional to the fifth power of electric field only above a stated high-field crossover.",
+            "status": "theoretical",
+            "c": 5,
+            "v": 5
+          }
+        ],
+        "papers": [
+          "odijk-2003-convective-depletion"
+        ],
+        "people": [
+          "theo-odijk"
+        ],
+        "c": 5,
+        "v": 5
       },
       "special-relativity": {
         "theory_id": "special-relativity",
@@ -6698,11 +7038,33 @@
         "c": 4,
         "v": 4
       },
-      "feynman-1948-path-integral": {
-        "paper_id": "feynman-1948-path-integral",
-        "title": "A Relativistic Cut-Off for Classical Electrodynamics",
+      "dirac-1933-lagrangian-qm": {
+        "paper_id": "dirac-1933-lagrangian-qm",
+        "title": "The Lagrangian in Quantum Mechanics",
+        "year": 1933,
+        "link": "https://www.informationphilosopher.com/solutions/scientists/dirac/Lagrangian_1933.pdf",
+        "authors": [
+          "paul-dirac"
+        ],
+        "c": 5,
+        "v": 5
+      },
+      "feynman-1948-spacetime-qm": {
+        "paper_id": "feynman-1948-spacetime-qm",
+        "title": "Space-Time Approach to Non-Relativistic Quantum Mechanics",
         "year": 1948,
-        "link": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.74.939",
+        "link": "https://doi.org/10.1103/RevModPhys.20.367",
+        "authors": [
+          "richard-feynman"
+        ],
+        "c": 5,
+        "v": 5
+      },
+      "feynman-1949-positron": {
+        "paper_id": "feynman-1949-positron",
+        "title": "The Theory of Positrons",
+        "year": 1949,
+        "link": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.76.749",
         "authors": [
           "richard-feynman"
         ],
@@ -6720,16 +7082,49 @@
         "c": 1,
         "v": 1
       },
-      "feynman-1949-positron": {
-        "paper_id": "feynman-1949-positron",
-        "title": "The Theory of Positrons",
+      "kac-1949-wiener-functionals": {
+        "paper_id": "kac-1949-wiener-functionals",
+        "title": "On Distributions of Certain Wiener Functionals",
         "year": 1949,
-        "link": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.76.749",
+        "link": "https://doi.org/10.1090/S0002-9947-1949-0027960-X",
         "authors": [
-          "richard-feynman"
+          "mark-kac"
         ],
-        "c": 1,
-        "v": 1
+        "c": 5,
+        "v": 5
+      },
+      "schwinger-1958-selected-papers-qed": {
+        "paper_id": "schwinger-1958-selected-papers-qed",
+        "title": "Selected Papers on Quantum Electrodynamics",
+        "year": 1958,
+        "link": "https://books.google.com/books?id=iwQES6cclB0C",
+        "authors": [
+          "julian-schwinger"
+        ],
+        "c": 5,
+        "v": 5
+      },
+      "schwinger-1959-euclidean-qed": {
+        "paper_id": "schwinger-1959-euclidean-qed",
+        "title": "Euclidean Quantum Electrodynamics",
+        "year": 1959,
+        "link": "https://doi.org/10.1103/PhysRev.115.721",
+        "authors": [
+          "julian-schwinger"
+        ],
+        "c": 5,
+        "v": 5
+      },
+      "gutzwiller-1971-periodic-orbits": {
+        "paper_id": "gutzwiller-1971-periodic-orbits",
+        "title": "Periodic Orbits and Classical Quantization Conditions",
+        "year": 1971,
+        "link": "https://doi.org/10.1063/1.1665596",
+        "authors": [
+          "martin-gutzwiller"
+        ],
+        "c": 5,
+        "v": 5
       },
       "feynman-1982-simulating": {
         "paper_id": "feynman-1982-simulating",
@@ -6741,6 +7136,50 @@
         ],
         "c": 1,
         "v": 1
+      },
+      "gutzwiller-1990-chaos": {
+        "paper_id": "gutzwiller-1990-chaos",
+        "title": "Chaos in Classical and Quantum Mechanics",
+        "year": 1990,
+        "link": "https://doi.org/10.1007/978-1-4612-0983-6",
+        "authors": [
+          "martin-gutzwiller"
+        ],
+        "c": 5,
+        "v": 5
+      },
+      "odijk-1983-confined-stiff-polymers": {
+        "paper_id": "odijk-1983-confined-stiff-polymers",
+        "title": "The Statistics and Dynamics of Confined or Entangled Stiff Polymers",
+        "year": 1983,
+        "link": "https://doi.org/10.1021/ma00242a015",
+        "authors": [
+          "theo-odijk"
+        ],
+        "c": 5,
+        "v": 5
+      },
+      "odijk-1986-lyotropic-polymer-liquid-crystals": {
+        "paper_id": "odijk-1986-lyotropic-polymer-liquid-crystals",
+        "title": "Theory of Lyotropic Polymer Liquid Crystals",
+        "year": 1986,
+        "link": "https://doi.org/10.1021/ma00163a001",
+        "authors": [
+          "theo-odijk"
+        ],
+        "c": 5,
+        "v": 5
+      },
+      "odijk-2003-convective-depletion": {
+        "paper_id": "odijk-2003-convective-depletion",
+        "title": "Convective Depletion During the Fast Propagation of a Nanosphere Through a Polymer Solution",
+        "year": 2003,
+        "link": "https://arxiv.org/abs/cond-mat/0312192",
+        "authors": [
+          "theo-odijk"
+        ],
+        "c": 5,
+        "v": 5
       },
       "einstein-1905-relativity": {
         "paper_id": "einstein-1905-relativity",
@@ -7258,6 +7697,28 @@
         "death_year": 2023,
         "c": 1,
         "v": 1
+      },
+      "mark-kac": {
+        "person_id": "mark-kac",
+        "name": "Mark Kac",
+        "birth_year": 1914,
+        "death_year": 1984,
+        "c": 5,
+        "v": 5
+      },
+      "martin-gutzwiller": {
+        "person_id": "martin-gutzwiller",
+        "name": "Martin C. Gutzwiller",
+        "birth_year": 1925,
+        "death_year": 2014,
+        "c": 5,
+        "v": 5
+      },
+      "theo-odijk": {
+        "person_id": "theo-odijk",
+        "name": "Theo Odijk",
+        "c": 5,
+        "v": 5
       },
       "hermann-minkowski": {
         "person_id": "hermann-minkowski",

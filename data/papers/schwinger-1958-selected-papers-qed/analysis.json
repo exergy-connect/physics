@@ -1,0 +1,11 @@
+{
+  "claim": [
+    {
+      "claim_id": "pif-claim-schwinger-historical-context",
+      "theory_id": "path-integral-formulation",
+      "statement": "Schwinger’s edited collection documents the historical development of quantum electrodynamics through primary papers, including foundational work by Dirac and later QED contributors; it is a historical source rather than a single path-integral derivation.",
+      "status": "verified",
+      "verification_year": 1958
+    }
+  ]
+}
