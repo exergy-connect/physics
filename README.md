@@ -38,10 +38,11 @@ The application uses:
 
 `continuous.html` is an alternative interface that keeps every theory and anomaly on one canvas, with no pop-ups or page changes. It reads the same `data/output/consolidated_data.js` and needs no build step.
 
-- **Views**: Timeline, Orbit, Grid and Spectrum rearrange the same cards, so you can follow each one as it moves.
+- **Views**: Timeline, Orbit, Grid, Spectrum and Map rearrange the same cards, so you can follow each one as it moves.
+- **Map**: crosses two published ways of dividing physics (Landau–Lifshitz, PACS or Physical Review Letters). Shaded cells are where the two cover similar ground, so an empty shaded cell is a gap to fill. An anomaly sits with the theory it challenges.
 - **Detail**: point at a card to preview it, scroll or pinch to zoom in, click to open it fully. Browser Back returns to the previous card or overview.
-- **Lines**: dashed lines mean an anomaly challenges a theory, dark solid lines mean a theory explains it, and pale lines show which theory belongs to which.
-- **Keyboard**: arrow keys move between cards, Enter opens, Esc zooms out, `1` to `4` switch views, `/` searches.
+- **Lines** (in Map, only for the selected card): dashed lines mean an anomaly challenges a theory, dark solid lines mean a theory explains it, and pale lines show which theory belongs to which.
+- **Keyboard**: arrow keys move between cards, Enter opens, Esc zooms out, `1` to `5` switch views, `/` searches.
 - **Links**: the address records the view, sort order, search and open card, for example `continuous.html?view=orbit&open=general-relativity`.
 
 The interaction ideas come from Chuanqi Sun's [Continuous UI for Generative Media](https://github.com/chuanqisun/continuous-ui).
@@ -78,6 +79,10 @@ The physics knowledge base, including concept summaries, historical dates, and k
 - **Generation Date**: February 2026
 
 The data structure, hierarchical organization, and summaries were all generated with AI assistance to create a comprehensive and navigable representation of physics knowledge.
+
+### Classification schemes
+
+`data/schemes/` holds one file per published scheme, each listing its subfields, the theories that belong to them, and the subfields they overlap in other schemes. To add a scheme, add a file there and consolidate; the Map picks it up. Place a new theory by adding its ID to at most one subfield per scheme. Placement is by subject, and the current placements still need review by a physicist.
 
 ## 📑 Papers Analyzed
 

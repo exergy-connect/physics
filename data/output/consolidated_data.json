@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "timestamp": "2026-12-25T06:59:25Z",
+  "version": 6,
+  "timestamp": "2026-12-26T16:27:21Z",
   "model": {
     "name": "Anomaly Model",
     "version": "26.04.03.1",
@@ -45,6 +45,12 @@
         "timestamp": "2026-12-25T00:59:25-06:00",
         "author": "Codex",
         "note": "Add Theo Odijk polymer-physics papers and analyses; refine path-integral history and add soft-matter category"
+      },
+      "000000000006": {
+        "id": 6,
+        "timestamp": "2026-12-26T10:27:21-06:00",
+        "author": "untool",
+        "note": "Add classification schemes: Landau-Lifshitz volumes, PACS top-level headings and PRL sections, with theory placements"
       }
     },
     "anomaly": {
@@ -8100,6 +8106,546 @@
         "theory_id": "black-holes",
         "c": 1,
         "v": 1
+      }
+    },
+    "scheme": {
+      "landau-lifshitz": {
+        "scheme_id": "landau-lifshitz",
+        "name": "Course of Theoretical Physics",
+        "short_name": "Landau–Lifshitz",
+        "valid_from": 1938,
+        "link": "https://ufn.ru/ufn85/ufn85_2/ufn852h.pdf",
+        "note": "By L. D. Landau, E. M. Lifshitz and co-authors. Years are first Russian editions, from Kaganov's 1985 review; volumes VI and VII first appeared together in 1944 as Mechanics of Continuous Media. Volume IV was first published in two parts, the second in 1971. Theories are placed by subject, whether or not a volume discusses them; placements and overlaps have not yet been reviewed by a physicist.",
+        "subfields": [
+          {
+            "subfield_id": "ll-1",
+            "position": 1,
+            "code": "I",
+            "name": "Mechanics",
+            "since": 1958,
+            "theories": [
+              "classical-mechanics",
+              "newtons-laws-of-motion",
+              "universal-gravitation",
+              "conservation-of-momentum",
+              "conservation-of-energy",
+              "noethers-theorem",
+              "newtonian-mechanics",
+              "lagrangian-formulation",
+              "hamiltonian-formulation",
+              "action-principle",
+              "analytical-mechanics"
+            ],
+            "overlaps": [
+              "prl-l7"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "ll-2",
+            "position": 2,
+            "code": "II",
+            "name": "The Classical Theory of Fields",
+            "since": 1941,
+            "theories": [
+              "differential-geometry",
+              "general-relativity",
+              "riemannian-geometry",
+              "einstein-field-equations",
+              "riemann-curvature-tensor",
+              "ricci-curvature",
+              "contracted-bianchi-identities",
+              "flrw-metric",
+              "black-holes",
+              "einstein-weyl-geometry",
+              "tired-light-theory",
+              "standard-cosmological-model",
+              "special-relativity",
+              "minkowski-spacetime",
+              "lorentz-transformations",
+              "relativistic-kinematics",
+              "relativistic-dynamics",
+              "relativistic-mechanics",
+              "twin-paradox"
+            ],
+            "overlaps": [
+              "prl-lg"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "ll-3",
+            "position": 3,
+            "code": "III",
+            "name": "Quantum Mechanics: Non-Relativistic Theory",
+            "since": 1948,
+            "theories": [
+              "path-integral-formulation",
+              "relational-quantum-mechanics"
+            ],
+            "overlaps": [
+              "prl-l0",
+              "prl-l3"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "ll-4",
+            "position": 4,
+            "code": "IV",
+            "name": "Quantum Electrodynamics",
+            "since": 1968,
+            "theories": [
+              "quantum-field-theory",
+              "quantum-electrodynamics",
+              "renormalization",
+              "feynman-diagrams"
+            ],
+            "overlaps": [
+              "prl-l1",
+              "prl-l3"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "ll-5",
+            "position": 5,
+            "code": "V",
+            "name": "Statistical Physics, Part 1",
+            "since": 1938,
+            "overlaps": [
+              "prl-l7"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "ll-6",
+            "position": 6,
+            "code": "VI",
+            "name": "Fluid Mechanics",
+            "since": 1944,
+            "overlaps": [
+              "prl-l4"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "ll-7",
+            "position": 7,
+            "code": "VII",
+            "name": "Theory of Elasticity",
+            "since": 1944,
+            "overlaps": [
+              "prl-l6",
+              "prl-l8"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "ll-8",
+            "position": 8,
+            "code": "VIII",
+            "name": "Electrodynamics of Continuous Media",
+            "since": 1958,
+            "overlaps": [
+              "prl-l3",
+              "prl-l6"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "ll-9",
+            "position": 9,
+            "code": "IX",
+            "name": "Statistical Physics, Part 2: Theory of the Condensed State",
+            "since": 1978,
+            "overlaps": [
+              "prl-l6"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "ll-10",
+            "position": 10,
+            "code": "X",
+            "name": "Physical Kinetics",
+            "since": 1979,
+            "overlaps": [
+              "prl-l5",
+              "prl-l7"
+            ],
+            "c": 6,
+            "v": 6
+          }
+        ],
+        "c": 6,
+        "v": 6
+      },
+      "pacs": {
+        "scheme_id": "pacs",
+        "name": "Physics and Astronomy Classification Scheme",
+        "short_name": "PACS",
+        "valid_from": 1970,
+        "valid_to": 2016,
+        "link": "https://publishup.uni-potsdam.de/solrsearch/index/search/searchtype/collection/id/2485",
+        "note": "Published by the American Institute of Physics. Top-level headings only. Developed in 1970; the 2010 edition was the last, and the American Physical Society replaced it with PhySH in 2016. Whether the headings were the same in earlier editions has not been checked. Theories are placed by the two-digit code that covers them (for example 04, gravitation, falls under 00); placements and overlaps have not yet been reviewed by a physicist.",
+        "subfields": [
+          {
+            "subfield_id": "pacs-00",
+            "position": 1,
+            "code": "00",
+            "name": "General",
+            "theories": [
+              "differential-geometry",
+              "general-relativity",
+              "riemannian-geometry",
+              "einstein-field-equations",
+              "riemann-curvature-tensor",
+              "ricci-curvature",
+              "contracted-bianchi-identities",
+              "black-holes",
+              "einstein-weyl-geometry",
+              "special-relativity",
+              "minkowski-spacetime",
+              "lorentz-transformations",
+              "relativistic-kinematics",
+              "relativistic-dynamics",
+              "relativistic-mechanics",
+              "twin-paradox",
+              "universal-gravitation",
+              "path-integral-formulation",
+              "relational-quantum-mechanics",
+              "quantum-computing",
+              "no-free-lunch"
+            ],
+            "overlaps": [
+              "ll-2",
+              "ll-3",
+              "ll-5",
+              "ll-10",
+              "prl-l0",
+              "prl-lg",
+              "prl-l7"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "pacs-10",
+            "position": 2,
+            "code": "10",
+            "name": "The Physics of Elementary Particles and Fields",
+            "theories": [
+              "quantum-field-theory",
+              "quantum-electrodynamics",
+              "renormalization",
+              "feynman-diagrams",
+              "unified-energy-exchange-theory"
+            ],
+            "overlaps": [
+              "ll-4",
+              "prl-l1"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "pacs-20",
+            "position": 3,
+            "code": "20",
+            "name": "Nuclear Physics",
+            "overlaps": [
+              "prl-l2"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "pacs-30",
+            "position": 4,
+            "code": "30",
+            "name": "Atomic and Molecular Physics",
+            "theories": [
+              "confined-stiff-polymer-physics"
+            ],
+            "overlaps": [
+              "ll-3",
+              "prl-l3",
+              "prl-l8"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "pacs-40",
+            "position": 5,
+            "code": "40",
+            "name": "Electromagnetism, Optics, Acoustics, Heat Transfer, Classical Mechanics, and Fluid Dynamics",
+            "theories": [
+              "classical-mechanics",
+              "newtons-laws-of-motion",
+              "conservation-of-momentum",
+              "conservation-of-energy",
+              "noethers-theorem",
+              "newtonian-mechanics",
+              "lagrangian-formulation",
+              "hamiltonian-formulation",
+              "action-principle",
+              "analytical-mechanics"
+            ],
+            "overlaps": [
+              "ll-1",
+              "ll-2",
+              "ll-6",
+              "ll-7",
+              "ll-8",
+              "prl-l3",
+              "prl-l4",
+              "prl-l7"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "pacs-50",
+            "position": 6,
+            "code": "50",
+            "name": "Physics of Gases, Plasmas, and Electric Discharges",
+            "overlaps": [
+              "ll-10",
+              "prl-l5"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "pacs-60",
+            "position": 7,
+            "code": "60",
+            "name": "Condensed Matter: Structural, Mechanical, and Thermal Properties",
+            "theories": [
+              "lyotropic-polymer-liquid-crystals",
+              "convective-depletion-polymer-solutions"
+            ],
+            "overlaps": [
+              "ll-7",
+              "ll-9",
+              "prl-l6",
+              "prl-l8"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "pacs-70",
+            "position": 8,
+            "code": "70",
+            "name": "Condensed Matter: Electronic Structure, Electrical, Magnetic, and Optical Properties",
+            "overlaps": [
+              "ll-8",
+              "ll-9",
+              "prl-l6"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "pacs-80",
+            "position": 9,
+            "code": "80",
+            "name": "Interdisciplinary Physics and Related Areas of Science and Technology",
+            "overlaps": [
+              "prl-l6",
+              "prl-l8"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "pacs-90",
+            "position": 10,
+            "code": "90",
+            "name": "Geophysics, Astronomy, and Astrophysics",
+            "theories": [
+              "flrw-metric",
+              "tired-light-theory",
+              "standard-cosmological-model"
+            ],
+            "overlaps": [
+              "ll-2",
+              "prl-lg",
+              "prl-l4",
+              "prl-l5"
+            ],
+            "c": 6,
+            "v": 6
+          }
+        ],
+        "c": 6,
+        "v": 6
+      },
+      "prl-2023": {
+        "scheme_id": "prl-2023",
+        "name": "Physical Review Letters sections",
+        "short_name": "PRL",
+        "valid_from": 2023,
+        "link": "https://journals.aps.org/prl/authors/guidelines-section-selection-physical-review-letters",
+        "note": "Published by the American Physical Society. Section list introduced in January 2023, replacing an earlier list of ten. Placements have not yet been reviewed by a physicist.",
+        "subfields": [
+          {
+            "subfield_id": "prl-l0",
+            "position": 1,
+            "code": "L0",
+            "name": "Quantum Information, Science, and Technology",
+            "since": 2023,
+            "theories": [
+              "quantum-computing",
+              "relational-quantum-mechanics",
+              "path-integral-formulation"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "prl-lg",
+            "position": 2,
+            "code": "LG",
+            "name": "Cosmology, Astrophysics, and Gravitation",
+            "since": 2023,
+            "theories": [
+              "universal-gravitation",
+              "differential-geometry",
+              "general-relativity",
+              "riemannian-geometry",
+              "einstein-field-equations",
+              "riemann-curvature-tensor",
+              "ricci-curvature",
+              "contracted-bianchi-identities",
+              "flrw-metric",
+              "black-holes",
+              "einstein-weyl-geometry",
+              "tired-light-theory",
+              "standard-cosmological-model",
+              "special-relativity",
+              "minkowski-spacetime",
+              "lorentz-transformations",
+              "relativistic-kinematics",
+              "relativistic-dynamics",
+              "relativistic-mechanics",
+              "twin-paradox"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "prl-l1",
+            "position": 3,
+            "code": "L1",
+            "name": "Particles and Fields",
+            "since": 2023,
+            "theories": [
+              "quantum-field-theory",
+              "quantum-electrodynamics",
+              "renormalization",
+              "feynman-diagrams",
+              "unified-energy-exchange-theory"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "prl-l2",
+            "position": 4,
+            "code": "L2",
+            "name": "Nuclear Physics",
+            "since": 2023,
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "prl-l3",
+            "position": 5,
+            "code": "L3",
+            "name": "Atomic, Molecular, and Optical Physics",
+            "since": 2023,
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "prl-l4",
+            "position": 6,
+            "code": "L4",
+            "name": "Physics of Fluids, Earth & Planetary Science, and Climate",
+            "since": 2023,
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "prl-l5",
+            "position": 7,
+            "code": "L5",
+            "name": "Plasma and Solar Physics, Accelerators and Beams",
+            "since": 2023,
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "prl-l6",
+            "position": 8,
+            "code": "L6",
+            "name": "Condensed Matter and Materials",
+            "since": 2023,
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "prl-l7",
+            "position": 9,
+            "code": "L7",
+            "name": "Statistical Physics; Classical, Nonlinear, and Complex Systems",
+            "since": 2023,
+            "theories": [
+              "classical-mechanics",
+              "newtons-laws-of-motion",
+              "conservation-of-momentum",
+              "conservation-of-energy",
+              "noethers-theorem",
+              "newtonian-mechanics",
+              "lagrangian-formulation",
+              "hamiltonian-formulation",
+              "action-principle",
+              "analytical-mechanics",
+              "no-free-lunch"
+            ],
+            "c": 6,
+            "v": 6
+          },
+          {
+            "subfield_id": "prl-l8",
+            "position": 10,
+            "code": "L8",
+            "name": "Polymers, Chemical Physics, Soft Matter, and Biological Physics",
+            "since": 2023,
+            "theories": [
+              "confined-stiff-polymer-physics",
+              "lyotropic-polymer-liquid-crystals",
+              "convective-depletion-polymer-solutions"
+            ],
+            "c": 6,
+            "v": 6
+          }
+        ],
+        "c": 6,
+        "v": 6
       }
     }
   }

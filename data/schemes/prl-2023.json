@@ -1,0 +1,136 @@
+{
+  "scheme": [
+    {
+      "scheme_id": "prl-2023",
+      "name": "Physical Review Letters sections",
+      "short_name": "PRL",
+      "valid_from": 2023,
+      "link": "https://journals.aps.org/prl/authors/guidelines-section-selection-physical-review-letters",
+      "note": "Published by the American Physical Society. Section list introduced in January 2023, replacing an earlier list of ten. Placements have not yet been reviewed by a physicist.",
+      "subfields": [
+        {
+          "subfield_id": "prl-l0",
+          "position": 1,
+          "code": "L0",
+          "name": "Quantum Information, Science, and Technology",
+          "since": 2023,
+          "theories": [
+            "quantum-computing",
+            "relational-quantum-mechanics",
+            "path-integral-formulation"
+          ]
+        },
+        {
+          "subfield_id": "prl-lg",
+          "position": 2,
+          "code": "LG",
+          "name": "Cosmology, Astrophysics, and Gravitation",
+          "since": 2023,
+          "theories": [
+            "universal-gravitation",
+            "differential-geometry",
+            "general-relativity",
+            "riemannian-geometry",
+            "einstein-field-equations",
+            "riemann-curvature-tensor",
+            "ricci-curvature",
+            "contracted-bianchi-identities",
+            "flrw-metric",
+            "black-holes",
+            "einstein-weyl-geometry",
+            "tired-light-theory",
+            "standard-cosmological-model",
+            "special-relativity",
+            "minkowski-spacetime",
+            "lorentz-transformations",
+            "relativistic-kinematics",
+            "relativistic-dynamics",
+            "relativistic-mechanics",
+            "twin-paradox"
+          ]
+        },
+        {
+          "subfield_id": "prl-l1",
+          "position": 3,
+          "code": "L1",
+          "name": "Particles and Fields",
+          "since": 2023,
+          "theories": [
+            "quantum-field-theory",
+            "quantum-electrodynamics",
+            "renormalization",
+            "feynman-diagrams",
+            "unified-energy-exchange-theory"
+          ]
+        },
+        {
+          "subfield_id": "prl-l2",
+          "position": 4,
+          "code": "L2",
+          "name": "Nuclear Physics",
+          "since": 2023
+        },
+        {
+          "subfield_id": "prl-l3",
+          "position": 5,
+          "code": "L3",
+          "name": "Atomic, Molecular, and Optical Physics",
+          "since": 2023
+        },
+        {
+          "subfield_id": "prl-l4",
+          "position": 6,
+          "code": "L4",
+          "name": "Physics of Fluids, Earth & Planetary Science, and Climate",
+          "since": 2023
+        },
+        {
+          "subfield_id": "prl-l5",
+          "position": 7,
+          "code": "L5",
+          "name": "Plasma and Solar Physics, Accelerators and Beams",
+          "since": 2023
+        },
+        {
+          "subfield_id": "prl-l6",
+          "position": 8,
+          "code": "L6",
+          "name": "Condensed Matter and Materials",
+          "since": 2023
+        },
+        {
+          "subfield_id": "prl-l7",
+          "position": 9,
+          "code": "L7",
+          "name": "Statistical Physics; Classical, Nonlinear, and Complex Systems",
+          "since": 2023,
+          "theories": [
+            "classical-mechanics",
+            "newtons-laws-of-motion",
+            "conservation-of-momentum",
+            "conservation-of-energy",
+            "noethers-theorem",
+            "newtonian-mechanics",
+            "lagrangian-formulation",
+            "hamiltonian-formulation",
+            "action-principle",
+            "analytical-mechanics",
+            "no-free-lunch"
+          ]
+        },
+        {
+          "subfield_id": "prl-l8",
+          "position": 10,
+          "code": "L8",
+          "name": "Polymers, Chemical Physics, Soft Matter, and Biological Physics",
+          "since": 2023,
+          "theories": [
+            "confined-stiff-polymer-physics",
+            "lyotropic-polymer-liquid-crystals",
+            "convective-depletion-polymer-solutions"
+          ]
+        }
+      ]
+    }
+  ]
+}

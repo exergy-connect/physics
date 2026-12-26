@@ -1,0 +1,185 @@
+{
+  "scheme": [
+    {
+      "scheme_id": "pacs",
+      "name": "Physics and Astronomy Classification Scheme",
+      "short_name": "PACS",
+      "valid_from": 1970,
+      "valid_to": 2016,
+      "link": "https://publishup.uni-potsdam.de/solrsearch/index/search/searchtype/collection/id/2485",
+      "note": "Published by the American Institute of Physics. Top-level headings only. Developed in 1970; the 2010 edition was the last, and the American Physical Society replaced it with PhySH in 2016. Whether the headings were the same in earlier editions has not been checked. Theories are placed by the two-digit code that covers them (for example 04, gravitation, falls under 00); placements and overlaps have not yet been reviewed by a physicist.",
+      "subfields": [
+        {
+          "subfield_id": "pacs-00",
+          "position": 1,
+          "code": "00",
+          "name": "General",
+          "theories": [
+            "differential-geometry",
+            "general-relativity",
+            "riemannian-geometry",
+            "einstein-field-equations",
+            "riemann-curvature-tensor",
+            "ricci-curvature",
+            "contracted-bianchi-identities",
+            "black-holes",
+            "einstein-weyl-geometry",
+            "special-relativity",
+            "minkowski-spacetime",
+            "lorentz-transformations",
+            "relativistic-kinematics",
+            "relativistic-dynamics",
+            "relativistic-mechanics",
+            "twin-paradox",
+            "universal-gravitation",
+            "path-integral-formulation",
+            "relational-quantum-mechanics",
+            "quantum-computing",
+            "no-free-lunch"
+          ],
+          "overlaps": [
+            "ll-2",
+            "ll-3",
+            "ll-5",
+            "ll-10",
+            "prl-l0",
+            "prl-lg",
+            "prl-l7"
+          ]
+        },
+        {
+          "subfield_id": "pacs-10",
+          "position": 2,
+          "code": "10",
+          "name": "The Physics of Elementary Particles and Fields",
+          "theories": [
+            "quantum-field-theory",
+            "quantum-electrodynamics",
+            "renormalization",
+            "feynman-diagrams",
+            "unified-energy-exchange-theory"
+          ],
+          "overlaps": [
+            "ll-4",
+            "prl-l1"
+          ]
+        },
+        {
+          "subfield_id": "pacs-20",
+          "position": 3,
+          "code": "20",
+          "name": "Nuclear Physics",
+          "overlaps": [
+            "prl-l2"
+          ]
+        },
+        {
+          "subfield_id": "pacs-30",
+          "position": 4,
+          "code": "30",
+          "name": "Atomic and Molecular Physics",
+          "theories": [
+            "confined-stiff-polymer-physics"
+          ],
+          "overlaps": [
+            "ll-3",
+            "prl-l3",
+            "prl-l8"
+          ]
+        },
+        {
+          "subfield_id": "pacs-40",
+          "position": 5,
+          "code": "40",
+          "name": "Electromagnetism, Optics, Acoustics, Heat Transfer, Classical Mechanics, and Fluid Dynamics",
+          "theories": [
+            "classical-mechanics",
+            "newtons-laws-of-motion",
+            "conservation-of-momentum",
+            "conservation-of-energy",
+            "noethers-theorem",
+            "newtonian-mechanics",
+            "lagrangian-formulation",
+            "hamiltonian-formulation",
+            "action-principle",
+            "analytical-mechanics"
+          ],
+          "overlaps": [
+            "ll-1",
+            "ll-2",
+            "ll-6",
+            "ll-7",
+            "ll-8",
+            "prl-l3",
+            "prl-l4",
+            "prl-l7"
+          ]
+        },
+        {
+          "subfield_id": "pacs-50",
+          "position": 6,
+          "code": "50",
+          "name": "Physics of Gases, Plasmas, and Electric Discharges",
+          "overlaps": [
+            "ll-10",
+            "prl-l5"
+          ]
+        },
+        {
+          "subfield_id": "pacs-60",
+          "position": 7,
+          "code": "60",
+          "name": "Condensed Matter: Structural, Mechanical, and Thermal Properties",
+          "theories": [
+            "lyotropic-polymer-liquid-crystals",
+            "convective-depletion-polymer-solutions"
+          ],
+          "overlaps": [
+            "ll-7",
+            "ll-9",
+            "prl-l6",
+            "prl-l8"
+          ]
+        },
+        {
+          "subfield_id": "pacs-70",
+          "position": 8,
+          "code": "70",
+          "name": "Condensed Matter: Electronic Structure, Electrical, Magnetic, and Optical Properties",
+          "overlaps": [
+            "ll-8",
+            "ll-9",
+            "prl-l6"
+          ]
+        },
+        {
+          "subfield_id": "pacs-80",
+          "position": 9,
+          "code": "80",
+          "name": "Interdisciplinary Physics and Related Areas of Science and Technology",
+          "overlaps": [
+            "prl-l6",
+            "prl-l8"
+          ]
+        },
+        {
+          "subfield_id": "pacs-90",
+          "position": 10,
+          "code": "90",
+          "name": "Geophysics, Astronomy, and Astrophysics",
+          "theories": [
+            "flrw-metric",
+            "tired-light-theory",
+            "standard-cosmological-model"
+          ],
+          "overlaps": [
+            "ll-2",
+            "prl-lg",
+            "prl-l4",
+            "prl-l5"
+          ]
+        }
+      ]
+    }
+  ]
+}
