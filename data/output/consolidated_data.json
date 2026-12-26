@@ -1,6 +1,6 @@
 {
-  "version": 7,
-  "timestamp": "2026-12-26T17:24:05Z",
+  "version": 8,
+  "timestamp": "2026-12-26T17:31:49Z",
   "model": {
     "name": "Anomaly Model",
     "version": "26.04.03.1",
@@ -57,6 +57,12 @@
         "timestamp": "2026-12-26T11:24:05-06:00",
         "author": "untool",
         "note": "Add the 67 two-digit PACS codes under their top-level headings and move theory placements to them"
+      },
+      "000000000008": {
+        "id": 8,
+        "timestamp": "2026-12-26T11:31:49-06:00",
+        "author": "untool",
+        "note": "Add PhySH 2.8.0 disciplines as a fourth classification scheme; make subfield code optional"
       }
     },
     "anomaly": {
@@ -9128,6 +9134,285 @@
           7
         ],
         "v": 7
+      },
+      "physh": {
+        "scheme_id": "physh",
+        "name": "Physics Subject Headings",
+        "short_name": "PhySH",
+        "valid_from": 2016,
+        "link": "https://github.com/physh-org/PhySH",
+        "note": "Published by the American Physical Society as the replacement for PACS; unveiled in January 2016, with a first public release in 2018. The 17 disciplines of release 2.8.0 (March 2026), in alphabetical order; the finer concepts are not included, and PhySH gives its disciplines no codes. PhySH is revised in place: Energy Science & Technology was added in 2021, General Physics was retired in 2022, and several disciplines have been renamed. Each theory is placed by its closest PhySH concept; where PhySH files that concept under several disciplines, one was chosen. Theories of geometry and curvature are under Particles & Fields because PhySH keeps Geometry there. Placements and overlaps have not yet been reviewed by a physicist.",
+        "subfields": [
+          {
+            "subfield_id": "physh-accelerators",
+            "position": 1,
+            "name": "Accelerators & Beams",
+            "overlaps": [
+              "pacs-20",
+              "pacs-40",
+              "prl-l5"
+            ],
+            "c": 8,
+            "v": 8
+          },
+          {
+            "subfield_id": "physh-amo",
+            "position": 2,
+            "name": "Atomic, Molecular & Optical",
+            "overlaps": [
+              "ll-3",
+              "ll-4",
+              "ll-8",
+              "pacs-30",
+              "pacs-40",
+              "prl-l3"
+            ],
+            "c": 8,
+            "v": 8
+          },
+          {
+            "subfield_id": "physh-condensed-matter",
+            "position": 3,
+            "name": "Condensed Matter, Materials & Applied Physics",
+            "overlaps": [
+              "ll-7",
+              "ll-8",
+              "ll-9",
+              "pacs-60",
+              "pacs-70",
+              "pacs-80",
+              "prl-l6"
+            ],
+            "c": 8,
+            "v": 8
+          },
+          {
+            "subfield_id": "physh-energy",
+            "position": 4,
+            "name": "Energy Science & Technology",
+            "since": 2021,
+            "overlaps": [
+              "pacs-80"
+            ],
+            "c": 8,
+            "v": 8
+          },
+          {
+            "subfield_id": "physh-fluid-dynamics",
+            "position": 5,
+            "name": "Fluid Dynamics",
+            "overlaps": [
+              "ll-6",
+              "pacs-40",
+              "prl-l4"
+            ],
+            "c": 8,
+            "v": 8
+          },
+          {
+            "subfield_id": "physh-gravitation",
+            "position": 6,
+            "name": "Gravitation, Cosmology & Astrophysics",
+            "theories": [
+              "general-relativity",
+              "einstein-field-equations",
+              "contracted-bianchi-identities",
+              "black-holes",
+              "einstein-weyl-geometry",
+              "universal-gravitation",
+              "flrw-metric",
+              "tired-light-theory",
+              "standard-cosmological-model",
+              "special-relativity",
+              "minkowski-spacetime",
+              "lorentz-transformations",
+              "relativistic-mechanics",
+              "relativistic-kinematics",
+              "relativistic-dynamics",
+              "twin-paradox"
+            ],
+            "overlaps": [
+              "ll-2",
+              "pacs-00",
+              "pacs-90",
+              "prl-lg"
+            ],
+            "c": 8,
+            "v": 8
+          },
+          {
+            "subfield_id": "physh-interdisciplinary",
+            "position": 7,
+            "name": "Interdisciplinary Physics",
+            "overlaps": [
+              "pacs-80",
+              "pacs-90",
+              "prl-l4",
+              "prl-l8"
+            ],
+            "c": 8,
+            "v": 8
+          },
+          {
+            "subfield_id": "physh-networks",
+            "position": 8,
+            "name": "Networks",
+            "overlaps": [
+              "pacs-80",
+              "prl-l7"
+            ],
+            "c": 8,
+            "v": 8
+          },
+          {
+            "subfield_id": "physh-nonlinear-dynamics",
+            "position": 9,
+            "name": "Nonlinear Dynamics",
+            "theories": [
+              "classical-mechanics",
+              "newtonian-mechanics",
+              "newtons-laws-of-motion",
+              "conservation-of-momentum",
+              "conservation-of-energy",
+              "noethers-theorem",
+              "analytical-mechanics",
+              "lagrangian-formulation",
+              "hamiltonian-formulation",
+              "action-principle"
+            ],
+            "overlaps": [
+              "ll-1",
+              "pacs-00",
+              "pacs-40",
+              "prl-l7"
+            ],
+            "c": 8,
+            "v": 8
+          },
+          {
+            "subfield_id": "physh-nuclear",
+            "position": 10,
+            "name": "Nuclear Physics",
+            "overlaps": [
+              "pacs-20",
+              "prl-l2"
+            ],
+            "c": 8,
+            "v": 8
+          },
+          {
+            "subfield_id": "physh-particles-fields",
+            "position": 11,
+            "name": "Particles & Fields",
+            "theories": [
+              "quantum-field-theory",
+              "quantum-electrodynamics",
+              "renormalization",
+              "feynman-diagrams",
+              "path-integral-formulation",
+              "unified-energy-exchange-theory",
+              "differential-geometry",
+              "riemannian-geometry",
+              "riemann-curvature-tensor",
+              "ricci-curvature"
+            ],
+            "overlaps": [
+              "ll-4",
+              "pacs-00",
+              "pacs-10",
+              "prl-l1"
+            ],
+            "c": 8,
+            "v": 8
+          },
+          {
+            "subfield_id": "physh-education",
+            "position": 12,
+            "name": "Physics Education Research",
+            "overlaps": [
+              "pacs-00"
+            ],
+            "c": 8,
+            "v": 8
+          },
+          {
+            "subfield_id": "physh-living-systems",
+            "position": 13,
+            "name": "Physics of Living Systems",
+            "overlaps": [
+              "pacs-80",
+              "prl-l8"
+            ],
+            "c": 8,
+            "v": 8
+          },
+          {
+            "subfield_id": "physh-plasma",
+            "position": 14,
+            "name": "Plasma Physics",
+            "overlaps": [
+              "ll-10",
+              "pacs-50",
+              "prl-l5"
+            ],
+            "c": 8,
+            "v": 8
+          },
+          {
+            "subfield_id": "physh-soft-matter",
+            "position": 15,
+            "name": "Polymers & Soft Matter",
+            "theories": [
+              "confined-stiff-polymer-physics",
+              "lyotropic-polymer-liquid-crystals",
+              "convective-depletion-polymer-solutions"
+            ],
+            "overlaps": [
+              "ll-7",
+              "pacs-30",
+              "pacs-60",
+              "pacs-80",
+              "prl-l8"
+            ],
+            "c": 8,
+            "v": 8
+          },
+          {
+            "subfield_id": "physh-quantum-information",
+            "position": 16,
+            "name": "Quantum Information, Science & Technology",
+            "theories": [
+              "quantum-computing",
+              "relational-quantum-mechanics"
+            ],
+            "overlaps": [
+              "ll-3",
+              "pacs-00",
+              "prl-l0"
+            ],
+            "c": 8,
+            "v": 8
+          },
+          {
+            "subfield_id": "physh-statistical",
+            "position": 17,
+            "name": "Statistical Physics & Thermodynamics",
+            "theories": [
+              "no-free-lunch"
+            ],
+            "overlaps": [
+              "ll-5",
+              "ll-9",
+              "ll-10",
+              "pacs-00",
+              "prl-l7"
+            ],
+            "c": 8,
+            "v": 8
+          }
+        ],
+        "c": 8,
+        "v": 8
       },
       "prl-2023": {
         "scheme_id": "prl-2023",

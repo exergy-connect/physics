@@ -1,6 +1,6 @@
 {
   "name": "Classification Scheme Model",
-  "version": "26.12.26.1",
+  "version": "26.12.26.2",
   "author": "Exergy ∞ LLC",
   "description": "Published ways of dividing physics into subfields, and where each theory falls in them.",
   "entities": [
@@ -84,7 +84,7 @@
     },
     {
       "name": "subfield",
-      "brief": "One numbered division of a scheme",
+      "brief": "One division of a scheme",
       "description": "One volume, section or heading of a scheme. It lists the theories that belong to it by subject, whether or not the publication discusses them. A subfield with no theories is a gap in the knowledge base, not an error.\n",
       "primary_key": "subfield_id",
       "fields": [
@@ -137,8 +137,8 @@
           "type": {
             "primitive": "string"
           },
-          "required": true,
-          "description": "The scheme's own label (e.g., 'V', 'L8')"
+          "required": false,
+          "description": "The scheme's own label (e.g., 'V', 'L8'); omit if the scheme gives none"
         },
         {
           "name": "name",
