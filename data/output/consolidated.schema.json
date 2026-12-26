@@ -1315,7 +1315,7 @@
         },
         "code": {
           "type": "string",
-          "description": "The scheme's own label (e.g., 'V', 'L8')"
+          "description": "The scheme's own label (e.g., 'V', 'L8'); omit if the scheme gives none"
         },
         "name": {
           "type": "string",
@@ -1345,7 +1345,6 @@
         "subfield_id",
         "scheme_id",
         "position",
-        "code",
         "name"
       ],
       "x-primaryKey": "subfield_id"
