@@ -41,6 +41,8 @@ The application uses:
 - **Views**: Timeline, Orbit, Grid, Spectrum and Map rearrange the same cards, so you can follow each one as it moves.
 - **Map**: crosses two published ways of dividing physics (Landau–Lifshitz, PACS or Physical Review Letters). Shaded cells are where the two cover similar ground, so an empty shaded cell is a gap to fill. An anomaly sits with the theory it challenges.
 - **Detail**: point at a card to preview it, scroll or pinch to zoom in, click to open it fully. Browser Back returns to the previous card or overview.
+- **Phone**: in an open card, Minimize shrinks the top to one row to leave more room for reading. The choice is remembered.
+- **Search**: covers names, summaries, people, papers, tags and subfields, for example `PACS 40` or `Landau-Lifshitz IV`.
 - **Lines** (in Map, only for the selected card): dashed lines mean an anomaly challenges a theory, dark solid lines mean a theory explains it, and pale lines show which theory belongs to which.
 - **Keyboard**: arrow keys move between cards, Enter opens, Esc zooms out, `1` to `5` switch views, `/` searches.
 - **Links**: the address records the view, sort order, search and open card, for example `continuous.html?view=orbit&open=general-relativity`.

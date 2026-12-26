@@ -167,6 +167,26 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events
   footer { padding: 6px 10px; } #hint { display: none; } #zoomer { margin-left: auto; }
   #src { display: none; }
 }
+/* Open card on a phone, either way up: the summary scrolls with the contents, and the top can shrink to one row */
+.acts [data-act=mini], .cols .lead { display: none; }
+@media (max-width: 760px), (max-height: 520px) {
+  .card.open .head { display: block; height: auto; padding: 10px 16px 12px; }
+  .card.open .kind { display: block; }
+  .card.open .title { font-size: 26px; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .card.open .sum, .card.open .mid { display: none; }
+  .card.open .acts { display: flex; gap: 8px; margin: 0 0 10px; }
+  .card.open .acts button { height: 40px; padding: 0 12px; white-space: nowrap; }
+  .card.open .acts [data-act=mini] { display: block; margin-left: auto; }
+  .card.open .body { display: block; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; touch-action: pan-y; background: var(--bg); color: var(--ink); font-size: 18px; line-height: 1.5; }
+  .cols { padding: 18px 16px 40px; }
+  .cols .lead { display: block; grid-column: 1 / -1; }
+  .cols h2 { font-size: 22px; }
+  .cols small, .hit .go { font-size: 16px; }
+  .mini .card.open .head { display: flex; align-items: center; gap: 10px; padding: 4px 16px; }
+  .mini .card.open .title { order: -1; flex: 1; font-size: 16px; line-height: 1.15; padding: 0; -webkit-line-clamp: 2; }
+  .mini .card.open .kind, .mini .card.open [data-act=orbit] { display: none; }
+  .mini .card.open .acts { margin: 0; }
+}
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 </style>
 </head>
@@ -293,7 +313,8 @@ function build(d) {
     const pid = new Set(list(n.raw.people));
     n.awards = awards.filter(a => a.theory_id === n.id ||
       (a.year === n.raw.nobel_year && /nobel-physics/.test(a.prize_id) && list(a.people).some(p => pid.has(p))));
-    n.search = [n.name, n.summary, n.group, n.year, ...n.people.map(p => p.name), ...n.papers.map(p => p.title), ...n.tags.map(t => t.name)].join(' ').toLowerCase();
+    n.search = [n.name, n.summary, n.group, n.year, ...n.people.map(p => p.name), ...n.papers.map(p => p.title), ...n.tags.map(t => t.name),
+      ...homes(n).map(([s, f]) => `${s.short_name} ${f.code} ${f.name}`)].join(' ').toLowerCase().replace(/[–—]/g, '-');
   }
   // Weaker ties: shared people, papers and tags
   for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
@@ -328,6 +349,7 @@ function build(d) {
 }
 
 /* ================= Cards ================= */
+const homes = n => schemes.filter(s => n.home?.[s.scheme_id]).map(s => [s, n.home[s.scheme_id]]);
 const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 function midText(n) {
   const m = n.metric;
@@ -341,7 +363,7 @@ function makeCard(n) {
   el.dataset.id = n.id;
   el.style.setProperty('--c', n.colour);
   el.innerHTML = `<div class="bar"></div><div class="in"><div class="head">
-      <div class="acts"><button data-act="close">Zoom out</button><button data-act="orbit">Show in orbit</button></div>
+      <div class="acts"><button data-act="close">Zoom out</button><button data-act="orbit">Show in orbit</button><button data-act="mini"></button></div>
       <div class="kind">${esc(n.group)}, ${esc(n.year)}</div>
       <button class="title" tabindex="-1">${esc(n.name)}</button><span class="val"></span></div>
     <p class="sum">${esc(n.summary)}</p>
@@ -380,6 +402,7 @@ function fillBody(n) {
     two = section(by.length ? 'Explained by' : 'Explanation', by.length ? by : ['<p>None recorded in the knowledge base.</p>']);
   }
   const three = section('Linked', n.links.map(l => goBtn(l.to, `${l.rel}, ${l.to.year}`))) +
+    section('Subfields', homes(n).map(([s, f]) => say(`${f.code} ${f.name}`, s.short_name + (n.type === 'anomaly' ? `, from ${byId.get(r.theory_id).name}` : '')))) +
     section('People', n.people.map(p => ext(wiki(p.name), p.name) + (p.birth_year ? `<small>${esc(p.birth_year)} to ${esc(p.death_year || 'present')}</small>` : ''))) +
     section('Papers', n.papers.map(p => ext(p.link, p.title) + `<small>${esc(p.year)}</small>`)) +
     section('Prizes', n.awards.length ? n.awards.map(a => say(a.description, `${/kyoto/.test(a.prize_id) ? 'Kyoto Prize' : 'Nobel Prize in Physics'}, ${a.year}`))
@@ -387,7 +410,7 @@ function fillBody(n) {
     section('Tags', n.tags.map(t => say(t.name, t.explanation))) +
     section('Also related', n.kin.slice().sort((a, b) => b.via.length - a.via.length).slice(0, 8).map(k => goBtn(k.to, 'Shares ' + k.via.slice(0, 2).join(', ')))) +
     (n.type === 'theory' ? section('Read more', [ext(wiki(n.name), 'Look up on Wikipedia')]) : '');
-  n.body.innerHTML = `<div class="cols">${[one, two].filter(Boolean).map(c => `<div>${c}</div>`).join('')}<div>${three}</div></div>`;
+  n.body.innerHTML = `<div class="cols">${n.summary ? `<p class="lead">${esc(n.summary)}</p>` : ''}${[one, two].filter(Boolean).map(c => `<div>${c}</div>`).join('')}<div>${three}</div></div>`;
 }
 
 /* ================= Views: each only assigns a resting place and size ================= */
@@ -563,6 +586,11 @@ function open(n) {               // also travels from one open card to another
 function close() {
   if (view === 'orbit' && immersed && centre !== immersed) { centre = immersed; arrange(); }
   pinned = !!focus; cam.tz = 1; bound(); wake(); sync(true);
+}
+function minimize(on) {          // the choice carries over to the next card and the next visit
+  document.body.classList.toggle('mini', on);
+  for (const b of document.querySelectorAll('[data-act=mini]')) { b.textContent = on ? 'Expand' : 'Minimize'; b.setAttribute('aria-expanded', !on); }
+  try { localStorage.setItem('mini', on ? 1 : ''); } catch { /* storage blocked */ }
 }
 const isOpen = () => !!immersed && cam.tz > 2.6;
 
@@ -810,6 +838,7 @@ stage.addEventListener('click', e => {
   const go = e.target.closest('[data-go]'), act = e.target.closest('[data-act]')?.dataset.act, n = cardAt(e);
   if (go) { const to = byId.get(go.dataset.go); isOpen() ? open(to) : setFocus(to, true); to.title.focus({ preventScroll: true }); return; }
   if (act === 'close') return close();
+  if (act === 'mini') return minimize(!document.body.classList.contains('mini'));
   if (act === 'orbit') { centre = n; setView('orbit'); close(); return; }
   if (e.target.closest('a')) return;
   if (!n) { immersed ? close() : setFocus(null); return; }
@@ -883,7 +912,7 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => setView(b
 });
 $('sort').onchange = e => { sort = e.target.value; arrange(); sync(); };
 function search(s) {
-  query = s.trim().toLowerCase();
+  query = s.trim().toLowerCase().replace(/[–—]/g, '-'); // a typed hyphen also finds a dash
   mark(); wake(); sync();
   const hits = nodes.filter(n => !n.off).length;
   $('count').textContent = query ? (hits ? plural(hits, 'match', 'matches') : 'No matches') : '';
@@ -937,6 +966,8 @@ addEventListener('popstate', () => nodes.length && fromAddress());
     if (typeof getConsolidatedData !== 'function') throw new Error('data/output/consolidated_data.js did not load');
     build((await getConsolidatedData()).data);
     nodes.forEach(makeCard);
+    let mini = false; try { mini = !!localStorage.getItem('mini'); } catch { /* storage blocked */ }
+    minimize(mini);
     $('msg').hidden = true;
     readTheme();
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readTheme(); wake(); });
