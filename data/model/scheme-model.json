@@ -111,13 +111,26 @@
           "description": "Reference to the parent scheme"
         },
         {
+          "name": "parent_subfield_id",
+          "type": {
+            "primitive": "string",
+            "foreignKeys": [
+              {
+                "entity": "subfield"
+              }
+            ]
+          },
+          "required": false,
+          "description": "Broader subfield of the same scheme that contains this one (e.g., 'pacs-40' for 'pacs-45'); omit at the top level"
+        },
+        {
           "name": "position",
           "type": {
             "primitive": "integer",
             "min": 1
           },
           "required": true,
-          "description": "Order within the scheme"
+          "description": "Order among subfields with the same parent"
         },
         {
           "name": "code",
@@ -153,7 +166,7 @@
             }
           },
           "required": false,
-          "description": "Array of theory IDs placed here; at most one subfield per scheme for each theory"
+          "description": "Array of theory IDs placed here; at most one subfield per scheme for each theory, at the most specific level the scheme has"
         },
         {
           "name": "overlaps",
@@ -163,7 +176,7 @@
             }
           },
           "required": false,
-          "description": "Array of subfield IDs in other schemes covering similar ground; record on one side only"
+          "description": "Array of subfield IDs in other schemes covering similar ground; record on one side only, between top-level subfields"
         }
       ]
     }

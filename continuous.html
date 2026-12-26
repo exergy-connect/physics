@@ -270,6 +270,7 @@ function build(d) {
   });
 
   schemes = Object.values(d.scheme || {}).map(s => ({ ...s, subfields: list(s.subfields).slice().sort((a, b) => a.position - b.position) }));
+  for (const s of schemes) for (const f of s.subfields) f.up = s.subfields.find(p => p.subfield_id === f.parent_subfield_id);
   schemes.sort((a, b) => (a.valid_from || 0) - (b.valid_from || 0));
   axes = [schemes[0], schemes.at(-1)];
   document.querySelector('nav button[data-view="map"]').hidden = schemes.length < 2;
@@ -314,7 +315,8 @@ function build(d) {
     n.awards = awards.filter(a => a.theory_id === n.id ||
       (a.year === n.raw.nobel_year && /nobel-physics/.test(a.prize_id) && list(a.people).some(p => pid.has(p))));
     n.search = [n.name, n.summary, n.group, n.year, ...n.people.map(p => p.name), ...n.papers.map(p => p.title), ...n.tags.map(t => t.name),
-      ...homes(n).map(([s, f]) => `${s.short_name} ${f.code} ${f.name}`)].join(' ').toLowerCase().replace(/[–—]/g, '-');
+      // a broader subfield matches by code only: its name can cover much that this theory is not
+      ...homes(n).map(([s, f]) => `${s.short_name} ${f.code} ${f.name}` + (f.up ? ` ${s.short_name} ${top(f).code}` : ''))].join(' ').toLowerCase().replace(/[–—]/g, '-');
   }
   // Weaker ties: shared people, papers and tags
   for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
@@ -349,6 +351,7 @@ function build(d) {
 }
 
 /* ================= Cards ================= */
+const top = f => { while (f?.up) f = f.up; return f; };
 const homes = n => schemes.filter(s => n.home?.[s.scheme_id]).map(s => [s, n.home[s.scheme_id]]);
 const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 function midText(n) {
@@ -402,7 +405,7 @@ function fillBody(n) {
     two = section(by.length ? 'Explained by' : 'Explanation', by.length ? by : ['<p>None recorded in the knowledge base.</p>']);
   }
   const three = section('Linked', n.links.map(l => goBtn(l.to, `${l.rel}, ${l.to.year}`))) +
-    section('Subfields', homes(n).map(([s, f]) => say(`${f.code} ${f.name}`, s.short_name + (n.type === 'anomaly' ? `, from ${byId.get(r.theory_id).name}` : '')))) +
+    section('Subfields', homes(n).map(([s, f]) => say(`${f.code} ${f.name}`, s.short_name + (f.up ? `, under ${top(f).code} ${top(f).name}` : '') + (n.type === 'anomaly' ? `, from ${byId.get(r.theory_id).name}` : '')))) +
     section('People', n.people.map(p => ext(wiki(p.name), p.name) + (p.birth_year ? `<small>${esc(p.birth_year)} to ${esc(p.death_year || 'present')}</small>` : ''))) +
     section('Papers', n.papers.map(p => ext(p.link, p.title) + `<small>${esc(p.year)}</small>`)) +
     section('Prizes', n.awards.length ? n.awards.map(a => say(a.description, `${/kyoto/.test(a.prize_id) ? 'Kyoto Prize' : 'Nobel Prize in Physics'}, ${a.year}`))
@@ -501,9 +504,9 @@ const layouts = {
     const [down, along] = axes, slim = W < 760; // slim: row names go above their cards, not beside them
     const LEFT = slim ? 0 : 212, BAND = slim ? 20 : 0, TOP = 88, CH = 23, PAD = 4;
     over.font = `11.5px ${getComputedStyle(document.body).fontFamily}`; // an empty column is as wide as its longest word
-    const THIN = Math.max(74, ...along.subfields.filter(f => !list(f.theories).length).flatMap(f => f.name.split(' ')).map(w => over.measureText(w).width + 9));
-    const home = (n, s) => n.home?.[s.scheme_id];
-    const axis = s => nodes.some(n => !home(n, s)) ? [...s.subfields, { name: 'Not in ' + s.short_name, none: true }] : s.subfields;
+    const home = (n, s) => top(n.home?.[s.scheme_id]), tops = s => s.subfields.filter(f => !f.up);
+    const THIN = Math.max(74, ...tops(along).filter(f => !nodes.some(n => home(n, along) === f)).flatMap(f => f.name.split(' ')).map(w => over.measureText(w).width + 9));
+    const axis = s => nodes.some(n => !home(n, s)) ? [...tops(s), { name: 'Not in ' + s.short_name, none: true }] : tops(s);
     const rows = axis(down), cols = axis(along), same = (n, s, f) => (home(n, s) || null) === (f.none ? null : f);
     const cells = rows.map(r => cols.map(c => nodes.filter(n => same(n, down, r) && same(n, along, c))));
     const per = cols.map((_, j) => cells.some(r => r[j].length) ? 1 : 0), used = per.filter(Boolean).length;

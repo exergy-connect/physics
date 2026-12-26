@@ -7,36 +7,13 @@
       "valid_from": 1970,
       "valid_to": 2016,
       "link": "https://publishup.uni-potsdam.de/solrsearch/index/search/searchtype/collection/id/2485",
-      "note": "Published by the American Institute of Physics. Top-level headings only. Developed in 1970; the 2010 edition was the last, and the American Physical Society replaced it with PhySH in 2016. Whether the headings were the same in earlier editions has not been checked. Theories are placed by the two-digit code that covers them (for example 04, gravitation, falls under 00); placements and overlaps have not yet been reviewed by a physicist.",
+      "note": "Published by the American Institute of Physics. The ten top-level headings and their two-digit codes; finer codes are not included. Developed in 1970; the 2010 edition was the last, and the American Physical Society replaced it with PhySH in 2016. Headings were checked against two listings (University of Potsdam and Uspekhi Fizicheskikh Nauk), neither of which names its edition. Only the second lists 88 (included) and 39, Instrumentation and techniques for atomic and molecular physics (left out). Theories are placed at the two-digit code; placements and overlaps have not yet been reviewed by a physicist.",
       "subfields": [
         {
           "subfield_id": "pacs-00",
           "position": 1,
           "code": "00",
           "name": "General",
-          "theories": [
-            "differential-geometry",
-            "general-relativity",
-            "riemannian-geometry",
-            "einstein-field-equations",
-            "riemann-curvature-tensor",
-            "ricci-curvature",
-            "contracted-bianchi-identities",
-            "black-holes",
-            "einstein-weyl-geometry",
-            "special-relativity",
-            "minkowski-spacetime",
-            "lorentz-transformations",
-            "relativistic-kinematics",
-            "relativistic-dynamics",
-            "relativistic-mechanics",
-            "twin-paradox",
-            "universal-gravitation",
-            "path-integral-formulation",
-            "relational-quantum-mechanics",
-            "quantum-computing",
-            "no-free-lunch"
-          ],
           "overlaps": [
             "ll-2",
             "ll-3",
@@ -48,21 +25,127 @@
           ]
         },
         {
+          "subfield_id": "pacs-01",
+          "parent_subfield_id": "pacs-00",
+          "position": 1,
+          "code": "01",
+          "name": "Communication, education, history, and philosophy"
+        },
+        {
+          "subfield_id": "pacs-02",
+          "parent_subfield_id": "pacs-00",
+          "position": 2,
+          "code": "02",
+          "name": "Mathematical methods in physics",
+          "theories": [
+            "differential-geometry",
+            "riemannian-geometry",
+            "riemann-curvature-tensor",
+            "ricci-curvature",
+            "no-free-lunch"
+          ]
+        },
+        {
+          "subfield_id": "pacs-03",
+          "parent_subfield_id": "pacs-00",
+          "position": 3,
+          "code": "03",
+          "name": "Quantum mechanics, field theories, and special relativity",
+          "theories": [
+            "special-relativity",
+            "minkowski-spacetime",
+            "lorentz-transformations",
+            "relativistic-mechanics",
+            "relativistic-kinematics",
+            "relativistic-dynamics",
+            "twin-paradox",
+            "path-integral-formulation",
+            "relational-quantum-mechanics",
+            "quantum-computing"
+          ]
+        },
+        {
+          "subfield_id": "pacs-04",
+          "parent_subfield_id": "pacs-00",
+          "position": 4,
+          "code": "04",
+          "name": "General relativity and gravitation",
+          "theories": [
+            "general-relativity",
+            "einstein-field-equations",
+            "contracted-bianchi-identities",
+            "black-holes",
+            "einstein-weyl-geometry",
+            "universal-gravitation"
+          ]
+        },
+        {
+          "subfield_id": "pacs-05",
+          "parent_subfield_id": "pacs-00",
+          "position": 5,
+          "code": "05",
+          "name": "Statistical physics, thermodynamics, and nonlinear dynamical systems"
+        },
+        {
+          "subfield_id": "pacs-06",
+          "parent_subfield_id": "pacs-00",
+          "position": 6,
+          "code": "06",
+          "name": "Metrology, measurements, and laboratory procedures"
+        },
+        {
+          "subfield_id": "pacs-07",
+          "parent_subfield_id": "pacs-00",
+          "position": 7,
+          "code": "07",
+          "name": "Instruments, apparatus, and components common to several branches of physics and astronomy"
+        },
+        {
           "subfield_id": "pacs-10",
           "position": 2,
           "code": "10",
           "name": "The Physics of Elementary Particles and Fields",
-          "theories": [
-            "quantum-field-theory",
-            "quantum-electrodynamics",
-            "renormalization",
-            "feynman-diagrams",
-            "unified-energy-exchange-theory"
-          ],
           "overlaps": [
             "ll-4",
             "prl-l1"
           ]
+        },
+        {
+          "subfield_id": "pacs-11",
+          "parent_subfield_id": "pacs-10",
+          "position": 1,
+          "code": "11",
+          "name": "General theory of fields and particles",
+          "theories": [
+            "quantum-field-theory",
+            "renormalization"
+          ]
+        },
+        {
+          "subfield_id": "pacs-12",
+          "parent_subfield_id": "pacs-10",
+          "position": 2,
+          "code": "12",
+          "name": "Specific theories and interaction models; particle systematics",
+          "theories": [
+            "quantum-electrodynamics",
+            "feynman-diagrams",
+            "unified-energy-exchange-theory"
+          ]
+        },
+        {
+          "subfield_id": "pacs-13",
+          "parent_subfield_id": "pacs-10",
+          "position": 3,
+          "code": "13",
+          "name": "Specific reactions and phenomenology"
+        },
+        {
+          "subfield_id": "pacs-14",
+          "parent_subfield_id": "pacs-10",
+          "position": 4,
+          "code": "14",
+          "name": "Properties of specific particles"
         },
         {
           "subfield_id": "pacs-20",
@@ -74,13 +157,66 @@
           ]
         },
         {
+          "subfield_id": "pacs-21",
+          "parent_subfield_id": "pacs-20",
+          "position": 1,
+          "code": "21",
+          "name": "Nuclear structure"
+        },
+        {
+          "subfield_id": "pacs-23",
+          "parent_subfield_id": "pacs-20",
+          "position": 2,
+          "code": "23",
+          "name": "Radioactive decay and in-beam spectroscopy"
+        },
+        {
+          "subfield_id": "pacs-24",
+          "parent_subfield_id": "pacs-20",
+          "position": 3,
+          "code": "24",
+          "name": "Nuclear reactions: general"
+        },
+        {
+          "subfield_id": "pacs-25",
+          "parent_subfield_id": "pacs-20",
+          "position": 4,
+          "code": "25",
+          "name": "Nuclear reactions: specific reactions"
+        },
+        {
+          "subfield_id": "pacs-26",
+          "parent_subfield_id": "pacs-20",
+          "position": 5,
+          "code": "26",
+          "name": "Nuclear astrophysics"
+        },
+        {
+          "subfield_id": "pacs-27",
+          "parent_subfield_id": "pacs-20",
+          "position": 6,
+          "code": "27",
+          "name": "Properties of specific nuclei listed by mass ranges"
+        },
+        {
+          "subfield_id": "pacs-28",
+          "parent_subfield_id": "pacs-20",
+          "position": 7,
+          "code": "28",
+          "name": "Nuclear engineering and nuclear power studies"
+        },
+        {
+          "subfield_id": "pacs-29",
+          "parent_subfield_id": "pacs-20",
+          "position": 8,
+          "code": "29",
+          "name": "Experimental methods and instrumentation for elementary-particle and nuclear physics"
+        },
+        {
           "subfield_id": "pacs-30",
           "position": 4,
           "code": "30",
           "name": "Atomic and Molecular Physics",
-          "theories": [
-            "confined-stiff-polymer-physics"
-          ],
           "overlaps": [
             "ll-3",
             "prl-l3",
@@ -88,22 +224,55 @@
           ]
         },
         {
+          "subfield_id": "pacs-31",
+          "parent_subfield_id": "pacs-30",
+          "position": 1,
+          "code": "31",
+          "name": "Electronic structure of atoms and molecules: theory"
+        },
+        {
+          "subfield_id": "pacs-32",
+          "parent_subfield_id": "pacs-30",
+          "position": 2,
+          "code": "32",
+          "name": "Atomic properties and interactions with photons"
+        },
+        {
+          "subfield_id": "pacs-33",
+          "parent_subfield_id": "pacs-30",
+          "position": 3,
+          "code": "33",
+          "name": "Molecular properties and interactions with photons"
+        },
+        {
+          "subfield_id": "pacs-34",
+          "parent_subfield_id": "pacs-30",
+          "position": 4,
+          "code": "34",
+          "name": "Atomic and molecular collision processes and interactions"
+        },
+        {
+          "subfield_id": "pacs-36",
+          "parent_subfield_id": "pacs-30",
+          "position": 5,
+          "code": "36",
+          "name": "Exotic atoms and molecules; macromolecules; clusters",
+          "theories": [
+            "confined-stiff-polymer-physics"
+          ]
+        },
+        {
+          "subfield_id": "pacs-37",
+          "parent_subfield_id": "pacs-30",
+          "position": 6,
+          "code": "37",
+          "name": "Mechanical control of atoms, molecules, and ions"
+        },
+        {
           "subfield_id": "pacs-40",
           "position": 5,
           "code": "40",
           "name": "Electromagnetism, Optics, Acoustics, Heat Transfer, Classical Mechanics, and Fluid Dynamics",
-          "theories": [
-            "classical-mechanics",
-            "newtons-laws-of-motion",
-            "conservation-of-momentum",
-            "conservation-of-energy",
-            "noethers-theorem",
-            "newtonian-mechanics",
-            "lagrangian-formulation",
-            "hamiltonian-formulation",
-            "action-principle",
-            "analytical-mechanics"
-          ],
           "overlaps": [
             "ll-1",
             "ll-2",
@@ -116,6 +285,67 @@
           ]
         },
         {
+          "subfield_id": "pacs-41",
+          "parent_subfield_id": "pacs-40",
+          "position": 1,
+          "code": "41",
+          "name": "Electromagnetism; electron and ion optics"
+        },
+        {
+          "subfield_id": "pacs-42",
+          "parent_subfield_id": "pacs-40",
+          "position": 2,
+          "code": "42",
+          "name": "Optics"
+        },
+        {
+          "subfield_id": "pacs-43",
+          "parent_subfield_id": "pacs-40",
+          "position": 3,
+          "code": "43",
+          "name": "Acoustics"
+        },
+        {
+          "subfield_id": "pacs-44",
+          "parent_subfield_id": "pacs-40",
+          "position": 4,
+          "code": "44",
+          "name": "Heat transfer"
+        },
+        {
+          "subfield_id": "pacs-45",
+          "parent_subfield_id": "pacs-40",
+          "position": 5,
+          "code": "45",
+          "name": "Classical mechanics of discrete systems",
+          "theories": [
+            "classical-mechanics",
+            "newtons-laws-of-motion",
+            "conservation-of-momentum",
+            "conservation-of-energy",
+            "noethers-theorem",
+            "newtonian-mechanics",
+            "lagrangian-formulation",
+            "hamiltonian-formulation",
+            "action-principle",
+            "analytical-mechanics"
+          ]
+        },
+        {
+          "subfield_id": "pacs-46",
+          "parent_subfield_id": "pacs-40",
+          "position": 6,
+          "code": "46",
+          "name": "Continuum mechanics of solids"
+        },
+        {
+          "subfield_id": "pacs-47",
+          "parent_subfield_id": "pacs-40",
+          "position": 7,
+          "code": "47",
+          "name": "Fluid dynamics"
+        },
+        {
           "subfield_id": "pacs-50",
           "position": 6,
           "code": "50",
@@ -126,20 +356,90 @@
           ]
         },
         {
+          "subfield_id": "pacs-51",
+          "parent_subfield_id": "pacs-50",
+          "position": 1,
+          "code": "51",
+          "name": "Physics of gases"
+        },
+        {
+          "subfield_id": "pacs-52",
+          "parent_subfield_id": "pacs-50",
+          "position": 2,
+          "code": "52",
+          "name": "Physics of plasmas and electric discharges"
+        },
+        {
           "subfield_id": "pacs-60",
           "position": 7,
           "code": "60",
           "name": "Condensed Matter: Structural, Mechanical, and Thermal Properties",
-          "theories": [
-            "lyotropic-polymer-liquid-crystals",
-            "convective-depletion-polymer-solutions"
-          ],
           "overlaps": [
             "ll-7",
             "ll-9",
             "prl-l6",
             "prl-l8"
           ]
+        },
+        {
+          "subfield_id": "pacs-61",
+          "parent_subfield_id": "pacs-60",
+          "position": 1,
+          "code": "61",
+          "name": "Structure of solids and liquids; crystallography",
+          "theories": [
+            "lyotropic-polymer-liquid-crystals",
+            "convective-depletion-polymer-solutions"
+          ]
+        },
+        {
+          "subfield_id": "pacs-62",
+          "parent_subfield_id": "pacs-60",
+          "position": 2,
+          "code": "62",
+          "name": "Mechanical and acoustical properties of condensed matter"
+        },
+        {
+          "subfield_id": "pacs-63",
+          "parent_subfield_id": "pacs-60",
+          "position": 3,
+          "code": "63",
+          "name": "Lattice dynamics"
+        },
+        {
+          "subfield_id": "pacs-64",
+          "parent_subfield_id": "pacs-60",
+          "position": 4,
+          "code": "64",
+          "name": "Equations of state, phase equilibria, and phase transitions"
+        },
+        {
+          "subfield_id": "pacs-65",
+          "parent_subfield_id": "pacs-60",
+          "position": 5,
+          "code": "65",
+          "name": "Thermal properties of condensed matter"
+        },
+        {
+          "subfield_id": "pacs-66",
+          "parent_subfield_id": "pacs-60",
+          "position": 6,
+          "code": "66",
+          "name": "Nonelectronic transport properties of condensed matter"
+        },
+        {
+          "subfield_id": "pacs-67",
+          "parent_subfield_id": "pacs-60",
+          "position": 7,
+          "code": "67",
+          "name": "Quantum fluids and solids"
+        },
+        {
+          "subfield_id": "pacs-68",
+          "parent_subfield_id": "pacs-60",
+          "position": 8,
+          "code": "68",
+          "name": "Surfaces and interfaces; thin films and nanosystems (structure and nonelectronic properties)"
         },
         {
           "subfield_id": "pacs-70",
@@ -153,6 +453,69 @@
           ]
         },
         {
+          "subfield_id": "pacs-71",
+          "parent_subfield_id": "pacs-70",
+          "position": 1,
+          "code": "71",
+          "name": "Electronic structure of bulk materials"
+        },
+        {
+          "subfield_id": "pacs-72",
+          "parent_subfield_id": "pacs-70",
+          "position": 2,
+          "code": "72",
+          "name": "Electronic transport in condensed matter"
+        },
+        {
+          "subfield_id": "pacs-73",
+          "parent_subfield_id": "pacs-70",
+          "position": 3,
+          "code": "73",
+          "name": "Electronic structure and electrical properties of surfaces, interfaces, thin films, and low-dimensional structures"
+        },
+        {
+          "subfield_id": "pacs-74",
+          "parent_subfield_id": "pacs-70",
+          "position": 4,
+          "code": "74",
+          "name": "Superconductivity"
+        },
+        {
+          "subfield_id": "pacs-75",
+          "parent_subfield_id": "pacs-70",
+          "position": 5,
+          "code": "75",
+          "name": "Magnetic properties and materials"
+        },
+        {
+          "subfield_id": "pacs-76",
+          "parent_subfield_id": "pacs-70",
+          "position": 6,
+          "code": "76",
+          "name": "Magnetic resonances and relaxations in condensed matter, Mössbauer effect"
+        },
+        {
+          "subfield_id": "pacs-77",
+          "parent_subfield_id": "pacs-70",
+          "position": 7,
+          "code": "77",
+          "name": "Dielectrics, piezoelectrics, and ferroelectrics and their properties"
+        },
+        {
+          "subfield_id": "pacs-78",
+          "parent_subfield_id": "pacs-70",
+          "position": 8,
+          "code": "78",
+          "name": "Optical properties, condensed-matter spectroscopy and other interactions of radiation and particles with condensed matter"
+        },
+        {
+          "subfield_id": "pacs-79",
+          "parent_subfield_id": "pacs-70",
+          "position": 9,
+          "code": "79",
+          "name": "Electron and ion emission by liquids and solids; impact phenomena"
+        },
+        {
           "subfield_id": "pacs-80",
           "position": 9,
           "code": "80",
@@ -163,20 +526,132 @@
           ]
         },
         {
+          "subfield_id": "pacs-81",
+          "parent_subfield_id": "pacs-80",
+          "position": 1,
+          "code": "81",
+          "name": "Materials science"
+        },
+        {
+          "subfield_id": "pacs-82",
+          "parent_subfield_id": "pacs-80",
+          "position": 2,
+          "code": "82",
+          "name": "Physical chemistry and chemical physics"
+        },
+        {
+          "subfield_id": "pacs-83",
+          "parent_subfield_id": "pacs-80",
+          "position": 3,
+          "code": "83",
+          "name": "Rheology"
+        },
+        {
+          "subfield_id": "pacs-84",
+          "parent_subfield_id": "pacs-80",
+          "position": 4,
+          "code": "84",
+          "name": "Electronics; radiowave and microwave technology; direct energy conversion and storage"
+        },
+        {
+          "subfield_id": "pacs-85",
+          "parent_subfield_id": "pacs-80",
+          "position": 5,
+          "code": "85",
+          "name": "Electronic and magnetic devices; microelectronics"
+        },
+        {
+          "subfield_id": "pacs-87",
+          "parent_subfield_id": "pacs-80",
+          "position": 6,
+          "code": "87",
+          "name": "Biological and medical physics"
+        },
+        {
+          "subfield_id": "pacs-88",
+          "parent_subfield_id": "pacs-80",
+          "position": 7,
+          "code": "88",
+          "name": "Renewable energy resources and applications"
+        },
+        {
+          "subfield_id": "pacs-89",
+          "parent_subfield_id": "pacs-80",
+          "position": 8,
+          "code": "89",
+          "name": "Other areas of applied and interdisciplinary physics"
+        },
+        {
           "subfield_id": "pacs-90",
           "position": 10,
           "code": "90",
           "name": "Geophysics, Astronomy, and Astrophysics",
-          "theories": [
-            "flrw-metric",
-            "tired-light-theory",
-            "standard-cosmological-model"
-          ],
           "overlaps": [
             "ll-2",
             "prl-lg",
             "prl-l4",
             "prl-l5"
+          ]
+        },
+        {
+          "subfield_id": "pacs-91",
+          "parent_subfield_id": "pacs-90",
+          "position": 1,
+          "code": "91",
+          "name": "Solid Earth physics"
+        },
+        {
+          "subfield_id": "pacs-92",
+          "parent_subfield_id": "pacs-90",
+          "position": 2,
+          "code": "92",
+          "name": "Hydrospheric and atmospheric geophysics"
+        },
+        {
+          "subfield_id": "pacs-93",
+          "parent_subfield_id": "pacs-90",
+          "position": 3,
+          "code": "93",
+          "name": "Geophysical observations, instrumentation, and techniques"
+        },
+        {
+          "subfield_id": "pacs-94",
+          "parent_subfield_id": "pacs-90",
+          "position": 4,
+          "code": "94",
+          "name": "Physics of the ionosphere and magnetosphere"
+        },
+        {
+          "subfield_id": "pacs-95",
+          "parent_subfield_id": "pacs-90",
+          "position": 5,
+          "code": "95",
+          "name": "Fundamental astronomy and astrophysics; instrumentation, techniques, and astronomical observations"
+        },
+        {
+          "subfield_id": "pacs-96",
+          "parent_subfield_id": "pacs-90",
+          "position": 6,
+          "code": "96",
+          "name": "Solar system; planetology"
+        },
+        {
+          "subfield_id": "pacs-97",
+          "parent_subfield_id": "pacs-90",
+          "position": 7,
+          "code": "97",
+          "name": "Stars"
+        },
+        {
+          "subfield_id": "pacs-98",
+          "parent_subfield_id": "pacs-90",
+          "position": 8,
+          "code": "98",
+          "name": "Stellar systems; interstellar medium; galactic and extragalactic objects and systems; the Universe",
+          "theories": [
+            "flrw-metric",
+            "tired-light-theory",
+            "standard-cosmological-model"
           ]
         }
       ]

@@ -42,7 +42,7 @@ The application uses:
 - **Map**: crosses two published ways of dividing physics (Landau–Lifshitz, PACS or Physical Review Letters). Shaded cells are where the two cover similar ground, so an empty shaded cell is a gap to fill. An anomaly sits with the theory it challenges.
 - **Detail**: point at a card to preview it, scroll or pinch to zoom in, click to open it fully. Browser Back returns to the previous card or overview.
 - **Phone**: in an open card, Minimize shrinks the top to one row to leave more room for reading. The choice is remembered.
-- **Search**: covers names, summaries, people, papers, tags and subfields, for example `PACS 40` or `Landau-Lifshitz IV`.
+- **Search**: covers names, summaries, people, papers, tags and subfields, for example `PACS 45`, `crystallography` or `Landau-Lifshitz IV`. A broader heading such as PACS 40 is found by its code, not its name.
 - **Lines** (in Map, only for the selected card): dashed lines mean an anomaly challenges a theory, dark solid lines mean a theory explains it, and pale lines show which theory belongs to which.
 - **Keyboard**: arrow keys move between cards, Enter opens, Esc zooms out, `1` to `5` switch views, `/` searches.
 - **Links**: the address records the view, sort order, search and open card, for example `continuous.html?view=orbit&open=general-relativity`.
@@ -84,7 +84,7 @@ The data structure, hierarchical organization, and summaries were all generated 
 
 ### Classification schemes
 
-`data/schemes/` holds one file per published scheme, each listing its subfields, the theories that belong to them, and the subfields they overlap in other schemes. To add a scheme, add a file there and consolidate; the Map picks it up. Place a new theory by adding its ID to at most one subfield per scheme. Placement is by subject, and the current placements still need review by a physicist.
+`data/schemes/` holds one file per published scheme, each listing its subfields, the theories that belong to them, and the subfields they overlap in other schemes. To add a scheme, add a file there and consolidate; the Map picks it up. A subfield can sit under a broader one, as the two-digit PACS codes do; the Map shows the top level and counts everything beneath it. Place a new theory by adding its ID to at most one subfield per scheme, the most specific that fits. Placement is by subject, and the current placements still need review by a physicist.
 
 ## 📑 Papers Analyzed
 
