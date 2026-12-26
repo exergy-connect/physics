@@ -1,6 +1,6 @@
 {
-  "version": 8,
-  "timestamp": "2026-12-26T17:31:49Z",
+  "version": 9,
+  "timestamp": "2026-12-26T17:43:41Z",
   "model": {
     "name": "Anomaly Model",
     "version": "26.04.03.1",
@@ -63,6 +63,12 @@
         "timestamp": "2026-12-26T11:31:49-06:00",
         "author": "untool",
         "note": "Add PhySH 2.8.0 disciplines as a fourth classification scheme; make subfield code optional"
+      },
+      "000000000009": {
+        "id": 9,
+        "timestamp": "2026-12-26T11:43:41-06:00",
+        "author": "untool",
+        "note": "Add quantum gravity with 15 key papers, 18 people and its PACS, PhySH and PRL placements"
       }
     },
     "anomaly": {
@@ -4984,10 +4990,14 @@
           "contracted-bianchi-identities",
           "flrw-metric",
           "black-holes",
-          "einstein-weyl-geometry"
+          "einstein-weyl-geometry",
+          "quantum-gravity"
         ],
         "c": 1,
-        "v": 1
+        "m": [
+          9
+        ],
+        "v": 9
       },
       "riemannian-geometry": {
         "theory_id": "riemannian-geometry",
@@ -6404,6 +6414,222 @@
         "c": 1,
         "v": 1
       },
+      "quantum-gravity": {
+        "theory_id": "quantum-gravity",
+        "name": "Quantum Gravity",
+        "year": 1930,
+        "summary": "The search for a theory that describes gravity, and with it spacetime, by quantum principles. General relativity is a classical theory and quantum field theory normally assumes a fixed spacetime, so the two have to be reconciled where both matter: near the Planck length of about 1.6 × 10⁻³⁵ m, inside black holes and in the very early universe. This entry covers a research programme, not one agreed theory. There are several competing approaches, including canonical and loop quantum gravity, string theory and holography, and asymptotic safety, and none has been confirmed by experiment. At ordinary energies general relativity can already be treated as an effective quantum field theory; what is missing is the theory at high energies. The year is that of Rosenfeld's first technical papers on quantizing the gravitational field.",
+        "category": "Relativity",
+        "parent_theory_id": "general-relativity",
+        "assumptions": [
+          {
+            "assumption_id": "qg-assumption-classical-limit",
+            "statement": "Any theory of quantum gravity must reproduce general relativity at large distances and low energies.",
+            "rationale": "General relativity is well tested in that regime. This is a requirement on every approach rather than a result of any of them.",
+            "c": 9,
+            "v": 9
+          },
+          {
+            "assumption_id": "qg-assumption-gravity-is-quantum",
+            "statement": "The gravitational field obeys quantum principles, as the other fields do.",
+            "rationale": "Matter is quantum mechanical and is the source of gravity, but no experiment has yet shown a quantum property of the gravitational field itself.",
+            "c": 9,
+            "v": 9
+          },
+          {
+            "assumption_id": "qg-assumption-fixed-background",
+            "statement": "Perturbative approaches treat gravity as small quantum fluctuations on a fixed background spacetime.",
+            "rationale": "This allows the methods of quantum field theory to be used. It is specific to the covariant line of work, from Rosenfeld and Bronstein to Goroff and Sagnotti, and to perturbative string theory.",
+            "c": 9,
+            "v": 9
+          },
+          {
+            "assumption_id": "qg-assumption-background-independence",
+            "statement": "Loop quantum gravity assumes no fixed background: the geometry of space is itself the quantum variable.",
+            "rationale": "This carries over general relativity’s lesson that spacetime geometry is dynamical. It is specific to this approach and conflicts with the fixed-background assumption.",
+            "c": 9,
+            "v": 9
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "qg-claim-bronstein-limits",
+            "statement": "Bronstein quantized weak gravitational fields and argued that the full, strong-field theory would need a deeper change in the concepts of space and time than electrodynamics did.",
+            "status": "theoretical",
+            "c": 9,
+            "v": 9
+          },
+          {
+            "claim_id": "qg-claim-wheeler-dewitt",
+            "statement": "In the canonical theory, the quantum state of a closed universe satisfies a constraint, now called the Wheeler–DeWitt equation, that contains no external time parameter.",
+            "status": "theoretical",
+            "c": 9,
+            "v": 9
+          },
+          {
+            "claim_id": "qg-claim-black-hole-entropy",
+            "statement": "A black hole has an entropy proportional to the area of its horizon, measured in units of the Planck length squared (Bekenstein); Hawking’s temperature fixes the factor at one quarter.",
+            "status": "theoretical",
+            "c": 9,
+            "v": 9
+          },
+          {
+            "claim_id": "qg-claim-one-loop",
+            "statement": "At one loop, pure gravity has no physically relevant divergences, but gravity coupled to a scalar particle does (’t Hooft and Veltman).",
+            "status": "theoretical",
+            "c": 9,
+            "v": 9
+          },
+          {
+            "claim_id": "qg-claim-two-loop",
+            "statement": "At two loops even pure gravity has a divergence that cannot be absorbed, so general relativity is not perturbatively renormalizable (Goroff and Sagnotti).",
+            "status": "theoretical",
+            "c": 9,
+            "v": 9
+          },
+          {
+            "claim_id": "qg-claim-string-graviton",
+            "statement": "String models contain a massless spin-2 particle that interacts at low energies as the graviton does, which led Scherk and Schwarz to propose them as a theory of gravity and the other forces rather than of hadrons.",
+            "status": "theoretical",
+            "c": 9,
+            "v": 9
+          },
+          {
+            "claim_id": "qg-claim-new-variables",
+            "statement": "General relativity can be rewritten in connection variables like those of gauge theories, which simplifies its constraints and became the starting point of loop quantum gravity (Ashtekar).",
+            "status": "theoretical",
+            "c": 9,
+            "v": 9
+          },
+          {
+            "claim_id": "qg-claim-effective-theory",
+            "statement": "At ordinary energies general relativity is a well-behaved effective quantum field theory whose leading long-distance quantum corrections do not depend on the unknown high-energy theory (Donoghue).",
+            "status": "theoretical",
+            "c": 9,
+            "v": 9
+          },
+          {
+            "claim_id": "qg-claim-asymptotic-safety",
+            "statement": "Gravity can be given an exact, nonperturbative renormalization-group equation (Reuter). It is the main tool for testing asymptotic safety, Weinberg’s proposal that gravity stays predictive at high energies because its couplings approach a fixed point.",
+            "status": "theoretical",
+            "c": 9,
+            "v": 9
+          },
+          {
+            "claim_id": "qg-claim-holography",
+            "statement": "Maldacena conjectured that string theory on certain anti-de Sitter spacetimes is equivalent to a conformal field theory without gravity. This is supported by many checks but not proven, and our universe is not anti-de Sitter.",
+            "status": "theoretical",
+            "c": 9,
+            "v": 9
+          }
+        ],
+        "predictions": [
+          {
+            "prediction_id": "qg-pred-hawking-radiation",
+            "statement": "A black hole emits thermal radiation at temperature T = ħc³/(8πGMk). The derivation treats matter as quantum but spacetime as classical, so it tests part of the problem rather than a full theory of quantum gravity.",
+            "prediction_year": 1975,
+            "status": "pending",
+            "people": [
+              "stephen-hawking"
+            ],
+            "papers": [
+              "hawking-1975-particle-creation"
+            ],
+            "c": 9,
+            "v": 9
+          },
+          {
+            "prediction_id": "qg-pred-newton-correction",
+            "statement": "The Newtonian potential between two masses has a long-distance quantum correction that follows from known low-energy physics alone. It is far too small to measure at present.",
+            "prediction_year": 1994,
+            "status": "pending",
+            "people": [
+              "john-donoghue"
+            ],
+            "papers": [
+              "donoghue-1994-effective-field-theory"
+            ],
+            "c": 9,
+            "v": 9
+          },
+          {
+            "prediction_id": "qg-pred-discrete-geometry",
+            "statement": "In loop quantum gravity, measurements of area and volume at the Planck scale would give only discrete values.",
+            "prediction_year": 1995,
+            "status": "pending",
+            "people": [
+              "carlo-rovelli",
+              "lee-smolin"
+            ],
+            "papers": [
+              "rovelli-smolin-1995-area-volume"
+            ],
+            "c": 9,
+            "v": 9
+          },
+          {
+            "prediction_id": "qg-pred-entanglement",
+            "statement": "Two masses that interact only through gravity can become entangled if gravity is quantum. No such observation has been reported as of December 2026, and whether one would settle the question is debated.",
+            "prediction_year": 2017,
+            "status": "pending",
+            "people": [
+              "chiara-marletto",
+              "vlatko-vedral"
+            ],
+            "papers": [
+              "marletto-vedral-2017-entanglement"
+            ],
+            "c": 9,
+            "v": 9
+          }
+        ],
+        "papers": [
+          "rosenfeld-1930-gravitational-effects-of-light",
+          "bronstein-1936-weak-gravitational-fields",
+          "feynman-1963-quantum-gravitation",
+          "dewitt-1967-canonical-theory",
+          "bekenstein-1973-black-hole-entropy",
+          "thooft-veltman-1974-one-loop",
+          "scherk-schwarz-1974-dual-models",
+          "hawking-1975-particle-creation",
+          "goroff-sagnotti-1986-ultraviolet",
+          "ashtekar-1986-new-variables",
+          "donoghue-1994-effective-field-theory",
+          "rovelli-smolin-1995-area-volume",
+          "reuter-1998-evolution-equation",
+          "maldacena-1998-large-n",
+          "marletto-vedral-2017-entanglement"
+        ],
+        "people": [
+          "leon-rosenfeld",
+          "matvei-bronstein",
+          "richard-feynman",
+          "bryce-dewitt",
+          "jacob-bekenstein",
+          "gerard-t-hooft",
+          "martinus-veltman",
+          "joel-scherk",
+          "john-schwarz",
+          "stephen-hawking",
+          "marc-goroff",
+          "augusto-sagnotti",
+          "abhay-ashtekar",
+          "john-donoghue",
+          "carlo-rovelli",
+          "lee-smolin",
+          "martin-reuter",
+          "juan-maldacena",
+          "chiara-marletto",
+          "vlatko-vedral"
+        ],
+        "tags": [
+          "spacetime",
+          "gravity"
+        ],
+        "children": [],
+        "c": 9,
+        "v": 9
+      },
       "confined-stiff-polymer-physics": {
         "theory_id": "confined-stiff-polymer-physics",
         "name": "Confined and Entangled Stiff Polymer Physics",
@@ -7166,6 +7392,176 @@
         "c": 5,
         "v": 5
       },
+      "rosenfeld-1930-gravitational-effects-of-light": {
+        "paper_id": "rosenfeld-1930-gravitational-effects-of-light",
+        "title": "Über die Gravitationswirkungen des Lichtes",
+        "year": 1930,
+        "link": "https://doi.org/10.1007/BF01391161",
+        "authors": [
+          "leon-rosenfeld"
+        ],
+        "c": 9,
+        "v": 9
+      },
+      "bronstein-1936-weak-gravitational-fields": {
+        "paper_id": "bronstein-1936-weak-gravitational-fields",
+        "title": "Quantentheorie schwacher Gravitationsfelder",
+        "year": 1936,
+        "link": "https://doi.org/10.1007/s10714-011-1285-4",
+        "authors": [
+          "matvei-bronstein"
+        ],
+        "c": 9,
+        "v": 9
+      },
+      "feynman-1963-quantum-gravitation": {
+        "paper_id": "feynman-1963-quantum-gravitation",
+        "title": "Quantum Theory of Gravitation",
+        "year": 1963,
+        "link": "https://inspirehep.net/literature/9148",
+        "authors": [
+          "richard-feynman"
+        ],
+        "c": 9,
+        "v": 9
+      },
+      "dewitt-1967-canonical-theory": {
+        "paper_id": "dewitt-1967-canonical-theory",
+        "title": "Quantum Theory of Gravity. I. The Canonical Theory",
+        "year": 1967,
+        "link": "https://doi.org/10.1103/PhysRev.160.1113",
+        "authors": [
+          "bryce-dewitt"
+        ],
+        "c": 9,
+        "v": 9
+      },
+      "bekenstein-1973-black-hole-entropy": {
+        "paper_id": "bekenstein-1973-black-hole-entropy",
+        "title": "Black Holes and Entropy",
+        "year": 1973,
+        "link": "https://doi.org/10.1103/PhysRevD.7.2333",
+        "authors": [
+          "jacob-bekenstein"
+        ],
+        "c": 9,
+        "v": 9
+      },
+      "thooft-veltman-1974-one-loop": {
+        "paper_id": "thooft-veltman-1974-one-loop",
+        "title": "One-loop divergencies in the theory of gravitation",
+        "year": 1974,
+        "link": "https://www.numdam.org/item/AIHPA_1974__20_1_69_0/",
+        "authors": [
+          "gerard-t-hooft",
+          "martinus-veltman"
+        ],
+        "c": 9,
+        "v": 9
+      },
+      "scherk-schwarz-1974-dual-models": {
+        "paper_id": "scherk-schwarz-1974-dual-models",
+        "title": "Dual models for non-hadrons",
+        "year": 1974,
+        "link": "https://doi.org/10.1016/0550-3213(74)90010-8",
+        "authors": [
+          "joel-scherk",
+          "john-schwarz"
+        ],
+        "c": 9,
+        "v": 9
+      },
+      "hawking-1975-particle-creation": {
+        "paper_id": "hawking-1975-particle-creation",
+        "title": "Particle creation by black holes",
+        "year": 1975,
+        "link": "https://doi.org/10.1007/BF02345020",
+        "authors": [
+          "stephen-hawking"
+        ],
+        "c": 9,
+        "v": 9
+      },
+      "goroff-sagnotti-1986-ultraviolet": {
+        "paper_id": "goroff-sagnotti-1986-ultraviolet",
+        "title": "The ultraviolet behavior of Einstein gravity",
+        "year": 1986,
+        "link": "https://doi.org/10.1016/0550-3213(86)90193-8",
+        "authors": [
+          "marc-goroff",
+          "augusto-sagnotti"
+        ],
+        "c": 9,
+        "v": 9
+      },
+      "ashtekar-1986-new-variables": {
+        "paper_id": "ashtekar-1986-new-variables",
+        "title": "New Variables for Classical and Quantum Gravity",
+        "year": 1986,
+        "link": "https://doi.org/10.1103/PhysRevLett.57.2244",
+        "authors": [
+          "abhay-ashtekar"
+        ],
+        "c": 9,
+        "v": 9
+      },
+      "donoghue-1994-effective-field-theory": {
+        "paper_id": "donoghue-1994-effective-field-theory",
+        "title": "General relativity as an effective field theory: The leading quantum corrections",
+        "year": 1994,
+        "link": "https://doi.org/10.1103/PhysRevD.50.3874",
+        "authors": [
+          "john-donoghue"
+        ],
+        "c": 9,
+        "v": 9
+      },
+      "rovelli-smolin-1995-area-volume": {
+        "paper_id": "rovelli-smolin-1995-area-volume",
+        "title": "Discreteness of area and volume in quantum gravity",
+        "year": 1995,
+        "link": "https://doi.org/10.1016/0550-3213(95)00150-Q",
+        "authors": [
+          "carlo-rovelli",
+          "lee-smolin"
+        ],
+        "c": 9,
+        "v": 9
+      },
+      "reuter-1998-evolution-equation": {
+        "paper_id": "reuter-1998-evolution-equation",
+        "title": "Nonperturbative evolution equation for quantum gravity",
+        "year": 1998,
+        "link": "https://doi.org/10.1103/PhysRevD.57.971",
+        "authors": [
+          "martin-reuter"
+        ],
+        "c": 9,
+        "v": 9
+      },
+      "maldacena-1998-large-n": {
+        "paper_id": "maldacena-1998-large-n",
+        "title": "The large N limit of superconformal field theories and supergravity",
+        "year": 1998,
+        "link": "https://doi.org/10.4310/ATMP.1998.v2.n2.a1",
+        "authors": [
+          "juan-maldacena"
+        ],
+        "c": 9,
+        "v": 9
+      },
+      "marletto-vedral-2017-entanglement": {
+        "paper_id": "marletto-vedral-2017-entanglement",
+        "title": "Gravitationally Induced Entanglement between Two Massive Particles is Sufficient Evidence of Quantum Effects in Gravity",
+        "year": 2017,
+        "link": "https://doi.org/10.1103/PhysRevLett.119.240402",
+        "authors": [
+          "chiara-marletto",
+          "vlatko-vedral"
+        ],
+        "c": 9,
+        "v": 9
+      },
       "odijk-1983-confined-stiff-polymers": {
         "paper_id": "odijk-1983-confined-stiff-polymers",
         "title": "The Statistics and Dynamics of Confined or Entangled Stiff Polymers",
@@ -7731,6 +8127,135 @@
         "death_year": 2014,
         "c": 5,
         "v": 5
+      },
+      "leon-rosenfeld": {
+        "person_id": "leon-rosenfeld",
+        "name": "Léon Rosenfeld",
+        "birth_year": 1904,
+        "death_year": 1974,
+        "c": 9,
+        "v": 9
+      },
+      "matvei-bronstein": {
+        "person_id": "matvei-bronstein",
+        "name": "Matvei Bronstein",
+        "birth_year": 1906,
+        "death_year": 1938,
+        "c": 9,
+        "v": 9
+      },
+      "bryce-dewitt": {
+        "person_id": "bryce-dewitt",
+        "name": "Bryce DeWitt",
+        "birth_year": 1923,
+        "death_year": 2004,
+        "c": 9,
+        "v": 9
+      },
+      "jacob-bekenstein": {
+        "person_id": "jacob-bekenstein",
+        "name": "Jacob Bekenstein",
+        "birth_year": 1947,
+        "death_year": 2015,
+        "c": 9,
+        "v": 9
+      },
+      "gerard-t-hooft": {
+        "person_id": "gerard-t-hooft",
+        "name": "Gerard 't Hooft",
+        "birth_year": 1946,
+        "c": 9,
+        "v": 9
+      },
+      "martinus-veltman": {
+        "person_id": "martinus-veltman",
+        "name": "Martinus Veltman",
+        "birth_year": 1931,
+        "death_year": 2021,
+        "c": 9,
+        "v": 9
+      },
+      "joel-scherk": {
+        "person_id": "joel-scherk",
+        "name": "Joël Scherk",
+        "birth_year": 1946,
+        "death_year": 1980,
+        "c": 9,
+        "v": 9
+      },
+      "john-schwarz": {
+        "person_id": "john-schwarz",
+        "name": "John H. Schwarz",
+        "birth_year": 1941,
+        "c": 9,
+        "v": 9
+      },
+      "stephen-hawking": {
+        "person_id": "stephen-hawking",
+        "name": "Stephen Hawking",
+        "birth_year": 1942,
+        "death_year": 2018,
+        "c": 9,
+        "v": 9
+      },
+      "marc-goroff": {
+        "person_id": "marc-goroff",
+        "name": "Marc H. Goroff",
+        "c": 9,
+        "v": 9
+      },
+      "augusto-sagnotti": {
+        "person_id": "augusto-sagnotti",
+        "name": "Augusto Sagnotti",
+        "birth_year": 1955,
+        "c": 9,
+        "v": 9
+      },
+      "abhay-ashtekar": {
+        "person_id": "abhay-ashtekar",
+        "name": "Abhay Ashtekar",
+        "birth_year": 1949,
+        "c": 9,
+        "v": 9
+      },
+      "john-donoghue": {
+        "person_id": "john-donoghue",
+        "name": "John F. Donoghue",
+        "c": 9,
+        "v": 9
+      },
+      "lee-smolin": {
+        "person_id": "lee-smolin",
+        "name": "Lee Smolin",
+        "birth_year": 1955,
+        "c": 9,
+        "v": 9
+      },
+      "martin-reuter": {
+        "person_id": "martin-reuter",
+        "name": "Martin Reuter",
+        "c": 9,
+        "v": 9
+      },
+      "juan-maldacena": {
+        "person_id": "juan-maldacena",
+        "name": "Juan Maldacena",
+        "birth_year": 1968,
+        "c": 9,
+        "v": 9
+      },
+      "chiara-marletto": {
+        "person_id": "chiara-marletto",
+        "name": "Chiara Marletto",
+        "c": 9,
+        "v": 9
+      },
+      "vlatko-vedral": {
+        "person_id": "vlatko-vedral",
+        "name": "Vlatko Vedral",
+        "birth_year": 1971,
+        "c": 9,
+        "v": 9
       },
       "theo-odijk": {
         "person_id": "theo-odijk",
@@ -8389,10 +8914,14 @@
               "contracted-bianchi-identities",
               "black-holes",
               "einstein-weyl-geometry",
-              "universal-gravitation"
+              "universal-gravitation",
+              "quantum-gravity"
             ],
             "c": 7,
-            "v": 7
+            "m": [
+              9
+            ],
+            "v": 9
           },
           {
             "subfield_id": "pacs-05",
@@ -9229,7 +9758,8 @@
               "relativistic-mechanics",
               "relativistic-kinematics",
               "relativistic-dynamics",
-              "twin-paradox"
+              "twin-paradox",
+              "quantum-gravity"
             ],
             "overlaps": [
               "ll-2",
@@ -9238,7 +9768,10 @@
               "prl-lg"
             ],
             "c": 8,
-            "v": 8
+            "m": [
+              9
+            ],
+            "v": 9
           },
           {
             "subfield_id": "physh-interdisciplinary",
@@ -9462,10 +9995,14 @@
               "relativistic-kinematics",
               "relativistic-dynamics",
               "relativistic-mechanics",
-              "twin-paradox"
+              "twin-paradox",
+              "quantum-gravity"
             ],
             "c": 6,
-            "v": 6
+            "m": [
+              9
+            ],
+            "v": 9
           },
           {
             "subfield_id": "prl-l1",
