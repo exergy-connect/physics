@@ -44,8 +44,9 @@ nav button {
   background: none; border: 0; padding: 0 12px; height: 36px; color: var(--soft); border-radius: 4px;
 }
 nav button[aria-pressed=true] { background: var(--ink); color: var(--bg); }
-#sortWrap { display: flex; align-items: center; gap: 6px; color: var(--soft); }
-#sortWrap[hidden] { display: none; }
+#sortWrap, #axes, #axes label { display: flex; align-items: center; gap: 6px; color: var(--soft); }
+#axes { gap: 14px; }
+#sortWrap[hidden], #axes[hidden], nav button[hidden] { display: none; }
 select, #q {
   height: 36px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink);
   padding: 0 10px;
@@ -160,11 +161,31 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events
 @media (max-width: 760px) {
   header { padding: 6px 10px; gap: 6px 10px; }
   h1 { font-size: 16px; }
-  nav { order: 3; width: 100%; } nav button { flex: 1; padding: 0 4px; height: 40px; }
+  nav { order: 3; width: 100%; } nav button { flex: 1 1 auto; padding: 0 4px; height: 40px; font-size: 14px; }
   #find { flex: 1; } #q { width: 100%; font-size: 16px; }
-  #sortWrap { order: 4; width: 100%; } select { flex: 1; font-size: 16px; }
+  #sortWrap, #axes { order: 4; width: 100%; } #axes label { flex: 1; } select { flex: 1; font-size: 16px; }
   footer { padding: 6px 10px; } #hint { display: none; } #zoomer { margin-left: auto; }
   #src { display: none; }
+}
+/* Open card on a phone, either way up: the summary scrolls with the contents, and the top can shrink to one row */
+.acts [data-act=mini], .cols .lead { display: none; }
+@media (max-width: 760px), (max-height: 520px) {
+  .card.open .head { display: block; height: auto; padding: 10px 16px 12px; }
+  .card.open .kind { display: block; }
+  .card.open .title { font-size: 26px; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .card.open .sum, .card.open .mid { display: none; }
+  .card.open .acts { display: flex; gap: 8px; margin: 0 0 10px; }
+  .card.open .acts button { height: 40px; padding: 0 12px; white-space: nowrap; }
+  .card.open .acts [data-act=mini] { display: block; margin-left: auto; }
+  .card.open .body { display: block; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; touch-action: pan-y; background: var(--bg); color: var(--ink); font-size: 18px; line-height: 1.5; }
+  .cols { padding: 18px 16px 40px; }
+  .cols .lead { display: block; grid-column: 1 / -1; }
+  .cols h2 { font-size: 22px; }
+  .cols small, .hit .go { font-size: 16px; }
+  .mini .card.open .head { display: flex; align-items: center; gap: 10px; padding: 4px 16px; }
+  .mini .card.open .title { order: -1; flex: 1; font-size: 16px; line-height: 1.15; padding: 0; -webkit-line-clamp: 2; }
+  .mini .card.open .kind, .mini .card.open [data-act=orbit] { display: none; }
+  .mini .card.open .acts { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 </style>
@@ -177,6 +198,7 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events
     <button data-view="orbit">Orbit</button>
     <button data-view="grid">Grid</button>
     <button data-view="spectrum">Spectrum</button>
+    <button data-view="map">Map</button>
   </nav>
   <label id="sortWrap" hidden>Sort by
     <select id="sort">
@@ -187,6 +209,10 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events
       <option value="challenges">Anomalies against it</option>
     </select>
   </label>
+  <span id="axes" hidden>
+    <label>Down <select id="down"></select></label>
+    <label>Across <select id="across"></select></label>
+  </span>
   <div id="find">
     <span id="count" role="status"></span>
     <input id="q" type="search" placeholder="Theory, person, paper, tag" aria-label="Search" autocomplete="off">
@@ -223,10 +249,10 @@ const smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const list = v => Array.isArray(v) ? v : [];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const ZMAX = 4, VIEWS = ['timeline', 'orbit', 'grid', 'spectrum'];
-const LANES = ['Classical mechanics', 'Relativity', 'Quantum and particle physics', 'Anomalies'];
+const ZMAX = 4, VIEWS = ['timeline', 'orbit', 'grid', 'spectrum', 'map'];
+const LANES = ['Classical mechanics', 'Relativity', 'Quantum and particle physics', 'Soft matter', 'Anomalies'];
 
-let nodes = [], byId = new Map(), W = 0, H = 0, world = { w: 0, h: 0 }, decor = {};
+let nodes = [], byId = new Map(), schemes = [], axes = [], W = 0, H = 0, world = { w: 0, h: 0 }, decor = {};
 let view = 'timeline', sort = 'year', centre = null, query = '';
 let focus = null, pinned = false, immersed = null, last = null;
 const cam = { z: 1, x: 0, y: 0, tz: 1, tx: 0, ty: 0 };
@@ -237,11 +263,21 @@ function build(d) {
   const add = n => { n.links = []; n.kin = []; nodes.push(n); byId.set(n.id, n); };
   for (const t of Object.values(d.theory)) add({
     id: t.theory_id, type: 'theory', name: t.name, year: t.year, summary: t.summary, raw: t, group: t.category,
-    lane: /classical/i.test(t.category) ? 0 : /relativity/i.test(t.category) ? 1 : 2,
+    lane: /classical/i.test(t.category) ? 0 : /relativity/i.test(t.category) ? 1 : /soft matter/i.test(t.category) ? 3 : 2,
   });
   for (const a of Object.values(d.anomaly)) add({
-    id: a.anomaly_id, type: 'anomaly', name: a.name, year: a.discovery_year, summary: a.description, raw: a, group: 'Anomaly', lane: 3,
+    id: a.anomaly_id, type: 'anomaly', name: a.name, year: a.discovery_year, summary: a.description, raw: a, group: 'Anomaly', lane: 4,
   });
+
+  schemes = Object.values(d.scheme || {}).map(s => ({ ...s, subfields: list(s.subfields).slice().sort((a, b) => a.position - b.position) }));
+  schemes.sort((a, b) => (a.valid_from || 0) - (b.valid_from || 0));
+  axes = [schemes[0], schemes.at(-1)];
+  document.querySelector('nav button[data-view="map"]').hidden = schemes.length < 2;
+  for (const s of schemes) $('down').add(new Option(s.short_name, s.scheme_id)), $('across').add(new Option(s.short_name, s.scheme_id));
+  for (const s of schemes) for (const f of s.subfields) for (const id of list(f.theories)) {
+    const n = byId.get(id); if (n) (n.home ??= {})[s.scheme_id] = f;
+  }
+  for (const n of nodes) if (n.type === 'anomaly') n.home = byId.get(n.raw.theory_id)?.home;
 
   // Statements are owned by theories but referenced by id from anomalies
   const statement = new Map();
@@ -277,7 +313,8 @@ function build(d) {
     const pid = new Set(list(n.raw.people));
     n.awards = awards.filter(a => a.theory_id === n.id ||
       (a.year === n.raw.nobel_year && /nobel-physics/.test(a.prize_id) && list(a.people).some(p => pid.has(p))));
-    n.search = [n.name, n.summary, n.group, n.year, ...n.people.map(p => p.name), ...n.papers.map(p => p.title), ...n.tags.map(t => t.name)].join(' ').toLowerCase();
+    n.search = [n.name, n.summary, n.group, n.year, ...n.people.map(p => p.name), ...n.papers.map(p => p.title), ...n.tags.map(t => t.name),
+      ...homes(n).map(([s, f]) => `${s.short_name} ${f.code} ${f.name}`)].join(' ').toLowerCase().replace(/[–—]/g, '-');
   }
   // Weaker ties: shared people, papers and tags
   for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
@@ -312,6 +349,7 @@ function build(d) {
 }
 
 /* ================= Cards ================= */
+const homes = n => schemes.filter(s => n.home?.[s.scheme_id]).map(s => [s, n.home[s.scheme_id]]);
 const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 function midText(n) {
   const m = n.metric;
@@ -325,7 +363,7 @@ function makeCard(n) {
   el.dataset.id = n.id;
   el.style.setProperty('--c', n.colour);
   el.innerHTML = `<div class="bar"></div><div class="in"><div class="head">
-      <div class="acts"><button data-act="close">Zoom out</button><button data-act="orbit">Show in orbit</button></div>
+      <div class="acts"><button data-act="close">Zoom out</button><button data-act="orbit">Show in orbit</button><button data-act="mini"></button></div>
       <div class="kind">${esc(n.group)}, ${esc(n.year)}</div>
       <button class="title" tabindex="-1">${esc(n.name)}</button><span class="val"></span></div>
     <p class="sum">${esc(n.summary)}</p>
@@ -364,6 +402,7 @@ function fillBody(n) {
     two = section(by.length ? 'Explained by' : 'Explanation', by.length ? by : ['<p>None recorded in the knowledge base.</p>']);
   }
   const three = section('Linked', n.links.map(l => goBtn(l.to, `${l.rel}, ${l.to.year}`))) +
+    section('Subfields', homes(n).map(([s, f]) => say(`${f.code} ${f.name}`, s.short_name + (n.type === 'anomaly' ? `, from ${byId.get(r.theory_id).name}` : '')))) +
     section('People', n.people.map(p => ext(wiki(p.name), p.name) + (p.birth_year ? `<small>${esc(p.birth_year)} to ${esc(p.death_year || 'present')}</small>` : ''))) +
     section('Papers', n.papers.map(p => ext(p.link, p.title) + `<small>${esc(p.year)}</small>`)) +
     section('Prizes', n.awards.length ? n.awards.map(a => say(a.description, `${/kyoto/.test(a.prize_id) ? 'Kyoto Prize' : 'Nobel Prize in Physics'}, ${a.year}`))
@@ -371,7 +410,7 @@ function fillBody(n) {
     section('Tags', n.tags.map(t => say(t.name, t.explanation))) +
     section('Also related', n.kin.slice().sort((a, b) => b.via.length - a.via.length).slice(0, 8).map(k => goBtn(k.to, 'Shares ' + k.via.slice(0, 2).join(', ')))) +
     (n.type === 'theory' ? section('Read more', [ext(wiki(n.name), 'Look up on Wikipedia')]) : '');
-  n.body.innerHTML = `<div class="cols">${[one, two].filter(Boolean).map(c => `<div>${c}</div>`).join('')}<div>${three}</div></div>`;
+  n.body.innerHTML = `<div class="cols">${n.summary ? `<p class="lead">${esc(n.summary)}</p>` : ''}${[one, two].filter(Boolean).map(c => `<div>${c}</div>`).join('')}<div>${three}</div></div>`;
 }
 
 /* ================= Views: each only assigns a resting place and size ================= */
@@ -383,7 +422,7 @@ const layouts = {
     const years = [...new Set(nodes.map(n => n.year))];
     const HEAD = 22, AXIS = 30, rowH = H > 600 ? 37 : 31; // taller rows fit two-line names
     const rows = lanes.map(() => across ? 2 : 1);
-    if (across) for (let left = Math.floor((H - AXIS - HEAD * 4 - 8) / rowH) - 8; left > 0; left--) {
+    if (across) for (let left = Math.floor((H - AXIS - HEAD * LANES.length - 8) / rowH) - 2 * LANES.length; left > 0; left--) {
       let k = 0; lanes.forEach((l, i) => { if (l.length / rows[i] > lanes[k].length / rows[k]) k = i; }); rows[k]++;
     }
     const start = across ? 16 : HEAD + 4, avail = (across ? W - 16 : H - 8) - start;
@@ -410,7 +449,7 @@ const layouts = {
     const sol = solve(size, lo), tops = [];
     let y = 4;
     rows.forEach(r => { tops.push(y); y += HEAD + r * rowH; });
-    const spare = across ? Math.max(0, H - AXIS - y) / 4 : 0, gutter = 38, colW = (W - gutter - 6) / 4;
+    const spare = across ? Math.max(0, H - AXIS - y) / LANES.length : 0, gutter = 38, colW = (W - gutter - 6) / LANES.length;
     for (const [n, [q, r]] of sol.place) {
       if (across) { n.w = size - 6; n.h = rowH - 5; n.x = start + q + n.w / 2; n.y = tops[n.lane] + n.lane * spare + HEAD + r * rowH + n.h / 2; }
       else { n.w = colW - 4; n.h = size - 3; n.x = gutter + n.lane * colW + n.w / 2; n.y = start + q + n.h / 2; }
@@ -457,6 +496,36 @@ const layouts = {
     decor = {};
     return { w: W, h: Math.max(H, g.length * rh + 16) };
   },
+  // Two schemes crossed: gaps keep a thin row or column, so what is missing stays visible
+  map() {
+    const [down, along] = axes, slim = W < 760; // slim: row names go above their cards, not beside them
+    const LEFT = slim ? 0 : 212, BAND = slim ? 20 : 0, TOP = 88, CH = 23, PAD = 4;
+    over.font = `11.5px ${getComputedStyle(document.body).fontFamily}`; // an empty column is as wide as its longest word
+    const THIN = Math.max(74, ...along.subfields.filter(f => !list(f.theories).length).flatMap(f => f.name.split(' ')).map(w => over.measureText(w).width + 9));
+    const home = (n, s) => n.home?.[s.scheme_id];
+    const axis = s => nodes.some(n => !home(n, s)) ? [...s.subfields, { name: 'Not in ' + s.short_name, none: true }] : s.subfields;
+    const rows = axis(down), cols = axis(along), same = (n, s, f) => (home(n, s) || null) === (f.none ? null : f);
+    const cells = rows.map(r => cols.map(c => nodes.filter(n => same(n, down, r) && same(n, along, c))));
+    const per = cols.map((_, j) => cells.some(r => r[j].length) ? 1 : 0), used = per.filter(Boolean).length;
+    const lines = r => Math.max(1, ...r.map((c, j) => per[j] ? Math.ceil(c.length / per[j]) : 0));
+    const total = () => cells.reduce((h, r) => h + lines(r), 0);
+    const width = Math.max(W, LEFT + (cols.length - used) * THIN + used * 108) - LEFT - (cols.length - used) * THIN - used * 2 * PAD;
+    for (let n = Math.floor(width / 97) - used; n > 0; n--) { // each spare slot goes where it shortens the map most
+      let best = 0, low = Infinity;
+      per.forEach((p, j) => { if (!p) return; per[j]++; const h = total() - Math.max(...cells.map(r => r[j].length)) / per[j] / 1e3; per[j]--; if (h < low) { low = h; best = j; } });
+      per[best]++;
+    }
+    const cw = width / per.reduce((a, b) => a + b), tall = cells.map(r => lines(r) * CH + 2 * PAD + BAND);
+    const spare = Math.max(0, H - TOP - tall.reduce((a, b) => a + b)) / rows.length;
+    const xs = [], ys = []; let x = LEFT, y = TOP;
+    cols.forEach((_, j) => { xs.push(x); x += per[j] ? per[j] * cw + 2 * PAD : THIN; }); xs.push(x);
+    rows.forEach((_, i) => { ys.push(y); y += tall[i] + spare; }); ys.push(y);
+    cells.forEach((r, i) => r.forEach((c, j) => c.forEach((n, k) => Object.assign(n, {
+      x: xs[j] + PAD + (k % per[j] + .5) * cw, y: ys[i] + BAND + PAD + (Math.floor(k / per[j]) + .5) * CH, w: cw - 4, h: CH - 3,
+    }))));
+    decor = { down, along, rows, cols, xs, ys, LEFT, TOP, slim, count: cells.map(r => r.map(c => c.filter(n => n.type === 'theory').length)) };
+    return { w: Math.max(W, x), h: Math.max(H, y) };
+  },
 };
 function arrange() {
   W = stage.clientWidth; H = stage.clientHeight;
@@ -470,7 +539,8 @@ function arrange() {
   world = layouts[view]();
   const ranked = view === 'grid' || view === 'spectrum', top = Math.max(1, ...nodes.map(n => n.metric[sort]));
   stage.className = view + (ranked ? ' showval' : '');
-  $('sortWrap').hidden = !ranked;
+  $('sortWrap').hidden = !ranked; $('axes').hidden = view !== 'map';
+  if (view === 'map') { $('down').value = axes[0].scheme_id; $('across').value = axes[1].scheme_id; }
   for (const n of nodes) {
     n.valEl.textContent = n.metric[sort];
     n.el.style.setProperty('--v', sort === 'year' ? 1 : n.metric[sort] / top);
@@ -516,6 +586,11 @@ function open(n) {               // also travels from one open card to another
 function close() {
   if (view === 'orbit' && immersed && centre !== immersed) { centre = immersed; arrange(); }
   pinned = !!focus; cam.tz = 1; bound(); wake(); sync(true);
+}
+function minimize(on) {          // the choice carries over to the next card and the next visit
+  document.body.classList.toggle('mini', on);
+  for (const b of document.querySelectorAll('[data-act=mini]')) { b.textContent = on ? 'Expand' : 'Minimize'; b.setAttribute('aria-expanded', !on); }
+  try { localStorage.setItem('mini', on ? 1 : ''); } catch { /* storage blocked */ }
 }
 const isOpen = () => !!immersed && cam.tz > 2.6;
 
@@ -587,10 +662,10 @@ function frame(now) {
 }
 
 /* ================= Wires, lanes, rings and the year axis ================= */
-let inkC = '#000', softC = '#666', lineC = '#ccc', bgC = '#fff';
+let inkC = '#000', softC = '#666', lineC = '#ccc', bgC = '#fff', fieldC = '#eee';
 function readTheme() {
   const probe = v => { stage.style.color = `var(${v})`; const c = getComputedStyle(stage).color; stage.style.color = ''; return c; };
-  inkC = probe('--ink'); softC = probe('--soft'); lineC = probe('--line'); bgC = probe('--bg');
+  inkC = probe('--ink'); softC = probe('--soft'); lineC = probe('--line'); bgC = probe('--bg'); fieldC = probe('--field');
 }
 function draw(G) {
   over.clearRect(0, 0, W, H); ctx = under; ctx.clearRect(0, 0, W, H);
@@ -602,9 +677,21 @@ function draw(G) {
   if (view === 'orbit') for (const r of decor.rings) {
     ctx.strokeStyle = lineC; ctx.beginPath(); ctx.ellipse(X(W / 2), Y(H / 2), r.rx * z, r.ry * z, 0, 0, 7); ctx.stroke();
   }
+  if (view === 'map') {
+    const { rows, cols, xs, ys } = decor;
+    ctx.fillStyle = fieldC;
+    rows.forEach((r, i) => cols.forEach((c, j) => {
+      if (list(r.overlaps).includes(c.subfield_id) || list(c.overlaps).includes(r.subfield_id)) ctx.fillRect(X(xs[j]), Y(ys[i]), (xs[j + 1] - xs[j]) * z, (ys[i + 1] - ys[i]) * z);
+    }));
+    ctx.strokeStyle = lineC; ctx.beginPath();
+    for (const x of xs) { ctx.moveTo(X(x), 0); ctx.lineTo(X(x), Y(ys.at(-1))); }
+    for (const y of ys) { ctx.moveTo(0, Y(y)); ctx.lineTo(X(xs.at(-1)), Y(y)); }
+    ctx.stroke();
+  }
   for (const n of nodes) for (const l of n.links) {
     if (n.order > l.to.order) continue;
     const m = l.to, on = focus && (n === focus || m === focus);
+    if (view === 'map' && !on) continue;
     ctx.globalAlpha = on ? 1 : focus ? .12 : l.kind === 'part' ? .28 : .6;
     if (!on && (n.off || m.off)) ctx.globalAlpha = .06;
     ctx.strokeStyle = on || l.kind !== 'part' ? inkC : softC;
@@ -626,6 +713,34 @@ function draw(G) {
     const ly = clamp(y - 1, 9, H), lx = X(W / 2);
     ctx.fillStyle = bgC; ctx.fillRect(lx - w / 2 - 6, ly - 9, w + 12, 18); text(r.label, lx, ly, 'center');
   }
+  if (view === 'map') {
+    const { down, along, rows, cols, xs, ys, LEFT, TOP, slim, count } = decor;
+    const wrap = (s, w, max) => { const out = ['']; for (const word of s.split(' ')) { const t = (out.at(-1) + ' ' + word).trim(); if (ctx.measureText(t).width <= w || !out.at(-1)) out[out.length - 1] = t; else out.push(word); }
+      return out.length > max ? [...out.slice(0, max - 1), out[max - 1] + '…'] : out; };
+    const sum = a => a.reduce((x, y) => x + y, 0);
+    ctx = over; ctx.fillStyle = bgC; ctx.fillRect(0, 0, W, TOP); ctx.fillRect(0, 0, LEFT, H);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, TOP, slim ? W : LEFT, H - TOP); ctx.clip();
+    rows.forEach((r, i) => {
+      const c = sum(count[i]), a = Y(ys[i]), b = Y(ys[i + 1]);
+      if (b < TOP + 8 || a > H - 8) return;
+      if (slim) { text(`${r.code || ''} ${r.name}`.trim() + (c ? ` (${c})` : ''), 6, a + 11, 'left', c ? inkC : softC); return; }
+      const ls = wrap(r.name, LEFT - 86, 2), mid = b - a < 60 ? (a + b) / 2 : (Math.max(a, TOP) + Math.min(b, H)) / 2;
+      ctx.strokeStyle = lineC; ctx.beginPath(); ctx.moveTo(0, a); ctx.lineTo(LEFT, a); ctx.stroke();
+      text(r.code || '', 10, mid, 'left', c ? inkC : softC);
+      ls.forEach((s, k) => text(s, 42, mid + (k - (ls.length - 1) / 2) * 14, 'left', c ? inkC : softC));
+      text(c || '–', LEFT - 8, mid, 'right', c ? inkC : softC);
+    });
+    ctx.restore(); ctx.save(); ctx.beginPath(); ctx.rect(LEFT, 0, W - LEFT, TOP); ctx.clip(); ctx.font = `11.5px ${font}`;
+    cols.forEach((k, j) => {
+      const c = sum(count.map(r => r[j])), a = X(xs[j]), w = (xs[j + 1] - xs[j]) * z;
+      ctx.strokeStyle = lineC; ctx.beginPath(); ctx.moveTo(a, 0); ctx.lineTo(a, TOP); ctx.stroke();
+      text(k.code || '', a + 5, 11, 'left', c ? inkC : softC); text(c || '–', a + w - 5, 11, 'right', c ? inkC : softC);
+      wrap(k.name, w - 8, 5).forEach((s, i) => text(s, a + 5, 25 + i * 13, 'left', c ? inkC : softC));
+    });
+    ctx.restore(); ctx.font = `13px ${font}`;
+    if (!slim) { text(along.short_name + ' →', LEFT - 8, 14, 'right'); text(down.short_name + ' ↓', 10, TOP - 12); }
+    ctx.strokeStyle = softC; ctx.beginPath(); ctx.moveTo(0, TOP); ctx.lineTo(W, TOP); ctx.moveTo(LEFT, 0); ctx.lineTo(LEFT, H); ctx.stroke();
+  }
   if (view === 'timeline') {
     let lastP = -99;
     if (decor.across) {
@@ -646,7 +761,8 @@ function draw(G) {
       for (const k of decor.ticks) { const p = Y(k.p) + 11; if (p - lastP > 17) { text(k.yr, 4, p); lastP = p; } }
       ctx = over;
       ctx.fillStyle = bgC; ctx.fillRect(0, 0, W, 24);
-      ['Classical', 'Relativity', 'Quantum', 'Anomalies'].forEach((s, i) => text(s, X(decor.gutter + i * decor.colW), 13));
+      ctx.font = `11.5px ${font}`;
+      ['Classical', 'Relativity', 'Quantum', 'Soft matter', 'Anomalies'].forEach((s, i) => text(s, X(decor.gutter + i * decor.colW), 13));
     }
   }
 }
@@ -722,6 +838,7 @@ stage.addEventListener('click', e => {
   const go = e.target.closest('[data-go]'), act = e.target.closest('[data-act]')?.dataset.act, n = cardAt(e);
   if (go) { const to = byId.get(go.dataset.go); isOpen() ? open(to) : setFocus(to, true); to.title.focus({ preventScroll: true }); return; }
   if (act === 'close') return close();
+  if (act === 'mini') return minimize(!document.body.classList.contains('mini'));
   if (act === 'orbit') { centre = n; setView('orbit'); close(); return; }
   if (e.target.closest('a')) return;
   if (!n) { immersed ? close() : setFocus(null); return; }
@@ -781,16 +898,21 @@ addEventListener('keydown', e => {
 });
 
 function setView(v) {
-  if (!VIEWS.includes(v)) return;
+  if (!VIEWS.includes(v) || (v === 'map' && schemes.length < 2)) return;
   if (v === 'orbit' && v !== view && (focus || last)) centre = focus || last;
   view = v;
   if (immersed && isOpen()) { arrange(); centreOn(immersed); } else { cam.tz = 1; arrange(); }
   sync();
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => setView(b.dataset.view));
+['down', 'across'].forEach((id, i) => $(id).onchange = e => { // choosing the other axis' scheme swaps them
+  const s = schemes.find(s => s.scheme_id === e.target.value);
+  if (s === axes[1 - i]) axes.reverse(); else axes[i] = s;
+  arrange(); sync();
+});
 $('sort').onchange = e => { sort = e.target.value; arrange(); sync(); };
 function search(s) {
-  query = s.trim().toLowerCase();
+  query = s.trim().toLowerCase().replace(/[–—]/g, '-'); // a typed hyphen also finds a dash
   mark(); wake(); sync();
   const hits = nodes.filter(n => !n.off).length;
   $('count').textContent = query ? (hits ? plural(hits, 'match', 'matches') : 'No matches') : '';
@@ -810,6 +932,8 @@ const address = () => {
   if (sort !== 'year') p.set('sort', sort);
   if (query) p.set('q', query);
   if (view === 'orbit' && centre) p.set('centre', centre.id);
+  if (view === 'map' && axes[0] !== schemes[0]) p.set('down', axes[0].scheme_id);
+  if (view === 'map' && axes[1] !== schemes.at(-1)) p.set('across', axes[1].scheme_id);
   if (isOpen()) p.set('open', immersed.id);
   return p.size ? '?' + p : location.pathname;
 };
@@ -822,6 +946,9 @@ function fromAddress() {
   ready = false;
   const p = new URLSearchParams(location.search);
   view = VIEWS.includes(p.get('view')) ? p.get('view') : 'timeline';
+  if (view === 'map' && schemes.length < 2) view = 'timeline';
+  axes = ['down', 'across'].map((k, i) => schemes.find(s => s.scheme_id === p.get(k)) || (i ? schemes.at(-1) : schemes[0]));
+  if (axes[0] === axes[1]) axes = [schemes[0], schemes.at(-1)];
   sort = [...$('sort').options].some(o => o.value === p.get('sort')) ? p.get('sort') : 'year';
   $('sort').value = sort;
   centre = byId.get(p.get('centre')) || centre;
@@ -839,6 +966,8 @@ addEventListener('popstate', () => nodes.length && fromAddress());
     if (typeof getConsolidatedData !== 'function') throw new Error('data/output/consolidated_data.js did not load');
     build((await getConsolidatedData()).data);
     nodes.forEach(makeCard);
+    let mini = false; try { mini = !!localStorage.getItem('mini'); } catch { /* storage blocked */ }
+    minimize(mini);
     $('msg').hidden = true;
     readTheme();
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readTheme(); wake(); });

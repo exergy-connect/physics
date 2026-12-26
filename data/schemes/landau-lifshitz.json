@@ -1,0 +1,163 @@
+{
+  "scheme": [
+    {
+      "scheme_id": "landau-lifshitz",
+      "name": "Course of Theoretical Physics",
+      "short_name": "Landau–Lifshitz",
+      "valid_from": 1938,
+      "link": "https://ufn.ru/ufn85/ufn85_2/ufn852h.pdf",
+      "note": "By L. D. Landau, E. M. Lifshitz and co-authors. Years are first Russian editions, from Kaganov's 1985 review; volumes VI and VII first appeared together in 1944 as Mechanics of Continuous Media. Volume IV was first published in two parts, the second in 1971. Theories are placed by subject, whether or not a volume discusses them; placements and overlaps have not yet been reviewed by a physicist.",
+      "subfields": [
+        {
+          "subfield_id": "ll-1",
+          "position": 1,
+          "code": "I",
+          "name": "Mechanics",
+          "since": 1958,
+          "theories": [
+            "classical-mechanics",
+            "newtons-laws-of-motion",
+            "universal-gravitation",
+            "conservation-of-momentum",
+            "conservation-of-energy",
+            "noethers-theorem",
+            "newtonian-mechanics",
+            "lagrangian-formulation",
+            "hamiltonian-formulation",
+            "action-principle",
+            "analytical-mechanics"
+          ],
+          "overlaps": [
+            "prl-l7"
+          ]
+        },
+        {
+          "subfield_id": "ll-2",
+          "position": 2,
+          "code": "II",
+          "name": "The Classical Theory of Fields",
+          "since": 1941,
+          "theories": [
+            "differential-geometry",
+            "general-relativity",
+            "riemannian-geometry",
+            "einstein-field-equations",
+            "riemann-curvature-tensor",
+            "ricci-curvature",
+            "contracted-bianchi-identities",
+            "flrw-metric",
+            "black-holes",
+            "einstein-weyl-geometry",
+            "tired-light-theory",
+            "standard-cosmological-model",
+            "special-relativity",
+            "minkowski-spacetime",
+            "lorentz-transformations",
+            "relativistic-kinematics",
+            "relativistic-dynamics",
+            "relativistic-mechanics",
+            "twin-paradox"
+          ],
+          "overlaps": [
+            "prl-lg"
+          ]
+        },
+        {
+          "subfield_id": "ll-3",
+          "position": 3,
+          "code": "III",
+          "name": "Quantum Mechanics: Non-Relativistic Theory",
+          "since": 1948,
+          "theories": [
+            "path-integral-formulation",
+            "relational-quantum-mechanics"
+          ],
+          "overlaps": [
+            "prl-l0",
+            "prl-l3"
+          ]
+        },
+        {
+          "subfield_id": "ll-4",
+          "position": 4,
+          "code": "IV",
+          "name": "Quantum Electrodynamics",
+          "since": 1968,
+          "theories": [
+            "quantum-field-theory",
+            "quantum-electrodynamics",
+            "renormalization",
+            "feynman-diagrams"
+          ],
+          "overlaps": [
+            "prl-l1",
+            "prl-l3"
+          ]
+        },
+        {
+          "subfield_id": "ll-5",
+          "position": 5,
+          "code": "V",
+          "name": "Statistical Physics, Part 1",
+          "since": 1938,
+          "overlaps": [
+            "prl-l7"
+          ]
+        },
+        {
+          "subfield_id": "ll-6",
+          "position": 6,
+          "code": "VI",
+          "name": "Fluid Mechanics",
+          "since": 1944,
+          "overlaps": [
+            "prl-l4"
+          ]
+        },
+        {
+          "subfield_id": "ll-7",
+          "position": 7,
+          "code": "VII",
+          "name": "Theory of Elasticity",
+          "since": 1944,
+          "overlaps": [
+            "prl-l6",
+            "prl-l8"
+          ]
+        },
+        {
+          "subfield_id": "ll-8",
+          "position": 8,
+          "code": "VIII",
+          "name": "Electrodynamics of Continuous Media",
+          "since": 1958,
+          "overlaps": [
+            "prl-l3",
+            "prl-l6"
+          ]
+        },
+        {
+          "subfield_id": "ll-9",
+          "position": 9,
+          "code": "IX",
+          "name": "Statistical Physics, Part 2: Theory of the Condensed State",
+          "since": 1978,
+          "overlaps": [
+            "prl-l6"
+          ]
+        },
+        {
+          "subfield_id": "ll-10",
+          "position": 10,
+          "code": "X",
+          "name": "Physical Kinetics",
+          "since": 1979,
+          "overlaps": [
+            "prl-l5",
+            "prl-l7"
+          ]
+        }
+      ]
+    }
+  ]
+}

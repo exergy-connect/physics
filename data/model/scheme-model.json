@@ -1,0 +1,171 @@
+{
+  "name": "Classification Scheme Model",
+  "version": "26.12.26.1",
+  "author": "Exergy ∞ LLC",
+  "description": "Published ways of dividing physics into subfields, and where each theory falls in them.",
+  "entities": [
+    {
+      "name": "scheme",
+      "brief": "A published way of dividing physics into subfields",
+      "description": "A dated classification of physics made by someone else, such as the volumes of a textbook series or the sections of a journal. When a publisher replaces its whole list, add a new scheme rather than editing the old one, so both stay comparable.\n",
+      "primary_key": "scheme_id",
+      "fields": [
+        {
+          "name": "scheme_id",
+          "type": {
+            "primitive": "string"
+          },
+          "required": true,
+          "description": "Unique identifier (e.g., 'landau-lifshitz', 'prl-2023')"
+        },
+        {
+          "name": "name",
+          "type": {
+            "primitive": "string"
+          },
+          "required": true,
+          "description": "Full name of the scheme"
+        },
+        {
+          "name": "short_name",
+          "type": {
+            "primitive": "string"
+          },
+          "required": true,
+          "description": "Label used where space is short"
+        },
+        {
+          "name": "valid_from",
+          "type": {
+            "primitive": "integer",
+            "min": 1000,
+            "max": 2099
+          },
+          "required": false,
+          "description": "Year the scheme came into use"
+        },
+        {
+          "name": "valid_to",
+          "type": {
+            "primitive": "integer",
+            "min": 1000,
+            "max": 2099
+          },
+          "required": false,
+          "description": "Year the scheme was replaced; omit while it is current"
+        },
+        {
+          "name": "link",
+          "type": {
+            "primitive": "string"
+          },
+          "required": false,
+          "description": "Source for the list of subfields"
+        },
+        {
+          "name": "note",
+          "type": {
+            "primitive": "string"
+          },
+          "required": false,
+          "description": "Who published it, which edition the list comes from, how its dates were chosen, and how theories were placed"
+        },
+        {
+          "name": "subfields",
+          "type": {
+            "array": {
+              "entity": "subfield"
+            }
+          },
+          "required": false,
+          "description": "Subfields of this scheme (nested children)"
+        }
+      ]
+    },
+    {
+      "name": "subfield",
+      "brief": "One numbered division of a scheme",
+      "description": "One volume, section or heading of a scheme. It lists the theories that belong to it by subject, whether or not the publication discusses them. A subfield with no theories is a gap in the knowledge base, not an error.\n",
+      "primary_key": "subfield_id",
+      "fields": [
+        {
+          "name": "subfield_id",
+          "type": {
+            "primitive": "string"
+          },
+          "required": true,
+          "description": "Unique identifier (e.g., 'll-5', 'prl-l8')"
+        },
+        {
+          "name": "scheme_id",
+          "type": {
+            "primitive": "string",
+            "foreignKeys": [
+              {
+                "entity": "scheme",
+                "parent_array": "subfields"
+              }
+            ]
+          },
+          "required": true,
+          "description": "Reference to the parent scheme"
+        },
+        {
+          "name": "position",
+          "type": {
+            "primitive": "integer",
+            "min": 1
+          },
+          "required": true,
+          "description": "Order within the scheme"
+        },
+        {
+          "name": "code",
+          "type": {
+            "primitive": "string"
+          },
+          "required": true,
+          "description": "The scheme's own label (e.g., 'V', 'L8')"
+        },
+        {
+          "name": "name",
+          "type": {
+            "primitive": "string"
+          },
+          "required": true,
+          "description": "Name of the subfield as published"
+        },
+        {
+          "name": "since",
+          "type": {
+            "primitive": "integer",
+            "min": 1000,
+            "max": 2099
+          },
+          "required": false,
+          "description": "Year this subfield entered the scheme (for a book, its first edition)"
+        },
+        {
+          "name": "theories",
+          "type": {
+            "array": {
+              "entity": "theory"
+            }
+          },
+          "required": false,
+          "description": "Array of theory IDs placed here; at most one subfield per scheme for each theory"
+        },
+        {
+          "name": "overlaps",
+          "type": {
+            "array": {
+              "entity": "subfield"
+            }
+          },
+          "required": false,
+          "description": "Array of subfield IDs in other schemes covering similar ground; record on one side only"
+        }
+      ]
+    }
+  ]
+}

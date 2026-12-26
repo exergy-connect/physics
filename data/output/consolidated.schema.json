@@ -1230,6 +1230,117 @@
       ],
       "x-primaryKey": "award_id"
     },
+    "scheme": {
+      "type": "object",
+      "properties": {
+        "scheme_id": {
+          "type": "string",
+          "description": "Unique identifier (e.g., 'landau-lifshitz', 'prl-2023')"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the scheme"
+        },
+        "short_name": {
+          "type": "string",
+          "description": "Label used where space is short"
+        },
+        "valid_from": {
+          "type": "integer",
+          "description": "Year the scheme came into use"
+        },
+        "valid_to": {
+          "type": "integer",
+          "description": "Year the scheme was replaced; omit while it is current"
+        },
+        "link": {
+          "type": "string",
+          "description": "Source for the list of subfields"
+        },
+        "note": {
+          "type": "string",
+          "description": "Who published it, which edition the list comes from, how its dates were chosen, and how theories were placed"
+        },
+        "subfields": {
+          "type": "array",
+          "description": "Subfields of this scheme (nested children)",
+          "items": {
+            "$ref": "#/$defs/subfield"
+          }
+        }
+      },
+      "description": "A dated classification of physics made by someone else, such as the volumes of a textbook series or the sections of a journal. When a publisher replaces its whole list, add a new scheme rather than editing the old one, so both stay comparable.\n",
+      "required": [
+        "scheme_id",
+        "name",
+        "short_name"
+      ],
+      "x-primaryKey": "scheme_id"
+    },
+    "subfield": {
+      "type": "object",
+      "properties": {
+        "subfield_id": {
+          "type": "string",
+          "description": "Unique identifier (e.g., 'll-5', 'prl-l8')"
+        },
+        "scheme_id": {
+          "type": "string",
+          "description": "Reference to the parent scheme",
+          "x-foreignKeys": [
+            {
+              "entity": "scheme",
+              "parent_array": "subfields"
+            }
+          ],
+          "x-parents": [
+            {
+              "entity": "scheme",
+              "parent_array": "subfields"
+            }
+          ]
+        },
+        "position": {
+          "type": "integer",
+          "description": "Order within the scheme"
+        },
+        "code": {
+          "type": "string",
+          "description": "The scheme's own label (e.g., 'V', 'L8')"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the subfield as published"
+        },
+        "since": {
+          "type": "integer",
+          "description": "Year this subfield entered the scheme (for a book, its first edition)"
+        },
+        "theories": {
+          "type": "array",
+          "description": "Array of theory IDs placed here; at most one subfield per scheme for each theory",
+          "items": {
+            "type": "string"
+          }
+        },
+        "overlaps": {
+          "type": "array",
+          "description": "Array of subfield IDs in other schemes covering similar ground; record on one side only",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "One volume, section or heading of a scheme. It lists the theories that belong to it by subject, whether or not the publication discusses them. A subfield with no theories is a gap in the knowledge base, not an error.\n",
+      "required": [
+        "subfield_id",
+        "scheme_id",
+        "position",
+        "code",
+        "name"
+      ],
+      "x-primaryKey": "subfield_id"
+    },
     "change": {
       "type": "object",
       "description": "Change log entry describing a versioned modification to the consolidated data model or data.",
@@ -1407,6 +1518,18 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/prize_award"
+      }
+    },
+    "scheme": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scheme"
+      }
+    },
+    "subfield": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/subfield"
       }
     },
     "change": {
